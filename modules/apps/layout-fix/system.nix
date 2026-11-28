@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.my.layoutFix;
 in
@@ -10,10 +15,13 @@ in
     boot.kernelModules = [ "uinput" ];
 
     # Give the active local session write access to /dev/uinput without
-    # permanent group membership; systemd's seat rules consume the uaccess tag.
-    # static_node keeps the node present before the module is first opened.
-    services.udev.extraRules = ''
-      SUBSYSTEM=="misc", KERNEL=="uinput", TAG+="uaccess", OPTIONS+="static_node=uinput"
-    '';
+    # permanent group membership. The filename must sort before systemd's
+    # 73-seat-late.rules, which is the rule that turns TAG+="uaccess" into an
+    # ACL; services.udev.extraRules lands in 99-local.rules and is too late.
+    services.udev.packages = [
+      (pkgs.writeTextDir "lib/udev/rules.d/70-uinput-uaccess.rules" ''
+        SUBSYSTEM=="misc", KERNEL=="uinput", TAG+="uaccess", OPTIONS+="static_node=uinput"
+      '')
+    ];
   };
 }
