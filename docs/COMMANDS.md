@@ -63,8 +63,9 @@ run="$(nix build --no-link --print-out-paths .#nixosConfigurations.vivobook.conf
   `hosts/vivobook/default.nix`).
 - Tests: Plasma start, SDDM and theme assets, Thunar, Ghostty, the apps, the
   clock and calendar plugin UI, and evaluation/activation errors.
-- Does not test: Wi-Fi and Bluetooth (MT7902), GPU, audio, suspend, the printer,
-  and Google OAuth (needs a real browser session). Those run on the laptop.
+- Does not test: Wi-Fi and Bluetooth (MT7902), GPU, audio, suspend, the printer
+  and scanner (no LAN multicast or USB passthrough in the VM), and Google OAuth
+  (needs a real browser session). Those run on the laptop.
 
 ### Remote access
 
@@ -72,8 +73,9 @@ Only the Vivobook runs sshd; desk and t480 do not, so the direction is always
 desk -> laptop. It is key-only (`AllowGroups wheel`, no passwords), so only
 `descryx` can connect; lena cannot, by design.
 
-Find the address on the laptop (`ip -4 -br addr show scope global`). There is no
-Avahi, so `<host>.local` does not resolve; use the IP:
+Find the address on the laptop (`ip -4 -br addr show scope global`). The laptop
+itself runs Avahi for the printer's mDNS discovery, but desk and t480 do not, so
+`<host>.local` still does not resolve from them; use the IP:
 
 ```sh
 ssh descryx@<ip>                          # interactive; accept the host key once

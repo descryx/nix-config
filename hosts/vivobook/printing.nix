@@ -1,11 +1,21 @@
-{ lib, pkgs, ... }:
 {
-  # Canon PIXMA TS5050 over USB. The URI and model come from `lpinfo -v` and
-  # `lpinfo -m` on the machine; `hardware.printers` recreates the queue on
-  # activation, so this survives updates and is not a one-off lpadmin.
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  # Canon PIXMA TS5050. `hardware.printers` recreates both queues on activation,
+  # so this survives updates and is not a one-off lpadmin.
   #
-  # gutenprint marks the TS5050 driver EXPERIMENTAL. If output is unusable,
-  # the fallback is the proprietary cnijfilter2 (TS5000 series PPD).
+  # WLAN: AirPrint/IPP Everywhere, driverless. The URI is what `lpinfo -v`
+  # printed once Avahi was up; it names the DNS-SD service, so a new DHCP address
+  # does not break the queue. `model = "everywhere"` makes lpadmin fetch the
+  # printer's IPP attributes and build the PPD from them, so the printer must be
+  # awake during the activation that creates this queue.
+  #
+  # USB: gutenprint fallback. It marks the TS5050 driver EXPERIMENTAL; if output
+  # is unusable, the fallback is the proprietary cnijfilter2 (TS5000 series PPD).
   hardware.printers = {
     ensurePrinters = [
       {
@@ -16,7 +26,16 @@
         model = "gutenprint.${lib.versions.majorMinor (lib.getVersion pkgs.gutenprint)}://bjc-PIXMA-TS5050/expert";
         ppdOptions.PageSize = "A4";
       }
-    ];
-    ensureDefaultPrinter = "Canon_TS5050";
+    ]
+    ++ lib.optional config.my.printing.network.enable {
+      name = "Canon_TS5050_WLAN";
+      description = "Canon PIXMA TS5050 (Wi-Fi)";
+      location = "WLAN";
+      deviceUri = "dnssd://Canon%20TS5000%20series._ipp._tcp.local/?uuid=00000000-0000-1000-8000-00BBC1D8E557";
+      model = "everywhere";
+    };
+
+    ensureDefaultPrinter =
+      if config.my.printing.network.enable then "Canon_TS5050_WLAN" else "Canon_TS5050";
   };
 }

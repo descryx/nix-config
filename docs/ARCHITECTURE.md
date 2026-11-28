@@ -134,7 +134,7 @@ Because the option default is off, a feature mentioned nowhere is off.
 | kde | `my.kde.enable` | `hosts/vivobook/default.nix` |
 | kdePim | `my.kdePim.enable` | `hosts/vivobook/default.nix` |
 | photocraft | `my.photocraft.enable` | `hosts/vivobook/default.nix` |
-| printing | `my.printing.enable` | `hosts/vivobook/default.nix` |
+| printing | `my.printing.enable`, `my.printing.network.enable` | `hosts/vivobook/default.nix` |
 | kdeconnect | `my.kdeconnect.enable` | `hosts/desk/default.nix` |
 | nextcloudMount | `my.nextcloudMount.enable` | `hosts/desk/default.nix`, `hosts/vivobook/default.nix` |
 | optional (flatpak, minecraft, ollama, openrgb, tmux) | `my.<feature>.enable` | `hosts/<host>/default.nix` |
@@ -219,6 +219,10 @@ and its image list is live.
   default 6.18 LTS has no MT7902 driver. `hardware.enableRedistributableFirmware`
   provides the Wi-Fi/Bluetooth/GPU firmware. It keeps 5 system generations
   (`configurationLimit` and `nh clean --keep 5`).
+- The Vivobook prints and scans over Wi-Fi: Avahi/mDNS for discovery, IPP
+  Everywhere for the driverless `Canon_TS5050_WLAN` queue and sane-airscan for
+  eSCL. Both queues are declared in `hosts/vivobook/printing.nix`; cups-browsed
+  is off so it cannot add duplicates. USB stays as the fallback queue.
 - On the Vivobook, `descryx` is a maintenance account reachable over SSH and a
   TTY but hidden from SDDM with `services.displayManager.hiddenUsers`; lena is
   the only visible user. The theme's fallback index 0 then selects lena.

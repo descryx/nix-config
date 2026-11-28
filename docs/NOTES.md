@@ -46,7 +46,8 @@ but the noreply address means do not push.
   runbook is [FAMILY.md](FAMILY.md).
 - SDDM: `descryx` is hidden from the greeter, lena is the only visible user;
   Plasma is the only session. Generations are limited to 5.
-- Printer: Canon PIXMA TS5050, USB only; gutenprint and sane-pixma.
+- Printer: Canon PIXMA TS5050 over 2.4 GHz Wi-Fi and USB; AirPrint printing,
+  eSCL scanning through sane-airscan, gutenprint for the USB queue.
 
 ## Want to try
 

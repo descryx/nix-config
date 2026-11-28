@@ -15,7 +15,8 @@ in [ARCHITECTURE.md](ARCHITECTURE.md); everyday commands are in
   lena is the only visible user and the theme's index-0 default.
 - Generations: keep 5 system generations (`configurationLimit` and
   `nh clean --keep 5`). No btrfs snapshot service.
-- Printer: Canon PIXMA TS5050, USB only.
+- Printer: Canon PIXMA TS5050 over 2.4 GHz Wi-Fi (AirPrint printing, eSCL
+  scanning) and USB as the fallback.
 - NumLock at the SDDM greeter: SDDM's `Numlock=on` only works with its X11
   greeter. Vivobook runs the Wayland greeter under KWin, which reads
   `[Keyboard] NumLock` from `/var/lib/sddm/.config/kcminputrc` (0 = on).
@@ -133,21 +134,53 @@ Work from the NixOS 26.05 installer with a network connection.
 
 ## Printer and scanner
 
-The printing module enables CUPS, gutenprint and SANE. Plug the TS5050 in over
-USB, then:
+The printing module enables CUPS, gutenprint and SANE. `my.printing.network`
+adds Avahi (mDNS discovery) and the `sane-airscan` backend (eSCL and WSD), and
+keeps cups-browsed off because both queues are declared in
+[`hosts/vivobook/printing.nix`](../hosts/vivobook/printing.nix):
+
+| Queue | Path | Driver |
+| --- | --- | --- |
+| `Canon_TS5050_WLAN` (default) | AirPrint/IPP Everywhere over Wi-Fi | driverless (`model = "everywhere"`) |
+| `Canon_TS5050` | USB | gutenprint |
+
+`hardware.printers` runs `lpadmin` on every activation. The Wi-Fi queue fetches
+the printer's IPP attributes at that moment, so the printer has to be powered on
+and awake for the activation that first creates it. A later activation with the
+printer off fails `ensure-printers.service` but keeps the stored PPD and the
+queue; to retry without a rebuild, power the printer on and run
+`sudo systemctl start ensure-printers`.
+
+The TS5050 is 2.4 GHz only, so its Wi-Fi network is the 2.4 GHz side of the
+router; the laptop stays on 5 GHz. Both must be the same LAN with client/AP
+isolation off, and the 2.4 GHz network needs WPA2 (the printer has no WPA3). The
+queue uses the discovered DNS-SD name, so a new DHCP address does not break it.
+The values below came from these commands; re-run them if the queue ever has to
+be rebuilt:
 
 ```sh
-lpinfo -v
-sudo lpadmin -p Canon_TS5050 -E -v '<usb URI from lpinfo -v>' \
-  -m 'gutenprint.5.3://bjc-PIXMA-TS5050/expert'
-sudo lpadmin -d Canon_TS5050
-lpstat -p -d
+lpinfo -v | grep -i dnssd
+avahi-browse -rt _ipp._tcp
+airscan-discover
 scanimage -L
 ```
 
-Print a test page and scan once with Skanpage. Do not add Avahi or a network
-queue; this printer is USB-only. Gutenprint marks the TS5050 driver EXPERIMENTAL;
-if output is unacceptable, `cnijfilter2` has only the generic TS5000 series PPD.
+- Printing service: `dnssd://Canon%20TS5000%20series._ipp._tcp.local/?uuid=00000000-0000-1000-8000-00BBC1D8E557`
+- Printer host name: `D8E557000000.local`, address 192.168.178.29 (DHCP)
+
+Scanning needs no queue: `sane-airscan` finds `_uscan._tcp` over mDNS, so
+`scanimage -L` lists `airscan:e0:Canon TS5000 series`. Scan from Skanpage or with
+`scanimage`. Scanning over USB through sane-pixma still works with the cable in.
+
+Print a test page and scan once with Skanpage after the first activation. To
+revert the Wi-Fi path, turn `my.printing.network.enable` off: the USB queue
+stays and `Canon_TS5050_WLAN` has to be removed once with
+`lpadmin -x Canon_TS5050_WLAN`, because `hardware.printers` never deletes
+queues.
+
+Gutenprint marks the TS5050 driver EXPERIMENTAL; that now only affects the USB
+queue. If its output is unacceptable, `cnijfilter2` has only the generic TS5000
+series PPD.
 
 ## Apps and Google Calendar
 
@@ -220,8 +253,10 @@ with `nh os rollback`.
 ## Caveats
 
 - MT7902 Wi-Fi and Bluetooth share one antenna; 2.4 GHz Wi-Fi is unstable with
-  Bluetooth on. Use a 5 GHz SSID. The printer is USB, so it does not depend on
-  the 2.4 GHz radio.
+  Bluetooth on. Use a 5 GHz SSID for the laptop. The TS5050 is 2.4 GHz only, so
+  Wi-Fi printing depends on the 2.4 GHz side of the router: both bands must be
+  one LAN with client isolation off. The USB queue still works without any
+  Wi-Fi.
 - The look is the Fluent Round Dark global theme from the GPL upstream repo.
   Its look-and-feel defaults are patched to use the Win11 color scheme and
   icons, Breeze Plasma style, Bibata cursors and the Kuro OLED splash. The
