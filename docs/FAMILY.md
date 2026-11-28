@@ -206,14 +206,19 @@ Typing in the wrong layout is fixed with one action:
   PRIMARY selection, which is why keyboard selections work too.
 - the synthetic keys go through `dotool`/uinput (KWin does not implement the
   Wayland virtual-keyboard protocol), so the module loads `uinput` and grants
-  the active session access through udev.
+  the active session access through udev. Apps match Ctrl+C/Ctrl+V by keysym,
+  so the tool switches to the German layout for those keys and restores the
+  original layout afterwards.
 - do not use the hotkey in a terminal: Ctrl+C is SIGINT there.
 - if nothing is selected or the app does not copy on Ctrl+C, the notification
-  says `Keine neue Auswahl kopiert` and nothing is pasted.
+  says `Keine neue Auswahl kopiert` and nothing is pasted. Kate's "Smart Copy
+  Cut" option is turned off in `users/lena/plasma.nix`, otherwise Ctrl+C with no
+  selection would copy the whole current line and the tool would paste it.
 - the **Layout-Fix** menu entry converts the clipboard only; press Ctrl+C first,
   then paste the result with Ctrl+V.
 - a notification shows the direction and the first characters. A 1.2-second
-  debounce stops a held shortcut from converting and pasting repeatedly.
+  debounce stops a held shortcut from converting and pasting repeatedly. The
+  steps are logged to `$XDG_RUNTIME_DIR/layout-fix.log` for troubleshooting.
 
 Direction is detected from the text: Cyrillic becomes German, Latin becomes
 Russian.

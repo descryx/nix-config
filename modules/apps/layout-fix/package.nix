@@ -5,6 +5,7 @@
   wl-clipboard,
   libnotify,
   dotool,
+  systemd,
 }:
 
 # Wrong-layout text converter, used from the Plasma command hotkey and from the
@@ -16,6 +17,7 @@ writeShellApplication {
     wl-clipboard
     libnotify
     dotool
+    systemd
   ];
   text = ''
     exec python3 ${./layout-fix.py} "$@"

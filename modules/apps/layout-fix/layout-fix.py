@@ -97,6 +97,38 @@ def runtime_file(name):
     return os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), name)
 
 
+def get_layout():
+    """Current KWin layout index, or None if the D-Bus interface is missing."""
+    result = run(
+        ["busctl", "--user", "call", "org.kde.keyboard", "/Layouts", "org.kde.keyboard", "getLayout"]
+    )
+    if result.returncode != 0:
+        return None
+    parts = result.stdout.split()
+    if parts and parts[-1].isdigit():
+        return int(parts[-1])
+    return None
+
+
+def set_layout(index):
+    return (
+        run(
+            [
+                "busctl",
+                "--user",
+                "call",
+                "org.kde.keyboard",
+                "/Layouts",
+                "org.kde.keyboard",
+                "setLayout",
+                "u",
+                str(index),
+            ]
+        ).returncode
+        == 0
+    )
+
+
 def debug(message):
     try:
         with open(runtime_file("layout-fix.log"), "a", encoding="utf-8") as log:
@@ -168,38 +200,59 @@ def clipboard_mode(paste_after):
     except OSError:
         pass
 
-    if paste_after:
-        if debounced():
-            debug("debounced")
-            return 0
-        text = copy_selection()
-        if text is None:
-            debug("no new selection")
-            notify("Keine neue Auswahl kopiert")
-            return 0
-        debug(f"copied {len(text)} chars: {preview(text)!r}")
-    else:
+    if not paste_after:
         text = read_clipboard()
         if not text:
             debug("clipboard empty")
             notify("Zwischenablage ist leer")
             return 0
         debug(f"clipboard {len(text)} chars: {preview(text)!r}")
-
-    converted, direction = convert(text)
-    if direction is None:
-        debug("no letters to convert")
-        notify("Kein Text zum Umwandeln")
+        converted, direction = convert(text)
+        if direction is None:
+            debug("no letters to convert")
+            notify("Kein Text zum Umwandeln")
+            return 0
+        debug(f"{direction} -> {preview(converted)!r}")
+        if write_clipboard(converted).returncode != 0:
+            notify("Konnte die Zwischenablage nicht schreiben")
+            return 1
+        debug(f"clipboard now {preview(read_clipboard())!r}")
+        notify(f"{direction} in der Zwischenablage: {preview(converted)}")
         return 0
-    debug(f"{direction} -> {preview(converted)!r}")
 
-    written = write_clipboard(converted)
-    if written.returncode != 0:
-        notify("Konnte die Zwischenablage nicht schreiben")
-        return 1
-    debug(f"clipboard now {preview(read_clipboard())!r}")
+    if debounced():
+        debug("debounced")
+        return 0
 
-    if paste_after:
+    # Apps match Ctrl+C/Ctrl+V by keysym, not keycode. With the Russian layout
+    # active, physical C/V are с/м, so the app would not copy or paste. Do the
+    # synthetic keys with the German layout and restore the original afterwards.
+    layout = get_layout()
+    switched = False
+    if layout is not None and layout != 0:
+        debug(f"layout {layout} -> 0 for copy/paste")
+        switched = set_layout(0)
+
+    try:
+        text = copy_selection()
+        if text is None:
+            debug(f"no new selection (layout {layout})")
+            notify("Keine neue Auswahl kopiert")
+            return 0
+        debug(f"copied {len(text)} chars: {preview(text)!r}")
+
+        converted, direction = convert(text)
+        if direction is None:
+            debug("no letters to convert")
+            notify("Kein Text zum Umwandeln")
+            return 0
+        debug(f"{direction} -> {preview(converted)!r}")
+
+        if write_clipboard(converted).returncode != 0:
+            notify("Konnte die Zwischenablage nicht schreiben")
+            return 1
+        debug(f"clipboard now {preview(read_clipboard())!r}")
+
         # Let the app process the clipboard owner change before pasting.
         time.sleep(0.15)
         pasted = run(["dotool"], input_text="key ctrl+k:47\n")  # k:47 is KEY_V
@@ -208,9 +261,11 @@ def clipboard_mode(paste_after):
             notify(f"{direction}: {preview(converted)} (Strg+V zum Einfügen)")
             return 1
         notify(f"{direction}: {preview(converted)}")
-    else:
-        notify(f"{direction} in der Zwischenablage: {preview(converted)}")
-    return 0
+        return 0
+    finally:
+        if switched and layout is not None:
+            set_layout(layout)
+            debug(f"layout restored to {layout}")
 
 
 def selftest():

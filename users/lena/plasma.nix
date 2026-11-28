@@ -43,6 +43,12 @@
         Formats.LANG = "de_DE.UTF-8";
         Translations.LANGUAGE = "de";
       };
+
+      # KTextEditor's Smart Copy/Cut copies the current line when Ctrl+C is
+      # pressed without a selection. The layout-fix hotkey uses Ctrl+C to grab
+      # the selection; with this off, a stray press with no selection leaves the
+      # clipboard alone and the tool correctly reports "no new selection".
+      "katerc"."KTextEditor View"."Smart Copy Cut" = false;
     };
 
     # Command shortcut for modules/apps/layout-fix. plasma-manager turns this
