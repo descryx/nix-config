@@ -144,12 +144,17 @@ keeps cups-browsed off because both queues are declared in
 | `Canon_TS5050_WLAN` (default) | AirPrint/IPP Everywhere over Wi-Fi | driverless (`model = "everywhere"`) |
 | `Canon_TS5050` | USB | gutenprint |
 
-`hardware.printers` runs `lpadmin` on every activation. The Wi-Fi queue fetches
-the printer's IPP attributes at that moment, so the printer has to be powered on
-and awake for the activation that first creates it. A later activation with the
-printer off fails `ensure-printers.service` but keeps the stored PPD and the
-queue; to retry without a rebuild, power the printer on and run
-`sudo systemctl start ensure-printers`.
+`hardware.printers` would run `lpadmin` on every activation, and the Wi-Fi queue
+makes it query the printer at that moment, so a switch with the printer off
+would fail the activation. The queue and PPD persist, so the host moves that
+unit off the activation path (`wantedBy = mkForce []`) and re-asserts it from
+`ensure-printers.timer` two minutes after boot. `nh os switch` therefore never
+needs the printer.
+
+A new machine, or a deleted CUPS queue, still needs one run with the printer on:
+power it on and run `sudo systemctl start ensure-printers`, or boot with it on
+and wait two minutes. A boot with the printer off leaves one failed unit in
+`systemctl --failed`; it does not affect existing queues or printing.
 
 The TS5050 is 2.4 GHz only, so its Wi-Fi network is the 2.4 GHz side of the
 router; the laptop stays on 5 GHz. Both must be the same LAN with client/AP
@@ -175,7 +180,7 @@ device twice, `airscan:e0:...` and `escl:https://<ip>:443`: sane-airscan ships a
 `airscan:` entry - it selects eSCL/WSD itself and its name has no DHCP address in
 it. Scanning over USB through sane-pixma still works with the cable in.
 
-Print a test page and scan once with Skanpage after the first activation. The
+Print a test page and scan once with Skanpage once the queue exists. The
 driverless PPD already defaults to A4 (`lpoptions -p Canon_TS5050_WLAN -l` shows
 `*A4`), so the WLAN queue sets no `ppdOptions`. To revert the Wi-Fi path, turn
 `my.printing.network.enable` off: the USB queue stays and `Canon_TS5050_WLAN` has

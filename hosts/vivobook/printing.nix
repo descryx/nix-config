@@ -38,4 +38,20 @@
     ensureDefaultPrinter =
       if config.my.printing.network.enable then "Canon_TS5050_WLAN" else "Canon_TS5050";
   };
+
+  # hardware.printers runs ensure-printers on every activation, and the
+  # driverless WLAN queue makes lpadmin query the printer (model =
+  # "everywhere"), so a switch with the printer off fails the activation. The
+  # queue and PPD persist, so move the unit off the activation path and re-assert
+  # it from a timer after boot instead: nh os switch never needs the printer.
+  # A new machine or a deleted queue still needs one run with the printer on
+  # (`sudo systemctl start ensure-printers`, or a reboot with it on).
+  systemd.services.ensure-printers.wantedBy = lib.mkForce [ ];
+  systemd.timers.ensure-printers = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "2min";
+      Unit = "ensure-printers.service";
+    };
+  };
 }
