@@ -169,14 +169,18 @@ scanimage -L
 - Printer host name: `D8E557000000.local`, address 192.168.178.29 (DHCP)
 
 Scanning needs no queue: `sane-airscan` finds `_uscan._tcp` over mDNS, so
-`scanimage -L` lists `airscan:e0:Canon TS5000 series`. Scan from Skanpage or with
-`scanimage`. Scanning over USB through sane-pixma still works with the cable in.
+`scanimage -L` lists `airscan:e0:Canon TS5000 series`. Skanpage shows the same
+device twice, `airscan:e0:...` and `escl:https://<ip>:443`: sane-airscan ships an
+`escl` alias next to `airscan` and both drive the same scanner. Pick the
+`airscan:` entry - it selects eSCL/WSD itself and its name has no DHCP address in
+it. Scanning over USB through sane-pixma still works with the cable in.
 
-Print a test page and scan once with Skanpage after the first activation. To
-revert the Wi-Fi path, turn `my.printing.network.enable` off: the USB queue
-stays and `Canon_TS5050_WLAN` has to be removed once with
-`lpadmin -x Canon_TS5050_WLAN`, because `hardware.printers` never deletes
-queues.
+Print a test page and scan once with Skanpage after the first activation. The
+driverless PPD already defaults to A4 (`lpoptions -p Canon_TS5050_WLAN -l` shows
+`*A4`), so the WLAN queue sets no `ppdOptions`. To revert the Wi-Fi path, turn
+`my.printing.network.enable` off: the USB queue stays and `Canon_TS5050_WLAN` has
+to be removed once with `lpadmin -x Canon_TS5050_WLAN`, because
+`hardware.printers` never deletes queues.
 
 Gutenprint marks the TS5050 driver EXPERIMENTAL; that now only affects the USB
 queue. If its output is unacceptable, `cnijfilter2` has only the generic TS5000
@@ -242,7 +246,7 @@ On Vivobook:
 ```sh
 cd /home/descryx/nix-config
 git pull
-sudo nh os switch
+nh os switch
 ```
 
 Never run `nix flake update` or edit `flake.lock` on Vivobook or t480. To avoid a

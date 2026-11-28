@@ -22,6 +22,10 @@ directory; it picks the config from the running hostname.
 | `nh os rollback` | roll back to the previous generation |
 | `nh os info` | list system generations |
 
+Run `nh` as your own user, never with `sudo`: it escalates with sudo itself and
+refuses to run as root ("Don't run nh os as root"). This applies to `nh os boot`,
+`nh os test` and `nh os rollback` too.
+
 For filesystem/mount changes (`fileSystems` devices), use `nh os boot` then
 reboot, not `nh os switch`: it tries to remount `/home` and `/` live and fails
 with `failed to restart home.mount`.
@@ -86,19 +90,19 @@ A command-only session gets no TTY, so `ssh host 'sudo ...'` fails with
 "a password is required". Add `-t`:
 
 ```sh
-ssh -t descryx@<ip> 'sudo nh os switch'
+ssh -t descryx@<ip> 'nh os switch'
 ```
 
 Everyday scenarios:
 
 - **Update the laptop**: edit and commit on desk, push, then
-  `ssh -t descryx@<ip>`, `cd ~/nix-config`, `git pull`, `sudo nh os switch`.
+  `ssh -t descryx@<ip>`, `cd ~/nix-config`, `git pull`, `nh os switch`.
   Log lena out first; KDE reads her rc files at login.
 - **Build on desk, install on the laptop** for long builds:
   `nix copy --to ssh-ng://descryx@<ip> "$(nix build --no-link --print-out-paths
-  .#nixosConfigurations.vivobook.config.system.build.toplevel)"`, then `sudo nh
-  os switch` on the laptop. It still evaluates, but everything is already in the
-  store.
+  .#nixosConfigurations.vivobook.config.system.build.toplevel)"`, then run
+  `nh os switch` on the laptop. It still evaluates, but everything is already in
+  the store.
 - **Files for lena**: `scp` them to `/tmp`, then
   `ssh -t descryx@<ip> 'sudo mv /tmp/x /home/lena/... && sudo chown -R
   lena:users /home/lena/...'`. `/home/lena` is 0700, so descryx cannot write
@@ -351,7 +355,7 @@ git push
 # laptop
 cd ~/nix-config
 git pull
-sudo nh os switch
+nh os switch
 ```
 
 Log lena out and back in afterwards: `kcminputrc`, `kxkbrc`, shortcuts and
