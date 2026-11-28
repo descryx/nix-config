@@ -1,7 +1,25 @@
-_: {
+{ config, ... }:
+{
   # lena's per-user defaults. The owner's default-apps bundle points at thunar,
   # nvim, mpv and qbittorrent, which are not part of her profile; she uses
   # Dolphin, which Plasma provides.
+  # Zen's own desktop entry does not claim application/pdf, so a wrapper entry
+  # is needed for it to be a valid PDF handler. Hidden from the application
+  # menu; Okular is still the alternative in "Open with".
+  xdg.dataFile."applications/zen-pdf.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Zen Browser (PDF)
+    Exec=${config.my.zen.package}/bin/zen --name zen %U
+    Icon=zen
+    MimeType=application/pdf;
+    NoDisplay=true
+    StartupNotify=true
+    StartupWMClass=zen
+    Terminal=false
+    Categories=Network;WebBrowser;
+  '';
+
   xdg.mimeApps = {
     enable = true;
 
@@ -18,7 +36,7 @@ _: {
       "text/plain" = "org.kde.kate.desktop";
 
       # Documents
-      "application/pdf" = "org.kde.okular.desktop";
+      "application/pdf" = "zen-pdf.desktop";
       "application/msword" = "libreoffice-writer.desktop";
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document" =
         "libreoffice-writer.desktop";

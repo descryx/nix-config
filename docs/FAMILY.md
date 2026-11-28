@@ -263,6 +263,11 @@ Tokens and passwords live in `~/.thunderbird`, which is live state and not in
 the repo. When an account is removed, revoke its token or app password at the
 provider as well.
 
+PDFs open in Zen by default, because its pdf.js viewer can fill form fields that
+Okular cannot (Okular is still installed for plain reading). Zen's own desktop
+entry does not claim `application/pdf`, so `users/lena/default-apps.nix` installs
+a hidden `zen-pdf.desktop` wrapper and makes it the PDF handler.
+
 KDE PIM (Akonadi, kdepim-runtime, kdepim-addons, Merkuro) is off:
 `my.kdePim.enable = false` on this host. The Plasma Digital Clock therefore has
 no PIM Events plugin (that plugin came from kdepim-addons); it shows date and
