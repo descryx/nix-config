@@ -36,8 +36,12 @@ in
 
       # The SDDM theme and Plasma's wallpaper picker use this package. Install it
       # explicitly so it cannot be garbage-collected while referenced only as a
-      # string.
-      systemPackages = [ pkgs.kdePackages.plasma-workspace-wallpapers ];
+      # string. print-manager is the KCM behind System Settings -> Printers; it
+      # has to be on the system plugin path, where systemsettings looks for it.
+      systemPackages = [
+        pkgs.kdePackages.plasma-workspace-wallpapers
+        pkgs.kdePackages.print-manager
+      ];
     };
 
     # The SDDM theme asks for Cascadia Code; do not depend on another feature

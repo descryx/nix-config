@@ -24,6 +24,7 @@
     kdePim.enable = true;
     photocraft.enable = true;
     printing.enable = true;
+    printing.network.enable = true;
     storage.enable = true;
     nextcloudMount.enable = true;
     sddm.enable = true;

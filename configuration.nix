@@ -46,7 +46,10 @@ in
     kde.enable = lib.mkEnableOption "KDE Plasma 6";
     kdePim.enable = lib.mkEnableOption "KDE PIM base (Akonadi and the Google calendar resource)";
     photocraft.enable = lib.mkEnableOption "Photocraft";
-    printing.enable = lib.mkEnableOption "printing (CUPS + SANE)";
+    printing = {
+      enable = lib.mkEnableOption "printing and scanning (CUPS + SANE)";
+      network.enable = lib.mkEnableOption "network printing and scanning (Avahi, IPP Everywhere, eSCL)";
+    };
     niri.enable = lib.mkEnableOption "niri";
     noctalia.enable = lib.mkEnableOption "noctalia";
     umbriel.enable = lib.mkEnableOption "umbriel";
@@ -134,6 +137,7 @@ in
       kdePim.enable = lib.mkDefault false;
       photocraft.enable = lib.mkDefault false;
       printing.enable = lib.mkDefault false;
+      printing.network.enable = lib.mkDefault false;
 
       # Optional features, off unless a host opts in.
       flatpak.enable = lib.mkDefault false;
