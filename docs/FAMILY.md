@@ -193,23 +193,27 @@ series PPD.
 
 ## Wrong-layout text (Deutsch ↔ Russisch)
 
-lena cycles between `de` and `ru` with Alt+Shift. The US layout stays configured
-as a **spare** layout: `LayoutLoopCount=2` in `kxkbrc` keeps it out of the
-Alt+Shift cycle. descryx reaches it with the private `Ctrl+Alt+Shift+D` toggle
-or from the layout indicator's context menu; the spare is visible in that menu
-by choice.
+lena cycles between `de` and `ru` with Alt+Shift. The US layout is deliberately
+not configured: KWin 6.6's Wayland path cycles every entry in `LayoutList` and
+does not implement the "spare layouts" feature from the KDE handbook, so a third
+layout could not be kept out of the cycle behind a private shortcut.
 
 Typing in the wrong layout is fixed with one action:
 
-- select the text with the mouse and press `Ctrl+Alt+U`: the selection is
-  replaced in place. The paste is done with `dotool` through uinput (KWin does
-  not implement the Wayland virtual-keyboard protocol), so the module loads the
-  `uinput` module and grants the active session access through udev.
-- if the synthetic paste fails, the converted text is still on the clipboard;
-  `Ctrl+V` finishes the job.
-- without a selection, or from the **Layout-Fix** menu entry, only the clipboard
-  is converted; paste it with `Ctrl+V`.
-- a notification shows the direction and the first characters.
+- select the text (mouse or `Ctrl+A`) and press `Ctrl+Alt+U`. The tool sends
+  Ctrl+C to the focused app, reads the copied selection, converts it and sends
+  Ctrl+V, so the selection is replaced in place. It does not depend on the
+  PRIMARY selection, which is why keyboard selections work too.
+- the synthetic keys go through `dotool`/uinput (KWin does not implement the
+  Wayland virtual-keyboard protocol), so the module loads `uinput` and grants
+  the active session access through udev.
+- do not use the hotkey in a terminal: Ctrl+C is SIGINT there.
+- if nothing is selected or the app does not copy on Ctrl+C, the notification
+  says `Keine neue Auswahl kopiert` and nothing is pasted.
+- the **Layout-Fix** menu entry converts the clipboard only; press Ctrl+C first,
+  then paste the result with Ctrl+V.
+- a notification shows the direction and the first characters. A 1.2-second
+  debounce stops a held shortcut from converting and pasting repeatedly.
 
 Direction is detected from the text: Cyrillic becomes German, Latin becomes
 Russian.
@@ -226,11 +230,9 @@ German `y` becomes `я`; punctuation follows the key too (German `?` becomes
 Russian `_`). Only the standard `de` and `ru` (winkeys) layouts are mapped; a
 variant would need a regenerated table.
 
-Both shortcuts are declared in [`users/lena/plasma.nix`](../users/lena/plasma.nix)
-and need one logout/login after a change, because kglobalaccel reads them at
-startup. lena can rebind them in System Settings -> Shortcuts. Keyboard-made
-selections do not always update the PRIMARY selection; if nothing happens,
-Ctrl+C first and press the shortcut again.
+The shortcut is declared in [`users/lena/plasma.nix`](../users/lena/plasma.nix)
+and needs one logout/login after a change, because kglobalaccel reads it at
+startup. lena can rebind it in System Settings -> Shortcuts.
 
 ## Apps and Google Calendar
 

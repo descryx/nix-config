@@ -9,9 +9,10 @@ let
 in
 {
   config = lib.mkIf cfg.enable {
-    # The converter pastes the result itself after the hotkey. On KDE Wayland
-    # the only working path is the Linux input layer (wtype needs a Wayland
-    # protocol KWin does not implement), so dotool needs /dev/uinput.
+    # The converter copies the selection and pastes the result after the
+    # hotkey. On KDE Wayland the only working path is the Linux input layer
+    # (wtype needs a Wayland protocol KWin does not implement), so dotool needs
+    # /dev/uinput.
     boot.kernelModules = [ "uinput" ];
 
     # Give the active local session write access to /dev/uinput without

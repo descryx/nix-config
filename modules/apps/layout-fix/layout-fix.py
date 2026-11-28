@@ -6,20 +6,21 @@ via libxkbcommon 1.13.1, mapping the character each key produces in the German
 layout to the character the same key produces in the Russian layout (the
 "winkeys" default of xkeyboard-config) and back, for the normal and shift level.
 
-Usage without arguments: convert the PRIMARY selection (mouse selection), or
-the clipboard if nothing is selected, then put the result on the clipboard and
-show a notification. Direction is detected from the text: Cyrillic -> German,
-Latin -> Russian.
+Usage without arguments: convert the clipboard (press Ctrl+C first) and leave
+the result there for Ctrl+V.
 
-With --paste (used by the Plasma hotkey) a selection is also replaced in place
-through dotool/uinput. Without it (menu entry) the result only goes to the
-clipboard, so it can be pasted with Ctrl+V.
+With --paste (the Plasma hotkey): copy the focused app's current selection with
+a synthetic Ctrl+C, convert it, and paste the result in place. That works the
+same for mouse selections and keyboard selections such as Ctrl+A, because it
+does not rely on the Wayland PRIMARY selection. A short debounce stops a held
+shortcut from pasting repeatedly.
 
 Only the standard de/ru layouts are covered. Variants (ru phonetic, de
 nodeadkeys, ...) would need a regenerated table.
 """
 
 import argparse
+import os
 import subprocess
 import sys
 import time
@@ -78,11 +79,52 @@ def run(cmd, input_text=None):
     return subprocess.run(cmd, input=input_text, capture_output=True, text=True, check=False)
 
 
-def paste(args):
-    result = run(["wl-paste", *args])
+def read_clipboard():
+    result = run(["wl-paste", "--no-newline"])
     if result.returncode != 0:
         return ""
     return result.stdout
+
+
+def copy_selection():
+    """Copy the focused app's current selection and return it.
+
+    Keyboard selections such as Ctrl+A do not publish the Wayland PRIMARY
+    selection, so ask the app to copy instead. Returns None if nothing new was
+    copied (no selection, or the app does not copy on Ctrl+C).
+    """
+    before = read_clipboard()
+    # Let the hotkey's Ctrl+Alt be released before sending Ctrl+C.
+    time.sleep(0.4)
+    copied = run(["dotool"], input_text="key ctrl+k:46\n")  # k:46 is KEY_C
+    if copied.returncode != 0:
+        return None
+    text = before
+    for _ in range(8):
+        time.sleep(0.1)
+        text = read_clipboard()
+        if text and text != before:
+            return text
+    return None
+
+
+def debounced():
+    """True if a conversion ran less than 1.2 s ago (key repeat guard)."""
+    path = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "layout-fix-last")
+    now = time.time()
+    try:
+        with open(path, encoding="utf-8") as state:
+            last = float(state.read())
+    except (OSError, ValueError):
+        last = 0.0
+    if now - last < 1.2:
+        return True
+    try:
+        with open(path, "w", encoding="utf-8") as state:
+            state.write(str(now))
+    except OSError:
+        pass
+    return False
 
 
 def notify(message):
@@ -95,13 +137,18 @@ def preview(text):
 
 
 def clipboard_mode(paste_after):
-    text = paste(["--primary", "--no-newline"])
-    from_selection = bool(text)
-    if not text:
-        text = paste(["--no-newline"])
-    if not text:
-        notify("Nichts markiert oder kopiert")
-        return 0
+    if paste_after:
+        if debounced():
+            return 0
+        text = copy_selection()
+        if text is None:
+            notify("Keine neue Auswahl kopiert")
+            return 0
+    else:
+        text = read_clipboard()
+        if not text:
+            notify("Zwischenablage ist leer")
+            return 0
 
     converted, direction = convert(text)
     if direction is None:
@@ -113,12 +160,10 @@ def clipboard_mode(paste_after):
         notify("Konnte die Zwischenablage nicht schreiben")
         return 1
 
-    if paste_after and from_selection:
-        # The hotkey's Ctrl+Alt are usually still held when this runs, so wait
-        # before sending Ctrl+V; otherwise the app may see Ctrl+Alt+V.
-        time.sleep(0.4)
-        # k:47 is KEY_V, independent of the active keyboard layout.
-        pasted = run(["dotool"], input_text="key ctrl+k:47\n")
+    if paste_after:
+        # Let the app process the clipboard owner change before pasting.
+        time.sleep(0.15)
+        pasted = run(["dotool"], input_text="key ctrl+k:47\n")  # k:47 is KEY_V
         if pasted.returncode != 0:
             notify(f"{direction}: {preview(converted)} (Strg+V zum Einfügen)")
             return 1
@@ -173,7 +218,7 @@ def main():
     parser.add_argument(
         "--paste",
         action="store_true",
-        help="replace the selection in place after converting (uses dotool/uinput)",
+        help="copy the current selection, convert it and replace it in place",
     )
     args = parser.parse_args()
 

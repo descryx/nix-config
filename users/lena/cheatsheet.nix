@@ -81,8 +81,8 @@ let
           what = "Drucken";
         }
         {
-          keys = "Text Auswählen && Strg + Alt + U && Strg + V";
-          what = "Text in richtige sprache umwandeln";
+          keys = "Text markieren && Strg + Alt + U";
+          what = "Markierten Text ins richtige Tastaturlayout umwandeln";
         }
 
       ];

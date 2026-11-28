@@ -76,7 +76,7 @@
     };
 
     xserver.xkb = {
-      layout = "de,ru,us";
+      layout = "de,ru";
       model = "pc105";
       options = "grp:alt_shift_toggle";
     };
