@@ -1,6 +1,8 @@
 result
 result-*
 *.bin
+__pycache__/
+*.pyc
 
 # QEMU disk images (system.build.vm run from the repo root)
 *.qcow2

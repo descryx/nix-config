@@ -81,7 +81,7 @@ let
           what = "Drucken";
         }
         {
-          keys = "Text markieren && Strg + Alt + U";
+          keys = "Strg + Alt + U";
           what = "Markierten Text ins richtige Tastaturlayout umwandeln";
         }
 

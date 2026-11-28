@@ -79,6 +79,32 @@ def run(cmd, input_text=None):
     return subprocess.run(cmd, input=input_text, capture_output=True, text=True, check=False)
 
 
+def write_clipboard(text):
+    # wl-copy forks a background owner that inherits the pipes. With
+    # capture_output=True subprocess waits for those pipes to close and blocks
+    # until the clipboard is replaced, so detach it from our stdio instead.
+    return subprocess.run(
+        ["wl-copy"],
+        input=text,
+        text=True,
+        check=False,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+
+def runtime_file(name):
+    return os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), name)
+
+
+def debug(message):
+    try:
+        with open(runtime_file("layout-fix.log"), "a", encoding="utf-8") as log:
+            log.write(f"{time.strftime('%H:%M:%S')} {message}\n")
+    except OSError:
+        pass
+
+
 def read_clipboard():
     result = run(["wl-paste", "--no-newline"])
     if result.returncode != 0:
@@ -110,7 +136,7 @@ def copy_selection():
 
 def debounced():
     """True if a conversion ran less than 1.2 s ago (key repeat guard)."""
-    path = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "layout-fix-last")
+    path = runtime_file("layout-fix-last")
     now = time.time()
     try:
         with open(path, encoding="utf-8") as state:
@@ -137,33 +163,47 @@ def preview(text):
 
 
 def clipboard_mode(paste_after):
+    try:
+        open(runtime_file("layout-fix.log"), "w", encoding="utf-8").close()
+    except OSError:
+        pass
+
     if paste_after:
         if debounced():
+            debug("debounced")
             return 0
         text = copy_selection()
         if text is None:
+            debug("no new selection")
             notify("Keine neue Auswahl kopiert")
             return 0
+        debug(f"copied {len(text)} chars: {preview(text)!r}")
     else:
         text = read_clipboard()
         if not text:
+            debug("clipboard empty")
             notify("Zwischenablage ist leer")
             return 0
+        debug(f"clipboard {len(text)} chars: {preview(text)!r}")
 
     converted, direction = convert(text)
     if direction is None:
+        debug("no letters to convert")
         notify("Kein Text zum Umwandeln")
         return 0
+    debug(f"{direction} -> {preview(converted)!r}")
 
-    written = run(["wl-copy"], input_text=converted)
+    written = write_clipboard(converted)
     if written.returncode != 0:
         notify("Konnte die Zwischenablage nicht schreiben")
         return 1
+    debug(f"clipboard now {preview(read_clipboard())!r}")
 
     if paste_after:
         # Let the app process the clipboard owner change before pasting.
         time.sleep(0.15)
         pasted = run(["dotool"], input_text="key ctrl+k:47\n")  # k:47 is KEY_V
+        debug(f"dotool paste rc={pasted.returncode} err={pasted.stderr.strip()!r}")
         if pasted.returncode != 0:
             notify(f"{direction}: {preview(converted)} (Strg+V zum Einfügen)")
             return 1
