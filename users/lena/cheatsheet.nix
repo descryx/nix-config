@@ -80,6 +80,10 @@ let
           keys = "Strg + P";
           what = "Drucken";
         }
+        {
+          keys = "Text Auswählen && Strg + Alt + U && Strg + V";
+          what = "Text in richtige sprache umwandeln";
+        }
 
       ];
     }
