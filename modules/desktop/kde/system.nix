@@ -17,7 +17,11 @@ in
 
     programs = {
       xwayland.enable = true;
-      kde-pim.enable = lib.mkDefault false;
+      # plasma6 enables the KMail/Kontact stack with mkDefault. Keep it off on
+      # this desktop unless the kdePim feature explicitly turns it on (a plain
+      # definition outranks this override); mkDefault false would collide with
+      # plasma6's mkDefault true.
+      kde-pim.enable = lib.mkOverride 500 false;
 
       # KDE's GTK bridge writes GTK settings through dconf.
       dconf.enable = true;

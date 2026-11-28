@@ -242,11 +242,33 @@ The shortcut is declared in [`users/lena/plasma.nix`](../users/lena/plasma.nix)
 and needs one logout/login after a change, because kglobalaccel reads it at
 startup. lena can rebind it in System Settings -> Shortcuts.
 
-## Apps and Google Calendar
+## Apps, mail and calendar
 
 lena's profile ships Parley (vocabulary trainer), Drawy (infinite whiteboard) and
-Merkuro (calendar and contacts). Drawy is not in nixpkgs, so it lives in
-`modules/apps/` and reaches the hosts through the flake overlay.
+Thunderbird (mail, calendar and contacts). Drawy is not in nixpkgs, so it lives
+in `modules/apps/` and reaches the hosts through the flake overlay.
+
+Thunderbird is the PIM. Accounts are added in the GUI because the credentials do
+not belong in the repo:
+
+- Google: Account Settings -> Add Mail Account -> enter the address; Thunderbird
+  opens the Google OAuth page and asks for the mail, calendar and contacts
+  scopes. The Google calendar then appears in the Calendar tab.
+- Yahoo: the same flow; current Thunderbird supports Yahoo OAuth for mail,
+  calendar and address book.
+- mail.ru: choose IMAP/SMTP and use an app password created in the mail.ru
+  security settings. Mail works; calendar support is not assumed.
+
+Tokens and passwords live in `~/.thunderbird`, which is live state and not in
+the repo. When an account is removed, revoke its token or app password at the
+provider as well.
+
+KDE PIM (Akonadi, kdepim-runtime, kdepim-addons, Merkuro) is off:
+`my.kdePim.enable = false` on this host. The Plasma Digital Clock therefore has
+no PIM Events plugin (that plugin came from kdepim-addons); it shows date and
+time only, and the calendar lives in Thunderbird. The old Akonadi Google
+resource and its KWallet entries can be removed or left; nothing in the repo
+uses them anymore.
 
 The wallpaper is Plasma's built-in slideshow plugin. Nix sets the plugin and a
 three-day interval; pick the images once in Desktop Settings -> Wallpaper ->
@@ -254,22 +276,6 @@ Slideshow. The image list lives in the Plasma applet config, not in this repo, s
 it survives rebuilds. Plasma's UI only offers up to 24 hours in its interval
 field; do not change it there, or run `nh os switch` afterwards to restore the
 three-day value.
-
-Google Calendar goes through Akonadi, not Online Accounts. KAccounts would need
-`signon-ui`, which is not packaged, while the Akonadi Google resource does its
-own LibKGAPI OAuth. `my.kdePim.enable` installs akonadi, kdepim-runtime (the
-Google resource) and kdepim-addons system-wide; the last one matters because the
-Digital Clock loads calendar plugins from `QT_PLUGIN_PATH`, not from lena's
-profile.
-
-1. Open Merkuro -> Calendar -> Add calendar -> "Google Calendar and Tasks".
-2. Sign in through the browser; the tokens are stored in KWallet.
-3. Right-click the Digital Clock -> Configure -> Calendar -> enable the PIM
-   Events plugin and select the Google calendar.
-
-That selection is live as well. If Google rejects the OAuth client, fall back to
-the calendar's secret iCal address with the iCal resource: read-only and no
-OAuth, but it works without the account.
 
 ## Spickzettel
 

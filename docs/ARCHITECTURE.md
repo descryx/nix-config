@@ -132,7 +132,6 @@ Because the option default is off, a feature mentioned nowhere is off.
 |---|---|---|
 | core (niri, umbriel, noctalia, zsh, nvim, gaming, ...) | `my.<feature>.enable` | `configuration.nix` (on), overridden per host |
 | kde | `my.kde.enable` | `hosts/vivobook/default.nix` |
-| kdePim | `my.kdePim.enable` | `hosts/vivobook/default.nix` |
 | photocraft | `my.photocraft.enable` | `hosts/vivobook/default.nix` |
 | printing | `my.printing.enable`, `my.printing.network.enable` | `hosts/vivobook/default.nix` |
 | layoutFix | `my.layoutFix.enable` | `hosts/vivobook/default.nix` |

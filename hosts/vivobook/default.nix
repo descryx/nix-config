@@ -21,7 +21,6 @@
     zen.enable = true;
     learnharness.enable = true;
     kde.enable = true;
-    kdePim.enable = true;
     photocraft.enable = true;
     printing.enable = true;
     printing.network.enable = true;
@@ -52,6 +51,7 @@
     yazi.enable = false;
     syncthing.enable = false;
     kdeconnect.enable = false;
+    kdePim.enable = false;
     flatpak.enable = false;
     minecraft.enable = false;
     ollama.enable = false;
