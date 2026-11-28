@@ -43,8 +43,8 @@
   visible user. See docs/FAMILY.md.
 - KDE: the SDDM theme is patched to preselect index 0 (niri/descryx on the
   owner's machines, plasma/lena on the laptop). The owner's GTK dconf values are
-  pinned in modules/desktop/appearance/home.nix; lena uses Thunar, Dolphin is
-  excluded. lena only exists on the Vivobook.
+  pinned in modules/desktop/appearance/home.nix; lena uses Dolphin. lena only
+  exists on the Vivobook.
 - Togglable features are declared in configuration.nix with mkEnableOption and
   their config is wrapped in lib.mkIf.
   The defaults sit next to the declarations in configuration.nix. Hosts set deltas. home.nix

@@ -135,6 +135,7 @@ Because the option default is off, a feature mentioned nowhere is off.
 | kdePim | `my.kdePim.enable` | `hosts/vivobook/default.nix` |
 | photocraft | `my.photocraft.enable` | `hosts/vivobook/default.nix` |
 | printing | `my.printing.enable`, `my.printing.network.enable` | `hosts/vivobook/default.nix` |
+| layoutFix | `my.layoutFix.enable` | `hosts/vivobook/default.nix` |
 | kdeconnect | `my.kdeconnect.enable` | `hosts/desk/default.nix` |
 | nextcloudMount | `my.nextcloudMount.enable` | `hosts/desk/default.nix`, `hosts/vivobook/default.nix` |
 | optional (flatpak, minecraft, ollama, openrgb, tmux) | `my.<feature>.enable` | `hosts/<host>/default.nix` |
@@ -194,9 +195,9 @@ git.
 KDE's GTK bridge also writes dconf values (icon theme, font) when a KDE session
 logs in, and dconf wins over `gtk-3.0/settings.ini` for GTK apps.
 `modules/desktop/appearance/home.nix` pins the owner's values with
-`dconf.settings`, so a rebuild restores them. lena uses Thunar
-(`environment.plasma6.excludePackages` drops Dolphin), and her Ghostty profile
-sets `my.ghostty.windowDecorations = true` to get `window-decoration = auto`.
+`dconf.settings`, so a rebuild restores them. lena uses Dolphin, and her Ghostty
+profile sets `my.ghostty.windowDecorations = true` to get
+`window-decoration = auto`.
 
 lena's look is the Fluent Round Dark global theme from a GPL-3.0 repo in
 `users/lena/theme/fluent-kde.nix`, with its look-and-feel defaults patched to

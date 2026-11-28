@@ -50,6 +50,7 @@ in
       enable = lib.mkEnableOption "printing and scanning (CUPS + SANE)";
       network.enable = lib.mkEnableOption "network printing and scanning (Avahi, IPP Everywhere, eSCL)";
     };
+    layoutFix.enable = lib.mkEnableOption "the German/Russian wrong-layout text fix";
     niri.enable = lib.mkEnableOption "niri";
     noctalia.enable = lib.mkEnableOption "noctalia";
     umbriel.enable = lib.mkEnableOption "umbriel";
@@ -138,6 +139,7 @@ in
       photocraft.enable = lib.mkDefault false;
       printing.enable = lib.mkDefault false;
       printing.network.enable = lib.mkDefault false;
+      layoutFix.enable = lib.mkDefault false;
 
       # Optional features, off unless a host opts in.
       flatpak.enable = lib.mkDefault false;

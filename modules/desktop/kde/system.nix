@@ -19,16 +19,13 @@ in
       xwayland.enable = true;
       kde-pim.enable = lib.mkDefault false;
 
-      # KDE's GTK bridge and Thunar use dconf for GTK settings.
+      # KDE's GTK bridge writes GTK settings through dconf.
       dconf.enable = true;
     };
 
-    # lena uses Thunar; do not pull Dolphin into the Plasma closure.
-    #
     # Electron and Firefox-derived apps should use Wayland in a Plasma session.
+    # Dolphin stays in the Plasma package set now that it is lena's file manager.
     environment = {
-      plasma6.excludePackages = with pkgs.kdePackages; [ dolphin ];
-
       sessionVariables = {
         NIXOS_OZONE_WL = "1";
         MOZ_ENABLE_WAYLAND = "1";

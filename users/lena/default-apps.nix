@@ -1,6 +1,7 @@
 _: {
   # lena's per-user defaults. The owner's default-apps bundle points at thunar,
-  # nvim, mpv and qbittorrent, which are not part of her profile.
+  # nvim, mpv and qbittorrent, which are not part of her profile; she uses
+  # Dolphin, which Plasma provides.
   xdg.mimeApps = {
     enable = true;
 
@@ -13,7 +14,7 @@ _: {
       "x-scheme-handler/unknown" = "zen.desktop";
 
       # Files
-      "inode/directory" = "thunar.desktop";
+      "inode/directory" = "org.kde.dolphin.desktop";
       "text/plain" = "org.kde.kate.desktop";
 
       # Documents

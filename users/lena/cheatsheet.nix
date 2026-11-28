@@ -117,7 +117,7 @@ let
       ];
     }
     {
-      title = "Dateienmanager (Thunar)";
+      title = "Dateienmanager (Dolphin)";
       rows = [
         {
           keys = "Strg + L";

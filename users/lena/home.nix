@@ -18,6 +18,7 @@ in
     ../../modules/apps/learnharness/home.nix
     ../../modules/services/nextcloud-mount/home.nix
     ../../modules/services/nextcloud-upload/home.nix
+    ../../modules/apps/layout-fix/home.nix
     ./plasma.nix
     ./plasma-desktop.nix
     ./theme.nix
@@ -58,8 +59,6 @@ in
     localsend
     zoom-us
     haruna
-    thunar
-    thunar-volman
     ripgrep
     fd
     kdePackages.kcalc

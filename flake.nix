@@ -82,6 +82,7 @@
         localsend-controller = final.callPackage ./modules/desktop/noctalia/localsend-controller.nix { };
         learnharness = final.callPackage ./modules/apps/learnharness/package.nix { };
         drawy = final.callPackage ./modules/apps/drawy/package.nix { };
+        layout-fix = final.callPackage ./modules/apps/layout-fix/package.nix { };
       };
       pkgsWithOverlay = pkgs.extend overlay;
       mkSystem = import ./lib/mk-system.nix {
@@ -100,6 +101,7 @@
           localsend-controller
           learnharness
           drawy
+          layout-fix
           ;
       };
       overlays.default = overlay;

@@ -186,6 +186,47 @@ Gutenprint marks the TS5050 driver EXPERIMENTAL; that now only affects the USB
 queue. If its output is unacceptable, `cnijfilter2` has only the generic TS5000
 series PPD.
 
+## Wrong-layout text (Deutsch ↔ Russisch)
+
+lena cycles between `de` and `ru` with Alt+Shift. The US layout stays configured
+as a **spare** layout: `LayoutLoopCount=2` in `kxkbrc` keeps it out of the
+Alt+Shift cycle. descryx reaches it with the private `Ctrl+Alt+Shift+D` toggle
+or from the layout indicator's context menu; the spare is visible in that menu
+by choice.
+
+Typing in the wrong layout is fixed with one action:
+
+- select the text with the mouse and press `Ctrl+Alt+U`: the selection is
+  replaced in place. The paste is done with `dotool` through uinput (KWin does
+  not implement the Wayland virtual-keyboard protocol), so the module loads the
+  `uinput` module and grants the active session access through udev.
+- if the synthetic paste fails, the converted text is still on the clipboard;
+  `Ctrl+V` finishes the job.
+- without a selection, or from the **Layout-Fix** menu entry, only the clipboard
+  is converted; paste it with `Ctrl+V`.
+- a notification shows the direction and the first characters.
+
+Direction is detected from the text: Cyrillic becomes German, Latin becomes
+Russian.
+
+| Wrong | Fixed | Direction |
+| --- | --- | --- |
+| `ысржт` | `schön` | RU → DE |
+| `руддщ` | `hello` | RU → DE |
+| `ghbdtn` | `привет` | DE → RU |
+| `schön` | `ысржт` | DE → RU |
+
+The mapping follows physical keys, so a German `z` becomes Russian `н` and a
+German `y` becomes `я`; punctuation follows the key too (German `?` becomes
+Russian `_`). Only the standard `de` and `ru` (winkeys) layouts are mapped; a
+variant would need a regenerated table.
+
+Both shortcuts are declared in [`users/lena/plasma.nix`](../users/lena/plasma.nix)
+and need one logout/login after a change, because kglobalaccel reads them at
+startup. lena can rebind them in System Settings -> Shortcuts. Keyboard-made
+selections do not always update the PRIMARY selection; if nothing happens,
+Ctrl+C first and press the shortcut again.
+
 ## Apps and Google Calendar
 
 lena's profile ships Parley (vocabulary trainer), Drawy (infinite whiteboard) and

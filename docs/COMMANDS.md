@@ -65,7 +65,7 @@ run="$(nix build --no-link --print-out-paths .#nixosConfigurations.vivobook.conf
   to another path.
 - 4 GiB RAM, 4 cores, 20 GiB disk (`virtualisation.vmVariant` in
   `hosts/vivobook/default.nix`).
-- Tests: Plasma start, SDDM and theme assets, Thunar, Ghostty, the apps, the
+- Tests: Plasma start, SDDM and theme assets, Dolphin, Ghostty, the apps, the
   clock and calendar plugin UI, and evaluation/activation errors.
 - Does not test: Wi-Fi and Bluetooth (MT7902), GPU, audio, suspend, the printer
   and scanner (no LAN multicast or USB passthrough in the VM), and Google OAuth
@@ -212,9 +212,8 @@ systemctl --user start nextcloud-upload.service
 journalctl --user -u nextcloud-upload.service -b
 ```
 
-Thunar's thumbnail mode is set to always for the Vivobook in
-`users/lena/nextcloud.nix`; `hosts/vivobook/default.nix` enables `programs.xfconf`
-so Thunar can read it.
+Dolphin thumbnails come from the KDE thumbnailers listed in
+`users/lena/nextcloud.nix`; there is no Xfconf/Thunar setting to manage anymore.
 
 ## Umbriel config
 
@@ -289,8 +288,8 @@ as lena) instead of installing Plasma on desk.
 Files: `users/lena/plasma.nix` holds the high-level plasma-manager options
 (keyboard layouts, wallpaper, look-and-feel); `plasma-desktop.nix` holds the
 settings captured from her session; `theme.nix` packages the Fluent global
-theme, Win11 color scheme/icons, Bibata cursors and Kuro splash. Thunar
-is her file manager, Dolphin is excluded, and Ghostty uses native KDE decorations
+theme, Win11 color scheme/icons, Bibata cursors and Kuro splash. Dolphin
+is her file manager, and Ghostty uses native KDE decorations
 (`my.ghostty.windowDecorations`). Home-manager generations are per user, the
 system generation is shared with descryx. No password is stored in the repo.
 

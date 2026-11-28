@@ -6,13 +6,12 @@
     folders = [ "Documents" ];
   };
 
-  # Thunar and Tumbler need these for video, PDF and WebP thumbnails.
+  # Dolphin thumbnails for video, PDF and extra image formats. These are the
+  # KDE thumbnailers (KIO plugins), not the Thunar/Tumbler stack. The old
+  # Xfconf "thumbnail mode" setting disappeared with Thunar.
   home.packages = with pkgs; [
-    ffmpegthumbnailer
-    poppler-utils
-    webp-pixbuf-loader
+    kdePackages.ffmpegthumbs
+    kdePackages.kdegraphics-thumbnailers
+    kdePackages.kimageformats
   ];
-
-  # Thunar 4.20 stores this in Xfconf. "always" also thumbnails FUSE mounts.
-  xfconf.settings.thunar."misc-thumbnail-mode" = "THUNAR_THUMBNAIL_MODE_ALWAYS";
 }
