@@ -206,9 +206,12 @@ Typing in the wrong layout is fixed with one action:
   PRIMARY selection, which is why keyboard selections work too.
 - the synthetic keys go through `dotool`/uinput (KWin does not implement the
   Wayland virtual-keyboard protocol), so the module loads `uinput` and grants
-  the active session access through udev. Apps match Ctrl+C/Ctrl+V by keysym,
-  so the tool switches to the German layout for those keys and restores the
-  original layout afterwards.
+  the active session access through udev. A `dotoold` user service keeps the
+  virtual input device alive so a hotkey does not pay the device setup cost;
+  without it the script falls back to a slower one-shot `dotool`.
+- apps match Ctrl+C/Ctrl+V by keysym, so the tool switches to the German layout
+  through KWin's `org.kde.KeyboardLayouts` D-Bus interface for those keys and
+  restores the original layout afterwards.
 - do not use the hotkey in a terminal: Ctrl+C is SIGINT there.
 - if nothing is selected or the app does not copy on Ctrl+C, the notification
   says `Keine neue Auswahl kopiert` and nothing is pasted. Kate's "Smart Copy

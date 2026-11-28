@@ -100,9 +100,18 @@ def runtime_file(name):
 def get_layout():
     """Current KWin layout index, or None if the D-Bus interface is missing."""
     result = run(
-        ["busctl", "--user", "call", "org.kde.keyboard", "/Layouts", "org.kde.keyboard", "getLayout"]
+        [
+            "busctl",
+            "--user",
+            "call",
+            "org.kde.keyboard",
+            "/Layouts",
+            "org.kde.KeyboardLayouts",
+            "getLayout",
+        ]
     )
     if result.returncode != 0:
+        debug(f"getLayout failed: {result.stderr.strip()!r}")
         return None
     parts = result.stdout.split()
     if parts and parts[-1].isdigit():
@@ -111,30 +120,107 @@ def get_layout():
 
 
 def set_layout(index):
-    return (
-        run(
-            [
-                "busctl",
-                "--user",
-                "call",
-                "org.kde.keyboard",
-                "/Layouts",
-                "org.kde.keyboard",
-                "setLayout",
-                "u",
-                str(index),
-            ]
-        ).returncode
-        == 0
+    result = run(
+        [
+            "busctl",
+            "--user",
+            "call",
+            "org.kde.keyboard",
+            "/Layouts",
+            "org.kde.KeyboardLayouts",
+            "setLayout",
+            "u",
+            str(index),
+        ]
     )
+    if result.returncode != 0:
+        debug(f"setLayout {index} failed: {result.stderr.strip()!r}")
+        return False
+    return True
 
 
 def debug(message):
+    now = time.time()
+    stamp = time.strftime("%H:%M:%S", time.localtime(now)) + f".{int((now % 1) * 1000):03d}"
     try:
         with open(runtime_file("layout-fix.log"), "a", encoding="utf-8") as log:
-            log.write(f"{time.strftime('%H:%M:%S')} {message}\n")
+            log.write(f"{stamp} {message}\n")
     except OSError:
         pass
+
+
+def millis(start):
+    return int((time.monotonic() - start) * 1000)
+
+
+class Dotool:
+    """One dotool process for copy and paste, so the virtual device is set up once."""
+
+    KEY_LEFTCTRL = 29
+    KEY_LEFTALT = 56
+    KEY_LEFTSHIFT = 42
+    KEY_C = 46
+    KEY_V = 47
+
+    def __init__(self):
+        pipe = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "dotool-pipe")
+        env = os.environ.copy()
+        env["DOTOOL_PIPE"] = pipe
+        if os.path.exists(pipe):
+            command = ["dotoolc"]
+            self.backend = "dotoolc"
+        else:
+            command = ["dotool"]
+            self.backend = "dotool"
+        self.proc = subprocess.Popen(
+            command,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            text=True,
+            bufsize=1,
+            env=env,
+        )
+
+    def send(self, *actions):
+        for action in actions:
+            self.proc.stdin.write(action + "\n")
+        self.proc.stdin.flush()
+
+    def close(self):
+        if self.proc.poll() is None:
+            try:
+                self.proc.stdin.close()
+            except OSError:
+                pass
+            try:
+                self.proc.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.proc.wait()
+        error = ""
+        if self.proc.stderr:
+            error = self.proc.stderr.read().strip()
+        return self.proc.returncode, error
+
+
+def wait_for_clipboard_change(before, timeout=0.8):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        text = read_clipboard()
+        if text and text != before:
+            return text
+        time.sleep(0.02)
+    return None
+
+
+def wait_for_clipboard(text, timeout=0.4):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if read_clipboard() == text:
+            return True
+        time.sleep(0.02)
+    return False
 
 
 def read_clipboard():
@@ -142,28 +228,6 @@ def read_clipboard():
     if result.returncode != 0:
         return ""
     return result.stdout
-
-
-def copy_selection():
-    """Copy the focused app's current selection and return it.
-
-    Keyboard selections such as Ctrl+A do not publish the Wayland PRIMARY
-    selection, so ask the app to copy instead. Returns None if nothing new was
-    copied (no selection, or the app does not copy on Ctrl+C).
-    """
-    before = read_clipboard()
-    # Let the hotkey's Ctrl+Alt be released before sending Ctrl+C.
-    time.sleep(0.4)
-    copied = run(["dotool"], input_text="key ctrl+k:46\n")  # k:46 is KEY_C
-    if copied.returncode != 0:
-        return None
-    text = before
-    for _ in range(8):
-        time.sleep(0.1)
-        text = read_clipboard()
-        if text and text != before:
-            return text
-    return None
 
 
 def debounced():
@@ -224,22 +288,38 @@ def clipboard_mode(paste_after):
         debug("debounced")
         return 0
 
+    start = time.monotonic()
+    dotool = Dotool()
+    debug(f"injector {dotool.backend}")
+    before = read_clipboard()
+
     # Apps match Ctrl+C/Ctrl+V by keysym, not keycode. With the Russian layout
     # active, physical C/V are с/м, so the app would not copy or paste. Do the
     # synthetic keys with the German layout and restore the original afterwards.
     layout = get_layout()
+    debug(f"layout {layout}")
     switched = False
     if layout is not None and layout != 0:
         debug(f"layout {layout} -> 0 for copy/paste")
         switched = set_layout(0)
 
+    pasted = False
     try:
-        text = copy_selection()
+        # Release the hotkey modifiers instead of sleeping for them, then copy.
+        dotool.send(
+            f"keyup k:{Dotool.KEY_LEFTALT}",
+            f"keyup k:{Dotool.KEY_LEFTCTRL}",
+            f"keyup k:{Dotool.KEY_LEFTSHIFT}",
+            f"key ctrl+k:{Dotool.KEY_C}",
+        )
+        debug(f"copy sent at {millis(start)} ms")
+
+        text = wait_for_clipboard_change(before)
         if text is None:
-            debug(f"no new selection (layout {layout})")
+            debug(f"no new selection at {millis(start)} ms (layout {layout})")
             notify("Keine neue Auswahl kopiert")
             return 0
-        debug(f"copied {len(text)} chars: {preview(text)!r}")
+        debug(f"copied {len(text)} chars at {millis(start)} ms: {preview(text)!r}")
 
         converted, direction = convert(text)
         if direction is None:
@@ -251,21 +331,29 @@ def clipboard_mode(paste_after):
         if write_clipboard(converted).returncode != 0:
             notify("Konnte die Zwischenablage nicht schreiben")
             return 1
-        debug(f"clipboard now {preview(read_clipboard())!r}")
-
-        # Let the app process the clipboard owner change before pasting.
-        time.sleep(0.15)
-        pasted = run(["dotool"], input_text="key ctrl+k:47\n")  # k:47 is KEY_V
-        debug(f"dotool paste rc={pasted.returncode} err={pasted.stderr.strip()!r}")
-        if pasted.returncode != 0:
-            notify(f"{direction}: {preview(converted)} (Strg+V zum Einfügen)")
+        if not wait_for_clipboard(converted):
+            debug(f"clipboard read-back failed at {millis(start)} ms")
+            notify("Konnte die Zwischenablage nicht schreiben")
             return 1
-        notify(f"{direction}: {preview(converted)}")
-        return 0
+        debug(f"clipboard ready at {millis(start)} ms")
+
+        dotool.send(f"key ctrl+k:{Dotool.KEY_V}")
+        # Let KWin and the app process the paste before the layout changes back,
+        # otherwise the Ctrl+V keysym is translated with the restored layout.
+        time.sleep(0.05)
+        debug(f"paste sent at {millis(start)} ms")
+        pasted = True
     finally:
+        rc, err = dotool.close()
         if switched and layout is not None:
             set_layout(layout)
-            debug(f"layout restored to {layout}")
+            debug(f"layout restored to {layout} at {millis(start)} ms")
+        debug(f"dotool rc={rc} err={err!r}")
+
+    if pasted:
+        notify(f"{direction}: {preview(converted)}")
+        debug(f"done at {millis(start)} ms")
+    return 0
 
 
 def selftest():
