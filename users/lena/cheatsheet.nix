@@ -81,6 +81,10 @@ let
           what = "Drucken";
         }
         {
+          keys = "Strg + V";
+          what = "Clipboard";
+        }
+        {
           keys = "Strg + Alt + U";
           what = "Markierten Text ins richtige Tastaturlayout umwandeln";
         }
