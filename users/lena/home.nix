@@ -51,11 +51,6 @@ in
     };
   };
 
-  # Mail, calendar and contacts. Accounts are added in the GUI because Google
-  # and Yahoo use OAuth and mail.ru needs an app password; no credentials go
-  # into the repo.
-  programs.thunderbird.enable = true;
-
   home.packages = with pkgs; [
     libreoffice-qt
     opencodeDesktop
