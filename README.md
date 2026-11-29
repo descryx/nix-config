@@ -7,7 +7,13 @@ user gets store copies so her config never depends on my home directory.
 
 <img src="screenshots/showcase.webp" width="100%" alt="Umbriel with Noctalia on the desk machine">
 
-<img src="screenshots/nvim.webp" width="100%" alt="Neovim configuration">
+<details>
+  <summary>Neovim setup</summary>
+  <br>
+  <p align="center">
+    <img src="screenshots/nvim.webp" width="100%" alt="Neovim configuration">
+  </p>
+</details>
 
 | Device | Hostname | Hardware | Config |
 |--------|----------|----------|--------|
