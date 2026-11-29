@@ -62,6 +62,8 @@
 - nix flake check
 - ./scripts/check-systems.sh (catches missing paths and bad derivations that
   flake check misses)
+- ./scripts/check-docs-paths.sh (catches docs naming paths that moved; also a
+  pre-commit hook)
 - Report what was and was not actually tested. A switch defaulting to false can
   make a program silently disappear, so confirm each host still enables what it
   had (nix store diff-closures against the previous build).

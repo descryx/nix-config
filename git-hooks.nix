@@ -13,6 +13,12 @@ let
     exec ${pkgs.bash}/bin/bash ${./scripts/noctalia-scrub.sh} "$@"
   '';
 
+  # Same reason as noctaliaScrub: the hook runs in a sandbox without a usable PATH.
+  docsPaths = pkgs.writeShellScriptBin "check-docs-paths" ''
+    export PATH="${pkgs.bash}/bin:${pkgs.coreutils}/bin:${pkgs.gnugrep}/bin:${pkgs.gnused}/bin:$PATH"
+    exec ${pkgs.bash}/bin/bash ${./scripts/check-docs-paths.sh} "$@"
+  '';
+
   check = inputs.git-hooks.lib.${system}.run {
     src = ./.;
     hooks = {
@@ -47,6 +53,15 @@ let
       check-toml.enable = true;
       # Catch PEM private-key headers ("-----BEGIN ... PRIVATE KEY-----").
       detect-private-keys.enable = true;
+      # A doc naming a path that no longer exists. always_run because the
+      # dangerous case is a rename in code with the docs left untouched.
+      docs-paths = {
+        enable = true;
+        name = "check-docs-paths";
+        entry = "${docsPaths}/bin/check-docs-paths";
+        always_run = true;
+        pass_filenames = false;
+      };
     };
   };
 in

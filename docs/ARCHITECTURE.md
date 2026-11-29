@@ -43,6 +43,12 @@ forces instantiation of each host's system in its own short-lived `nix eval`
 process; it stays a script rather than a flake check so the heaviest command
 stays light.
 
+`scripts/check-docs-paths.sh` checks the other direction: every repo path that
+README.md, AGENTS.md or docs/*.md mention still exists (backticked paths, image
+`sources` and link targets). It runs as an always-on pre-commit hook, so a
+rename that leaves stale docs behind fails the commit instead of rotting
+silently. Vendored markdown under modules/ is out of scope.
+
 Custom packages come from an overlay defined once in `flake.nix` that
 `callPackage`s the derivations kept next to the feature that uses them
 (`modules/desktop/niri/niri-zoom.nix`,

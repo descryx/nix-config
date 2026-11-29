@@ -275,8 +275,16 @@ not instantiate the systems. For derivation-time errors (e.g. a moved path):
 
 `nix fmt` formats Nix files (treefmt: nixfmt + deadnix). `.envrc` loads the dev
 shell via direnv and its `shellHook` installs the git hooks (nixfmt, deadnix,
-statix, check-toml, detect-private-keys, noctalia-scrub, ripsecrets). Run them by
-hand with `nix develop -c pre-commit run --all-files`.
+statix, check-toml, detect-private-keys, noctalia-scrub, ripsecrets,
+check-docs-paths). Run them by hand with `nix develop -c pre-commit run
+--all-files`.
+
+Docs are checked the same way - it fails when a doc names a repo path that no
+longer exists:
+
+```sh
+./scripts/check-docs-paths.sh   # README.md, AGENTS.md, docs/*.md
+```
 
 ## KDE profile (lena's laptop)
 
@@ -346,6 +354,7 @@ Then the normal cycle:
 nix fmt
 nix flake check
 ./scripts/check-systems.sh
+./scripts/check-docs-paths.sh
 git commit -am "..."   # or split
 git push
 ```
