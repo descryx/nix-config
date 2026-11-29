@@ -99,7 +99,7 @@ in
       # Core features, on for both hosts.
       appearance.enable = lib.mkDefault true;
       sddm.enable = lib.mkDefault true;
-      niri.enable = lib.mkDefault true;
+      niri.enable = lib.mkDefault false;
       noctalia.enable = lib.mkDefault true;
       umbriel.enable = lib.mkDefault true;
       gaming.enable = lib.mkDefault true;
