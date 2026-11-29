@@ -99,6 +99,11 @@ split.
 A feature never splits across categories: its `system.nix`, `home.nix` and
 `config/` stay in one folder. Per-machine differences live in `hosts/<host>/`.
 
+Runtime-only state is the exception, and only when a rebuild would defeat the
+purpose: `modules/desktop/umbriel/mode.sh` switches the running session between
+the scrolling setup and a mouse-friendly one through `umbriel config set`. It is
+a home-manager package, not an option; `docs/COMMANDS.md` covers the usage.
+
 ## Toggles
 
 Every feature has an `enable` option. `lib.mkEnableOption` defaults to off;

@@ -78,3 +78,18 @@ default_focused = true
 # The music scratchpad relies on the spawn_when_empty launch token. Chrome's
 # --app id suffix changes, so an app_id window rule is not reliable; do not
 # try to match SoundCloud by id here.
+
+# Mouse mode: the workspace layout decides decorations, so `umbriel-mode mouse`
+# only has to switch the layout. Bars appear on stacking workspaces and vanish
+# again in scrolling, including for windows floated by hand in stacking.
+[[window_rule]]
+match.layout = "stacking"
+title_bar = "on"
+
+# kitty and Ghostty run frameless here (hide_window_decorations yes,
+# window-decoration = none), so `on` has nothing to inherit. Force a bar for
+# them in mouse mode only; Chrome, Zen and friends keep their own decorations.
+[[window_rule]]
+match.layout = "stacking"
+match.app_id = [ "^com[.]mitchellh[.]ghostty$", "^kitty$" ]
+title_bar = "forced"

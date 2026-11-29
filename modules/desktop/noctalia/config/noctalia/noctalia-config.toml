@@ -12,7 +12,38 @@ blur_intensity = 0.0
 tint_intensity = 0.0
 
 [bar]
-order = [ "default" ]
+order = [ "default", "Mouse" ]
+
+    [bar.Mouse]
+    background_opacity = 0.84999998100101948
+    border = "#4C4C4C"
+    border_width = 0.5
+    concave_edge_corners = false
+    enabled = false
+    end = [
+        "media_3",
+        "spacer_2",
+        "tray",
+        "notifications",
+        "network",
+        "ram",
+        "temp",
+        "bluetooth",
+        "input_volume",
+        "volume",
+        "brightness",
+        "battery"
+    ]
+    font_family = "Cascadia Code"
+    font_weight = 400
+    hover_highlight = false
+    margin_ends = 1
+    padding = 12
+    position = "bottom"
+    radius = 4
+    shadow = false
+    start = [ "control-center", "launcher", "spacer_2", "workspaces", "spacer_2", "taskbar", "bar_15" ]
+    thickness = 40
 
     [bar.default]
     background_opacity = 0.74999998323619366
@@ -22,6 +53,7 @@ order = [ "default" ]
     capsule_thickness = 0.99999998137354851
     center = [ "clock", "notifications", "privacy" ]
     concave_edge_corners = false
+    enabled = true
     end = [
         "media_2",
         "tray",
@@ -52,6 +84,7 @@ order = [ "default" ]
 
         [bar.default.monitor.DP-2]
         auto_hide = true
+        enabled = false
         position = "left"
         reserve_space = false
 
@@ -62,7 +95,7 @@ order = [ "default" ]
         enabled = true
         fill = "surface_container"
         id = "g2"
-        members = [ "bluetooth", "seperator", "status_3", "mirror_2", "bar_14", "bar_13" ]
+        members = [ "bluetooth", "seperator", "status_3", "bar_14", "bar_13" ]
         opacity = 0.0
         padding = 0.0
 
@@ -273,25 +306,28 @@ widget_order = [
 [dock]
 active_scale = 1.2000000178813934
 auto_hide = true
-background_opacity = 0.4999999888241291
+auto_hide_reveal_delay_ms = 0
+background_opacity = 0.74999998323619366
 border_width = 0.5
 colorize_icons = true
 concave_edge_corners = false
 enabled = false
 icon_size = 24
+launcher_icon = "menu-3"
 launcher_position = "start"
-magnification_scale = 1.5000000074505806
+magnification_scale = 1.1500000022351742
+pinned = [ "com.mitchellh.ghostty", "zen", "dev.noctalia.luciole" ]
 radius = 12
 reserve_space = false
 shadow = false
 show_dots = true
-show_instance_count = false
+show_instance_count = true
 
 [hooks]
 battery_charging = "noctalia msg power-set performance"
 battery_discharging = "noctalia msg power-set balanced"
 battery_plugged = "noctalia msg power-set performance"
-started = "noctalia msg bluetooth-disable & noctalia msg caffeine-enable & noctalia msg desktop-widgets-hide"
+started = "umbriel-mode sync-bars; noctalia msg bluetooth-disable & noctalia msg caffeine-enable & noctalia msg desktop-widgets-hide & noctalia msg dock-hide"
 
 [hot_corners.top_left]
 action = "window_switcher"
@@ -1040,11 +1076,12 @@ builtin = "Ayu"
 community_palette = "ADW"
 custom_palette = "redhc"
 mode = "dark"
+shell_mode = "auto"
 source = "custom"
 wallpaper_scheme = "m3-rainbow"
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "luciole", "niri", "qt", "umbriel" ]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
     community_ids = [ "gimp", "libreoffice", "obs" ]
 
         [theme.templates.user.palette_creator_live]
@@ -1287,6 +1324,11 @@ type = "prponkshe/umbriel-displays:bar"
 [widget.bar_14]
 type = "noctalia/umbriel-companion:bar"
 
+[widget.bar_15]
+group_capsule = false
+show_label = false
+type = "samxu29/umbriel-scratchpad:bar"
+
 [widget.bar_2]
 show_resolution = false
 type = "raycursive/niri-displays:bar"
@@ -1323,6 +1365,9 @@ tooltip_format = "[{:%d-%m-%y / %H:%M:%S}]"
     [widget.clock.actions]
     left = "panel-toggle control-center"
 
+[widget.control-center]
+glyph = "menu-2"
+
 [widget.cpu]
 visualization = "graph"
 
@@ -1331,7 +1376,7 @@ type = "shangshui0302/github-kanban:github"
 
 [widget.media]
 artist_first = false
-enabled = false
+enabled = true
 hide_when_no_media = true
 rotate_album_art = true
 show_progress = true
@@ -1345,6 +1390,10 @@ background_width = 220
 corner_rounding = 100
 type = "pulser/hover-widgets:media"
 visualiser_color = "secondary"
+
+[widget.media_3]
+corner_rounding = 100
+type = "pulser/hover-widgets:media"
 
 [widget.mirror]
 enabled = false
@@ -1406,6 +1455,10 @@ custom_image = "/home/descryx/Pictures/telegram/nix-snowflake-white.svg"
 [widget.shelf]
 type = "alok-debnath/shelf:shelf"
 
+[widget.spacer_2]
+length = 15
+type = "spacer"
+
 [widget.stack]
 compact = true
 displayMode = "numbered_rail"
@@ -1437,6 +1490,13 @@ visualization = "gauge"
 
 [widget.taskbar]
 colorize_icons = true
+focused_output_only = true
+icon_scale = 1.3000000000000003
+only_active_workspace = true
+pinned = [ "ghostty", "zen", "luciole" ]
+show_window_title = true
+show_workspace_label = false
+window_title_max_width = 80
 
 [widget.toggle]
 type = "decksters-lab/palette-creator:toggle"
@@ -1494,6 +1554,9 @@ type = "mera/localsend:widget"
 
 [widget.widget_8]
 type = "0rgl/localsend-plus:widget"
+
+[widget.widget_9]
+type = "omerfuyar/overview:widget"
 
 [widget.workspaces]
 active_pill_size = 2.0

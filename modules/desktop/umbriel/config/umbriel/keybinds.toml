@@ -11,6 +11,7 @@
 
 "Mod+F1" = { action = "cheatsheet-toggle", repeat = false }
 "Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+Shift+M" = { action = "spawn umbriel-mode toggle", repeat = false }
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+B" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 "Mod+Alt+B" = { action = "spawn noctalia msg settings-toggle", repeat = false }
