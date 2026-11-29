@@ -22,7 +22,7 @@ order = [ "default", "Mouse" ]
     capsule_thickness = 0.74999998696148396
     center = []
     concave_edge_corners = false
-    enabled = false
+    enabled = true
     end = [
         "media",
         "spacer_2",
@@ -41,8 +41,8 @@ order = [ "default", "Mouse" ]
     font_family = "Cascadia Code"
     font_weight = 400
     hover_highlight = true
-    margin_edge = 1
-    margin_ends = 1
+    margin_edge = 0
+    margin_ends = 0
     padding = 12
     position = "bottom"
     radius = 2
@@ -83,7 +83,7 @@ order = [ "default", "Mouse" ]
     capsule_thickness = 0.99999998137354851
     center = [ "clock", "notifications", "privacy" ]
     concave_edge_corners = false
-    enabled = true
+    enabled = false
     end = [
         "media_2",
         "tray",
