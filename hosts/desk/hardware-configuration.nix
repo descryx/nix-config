@@ -74,6 +74,7 @@
       options = [
         "defaults"
         "nofail"
+        "x-systemd.device-timeout=5s"
         "compress=zstd"
       ];
     };
@@ -88,38 +89,26 @@
       ];
     };
 
-    "/mnt/old-ssd-2" = {
-      device = "/dev/disk/by-label/old-ssd-2";
-      fsType = "ntfs3";
-      options = [
-        "defaults"
-        "nofail"
-        "uid=1000"
-        "gid=100"
-        "rw"
-      ];
-    };
-
-    "/mnt/old-ssd" = {
-      device = "/dev/disk/by-label/old-ssd";
-      fsType = "ntfs3";
-      options = [
-        "defaults"
-        "nofail"
-        "uid=1000"
-        "gid=100"
-        "rw"
-      ];
-    };
-
-    "/mnt/cachyos-drive" = {
-      device = "/dev/disk/by-label/cachyos-drive";
+    "/mnt/ssd512" = {
+      device = "/dev/disk/by-label/ssd512";
       fsType = "btrfs";
       options = [
         "defaults"
         "nofail"
+        "x-systemd.device-timeout=5s"
         "compress=zstd"
-      ]; # compress=zstd makes it faster and saves space
+      ];
+    };
+
+    "/mnt/ssd240" = {
+      device = "/dev/disk/by-label/ssd240";
+      fsType = "btrfs";
+      options = [
+        "defaults"
+        "nofail"
+        "x-systemd.device-timeout=5s"
+        "compress=zstd"
+      ];
     };
   };
 

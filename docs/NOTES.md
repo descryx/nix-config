@@ -6,14 +6,12 @@ Tutors and working notes. Day-to-day commands are in [COMMANDS.md](COMMANDS.md).
 
 Filesystems are identified by label, not UUID, so no disk IDs live in the repo:
 btrfs root `nixos`, ESP `boot`, plus data disks (`games`, `very-hard-drive`,
-`cachyos-drive`, `old-ssd`, `old-ssd-2`). Check with `lsblk -o
-NAME,SIZE,FSTYPE,LABEL,UUID`.
+`ssd512`, `ssd240`). Check with `lsblk -o NAME,SIZE,FSTYPE,LABEL,UUID`.
 
 ```sh
-sudo btrfs filesystem label /               nixos       # root btrfs
-sudo fatlabel /dev/disk/by-uuid/<ESP-UUID>  boot        # EFI; unmount /boot first
-# NTFS: unmount the volume first; ntfslabel ships in ntfs3g (nix shell nixpkgs#ntfs3g)
-sudo ntfslabel /dev/disk/by-uuid/<UUID>     old-ssd-2
+sudo btrfs filesystem label /                          nixos   # root btrfs
+sudo fatlabel /dev/disk/by-uuid/<ESP-UUID>             boot    # EFI; unmount /boot first
+sudo btrfs filesystem label /dev/disk/by-uuid/<UUID>   ssd512  # data disk; unmount first
 ```
 
 A mount's `device` change takes effect at boot: `nh os boot` then reboot, not

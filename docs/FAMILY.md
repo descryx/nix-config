@@ -29,7 +29,7 @@ in [ARCHITECTURE.md](ARCHITECTURE.md); everyday commands are in
    "Always keep on this device" before copying; BitLocker volumes must be
    decrypted from Windows first. Shut Windows down fully, not Fast Startup.
 2. Copy that USB to desk before reusing it as the installer. Desk has space on
-   `/home`, `/mnt/games` and `/mnt/cachyos-drive`. The same USB can then be
+   `/home`, `/mnt/games` and `/mnt/very-hard-drive`. The same USB can then be
    written with the NixOS 26.05 ISO. Ventoy is the alternative if you need the
    ISO and data on one USB.
 3. The 26.05 installer ISO uses the 6.18 kernel and has no MT7902 driver. Use
