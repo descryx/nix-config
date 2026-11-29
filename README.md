@@ -5,17 +5,9 @@ config for my machines and a second user. Inputs are pinned in `flake.lock`;
 dotfiles are symlinked out of the store so they stay editable, while the second
 user gets store copies so her config never depends on my home directory.
 
-<img src="screenshots/desktop-screen-1.png" width="100%" alt="desktop screenshot 1">
+<img src="screenshots/showcase.webp" width="100%" alt="Umbriel with Noctalia on the desk machine">
 
-<details>
-  <summary>More screenshots</summary>
-  <br>
-  <p align="center">
-    <img src="screenshots/desktop-screen-3.png" width="49%" alt="desktop screenshot 3">
-    <img src="screenshots/niri-anim-1.gif" width="49%" alt="niri animation">
-    <img src="screenshots/nvim.png" width="49%" alt="nvim screenshot">
-  </p>
-</details>
+<img src="screenshots/nvim.webp" width="100%" alt="Neovim configuration">
 
 | Device | Hostname | Hardware | Config |
 |--------|----------|----------|--------|
