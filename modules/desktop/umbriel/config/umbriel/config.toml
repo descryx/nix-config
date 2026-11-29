@@ -32,6 +32,10 @@ show_cheatsheet = false
 
 [include.optional]
 files = [
-    "noctalia.toml",
-    "noctalia-override.toml",
+  "noctalia.toml",
 ]
+[colors.overview]
+background_tint = "#00000099"
+workspace_background = "#00000000"
+
+
