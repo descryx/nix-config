@@ -9,6 +9,9 @@ let
   opencodeCli = unstable.opencode;
 in
 {
+  # Opt-in list, unlike users/descryx/home.nix which imports every
+  # modules/**/home.nix. A new shared home module must be added here explicitly,
+  # otherwise lena silently does not get it.
   imports = [
     ../../lib/user-options.nix
     ../../modules/apps/zsh/home.nix
