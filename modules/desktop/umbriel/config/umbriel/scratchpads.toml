@@ -8,6 +8,8 @@
 name = "obsidian"
 spawn_when_empty = "obsidian \"$HOME/vaults/obsidian\""
 hide_when_empty = true
+layout.mode = "scrolling"
+layout.scrolling.default_extent_fraction = 1.0
 
 # SoundCloud as a Chrome app. The pad is tiled so the all-Chrome
 # default_scrolling_extent = 1.0 rule applies; the spawn_when_empty launch
