@@ -18,32 +18,62 @@ order = [ "default", "Mouse" ]
     background_opacity = 0.84999998100101948
     border = "#4C4C4C"
     border_width = 0.5
+    capsule_radius = 4
+    capsule_thickness = 0.74999998696148396
+    center = []
     concave_edge_corners = false
     enabled = false
     end = [
-        "media_3",
+        "media",
         "spacer_2",
         "tray",
         "notifications",
-        "network",
-        "ram",
-        "temp",
+        "group:g2",
+        "group:g1",
         "bluetooth",
         "input_volume",
         "volume",
         "brightness",
-        "battery"
+        "battery",
+        "spacer_2",
+        "clock"
     ]
     font_family = "Cascadia Code"
     font_weight = 400
-    hover_highlight = false
+    hover_highlight = true
+    margin_edge = 1
     margin_ends = 1
     padding = 12
     position = "bottom"
-    radius = 4
+    radius = 2
     shadow = false
     start = [ "control-center", "launcher", "spacer_2", "workspaces", "spacer_2", "taskbar", "bar_15" ]
     thickness = 40
+    widget_spacing = 10
+
+        [[bar.Mouse.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "ram", "seperator", "temp" ]
+        opacity = 0.0
+        padding = 6.0
+        radius = 4.0
+
+        [[bar.Mouse.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "network", "seperator", "network_tx", "visual-seperator", "network_rx" ]
+        opacity = 0.0
+        padding = 6.0
+        radius = 4.0
 
     [bar.default]
     background_opacity = 0.74999998323619366
@@ -1325,6 +1355,7 @@ type = "prponkshe/umbriel-displays:bar"
 type = "noctalia/umbriel-companion:bar"
 
 [widget.bar_15]
+group_by_scratchpad = false
 group_capsule = false
 show_label = false
 type = "samxu29/umbriel-scratchpad:bar"
@@ -1493,7 +1524,7 @@ colorize_icons = true
 focused_output_only = true
 icon_scale = 1.3000000000000003
 only_active_workspace = true
-pinned = [ "ghostty", "zen", "luciole" ]
+pinned = [ "com.mitchellh.ghostty", "zen", "dev.noctalia.luciole" ]
 show_window_title = true
 show_workspace_label = false
 window_title_max_width = 80
