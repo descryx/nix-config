@@ -61,7 +61,7 @@ order = [ "default" ]
         enabled = true
         fill = "surface_container"
         id = "g2"
-        members = [ "bluetooth", "seperator", "status_3", "mirror_2", "bar_12" ]
+        members = [ "bluetooth", "seperator", "status_3", "mirror_2", "bar_14", "bar_13" ]
         opacity = 0.0
         padding = 0.0
 
@@ -879,12 +879,7 @@ enabled = [
     "noctalia/translator",
     "noctalia/kaomoji",
     "alexander/screen-toolkit",
-    "elijaharch/wl-screen-mirror",
-    "raycursive/niri-displays",
-    "luochen1990/niri-ribbon",
-    "avivbintangaringga/nix-monitor",
     "shangshui0302/github-kanban",
-    "kenn/keybind-cheatsheet",
     "knyrps/nix-search",
     "aristides/udiskie",
     "zumik3-del/opencode-go-usage",
@@ -896,16 +891,14 @@ enabled = [
     "dmopp/nixos-updates",
     "goldesquemoon/typing-stats",
     "gustav0ar/drive-health",
-    "theblackdon/theme-switcher",
     "descryx/pibble-clipboard",
-    "nightwatch75/file-search",
-    "amancode22/global-menu",
     "faented/opencode-monitor",
     "fisherman/mathsym",
-    "omerfuyar/media-downloader",
-    "0rz0rz0rz/umbriel-settings",
     "samxu29/umbriel-scratchpad",
-    "noctalia/umbriel-companion"
+    "noctalia/umbriel-companion",
+    "prponkshe/umbriel-displays",
+    "shadowshard4080/storage-manager",
+    "omerfuyar/media-downloader"
 ]
 
     [[plugins.source]]
@@ -1286,6 +1279,12 @@ type = "samxu29/umbriel-scratchpad:bar"
 [widget.bar_12]
 enabled = false
 type = "raycursive/niri-displays:bar"
+
+[widget.bar_13]
+type = "prponkshe/umbriel-displays:bar"
+
+[widget.bar_14]
+type = "noctalia/umbriel-companion:bar"
 
 [widget.bar_2]
 show_resolution = false
