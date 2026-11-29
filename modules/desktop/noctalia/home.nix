@@ -47,6 +47,7 @@ in
       wlrctl
       localsend-controller
       zenity
+      yt-dlp
 
       # -------------------------------------------
     ];
