@@ -14,7 +14,9 @@
   };
 
   my = {
-    # lena's daily environment.
+    # lena's daily environment. Anything that already defaults to the value this
+    # host wants gets no line: defaults live in configuration.nix, this file
+    # carries only the deltas.
     zsh.enable = true;
     nvim.enable = true;
     ghostty.enable = true;
@@ -25,19 +27,15 @@
     printing.enable = true;
     printing.network.enable = true;
     layoutFix.enable = true;
-    storage.enable = true;
     nextcloudMount.enable = true;
-    sddm.enable = true;
 
-    # Owner-only / developer / optional features.
+    # Owner-only / developer features.
     appearance.enable = false;
-    niri.enable = false;
     noctalia.enable = false;
     umbriel.enable = false;
     gaming.enable = false;
     obs.enable = false;
     dev.enable = false;
-    dev.godot.enable = false;
     desktopApps.enable = false;
     defaultApps.enable = false;
     opencode.enable = false;
@@ -49,14 +47,6 @@
     cava.enable = false;
     fastfetch.enable = false;
     yazi.enable = false;
-    syncthing.enable = false;
-    kdeconnect.enable = false;
-    kdePim.enable = false;
-    flatpak.enable = false;
-    minecraft.enable = false;
-    ollama.enable = false;
-    openrgb.enable = false;
-    tmux.enable = false;
 
     sddm.wallpaper = "${pkgs.kdePackages.plasma-workspace-wallpapers}/share/wallpapers/DarkestHour/contents/images/2560x1600.jpg";
   };
