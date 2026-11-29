@@ -1,17 +1,21 @@
 {
   config,
+  local,
   lib,
   pkgs,
   ...
 }:
 let
-  user = "descryx";
+  # Both come from local.nix via specialArgs: the unit runs as the desktop user
+  # and reads the plugin out of that user's state dir, so neither path may be
+  # hardcoded here (a rename would break it at unit start, not at build time).
+  user = local.username;
   # Absolute path, never "~/...": systemd's file-system options take paths
   # relative to the host root (systemd.exec(5), 262), and `sh <path>` does not
   # tilde-expand its argument either. The upstream NixOS snippet passes an
   # absolute path for the same reason. This is the materialized plugin dir, so
   # the collector follows plugin updates.
-  pluginDir = "/home/descryx/.local/state/noctalia/plugins/materialized/community/drive-health";
+  pluginDir = "${local.homeDir}/.local/state/noctalia/plugins/materialized/community/drive-health";
 in
 {
   config = lib.mkIf config.my.noctalia.enable {
