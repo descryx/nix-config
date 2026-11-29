@@ -7,6 +7,7 @@
     # desktop can keep them without a hostname check inside the modules.
     dev.godot.enable = false;
     desktopApps.davinciResolve.enable = false;
+    nextcloudMount.enable = true;
   };
 
   imports = [
