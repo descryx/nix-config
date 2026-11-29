@@ -59,6 +59,6 @@ enabled = false
 [overview]
 # niri: overview zoom 0.35.
 zoom = 0.30
-background_blur = false
+background_blur = true
 workspace_wallpaper = false
 

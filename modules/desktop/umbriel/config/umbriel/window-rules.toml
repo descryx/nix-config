@@ -6,7 +6,7 @@
 match.app_id = "^zen$"
 match.title = "^Picture-in-Picture$"
 default_floating = true
-default_floating_size_px = { width = 1280, height = 720 }
+default_floating_size_px = { width = 640, height = 360}
 
 # niri: variable-refresh-rate false for gamescope.
 [[window_rule]]
@@ -28,7 +28,7 @@ default_floating_size_px = { width = 270, height = 480 }
 # Umbriel's live blur path (blur_optimized = false). Chrome is matched by
 # prefix so --app/PWA windows (chrome-<domain>__-<profile>) are included.
 [[window_rule]]
-match.app_id = [ "^ghostty$","^com\\.mitchellh\\.ghostty$", "^kitty$", "^chrome" ]
+match.app_id = [ "^ghostty$","^com\\.mitchellh\\.ghostty$", "^kitty$", "^chrome", "luciole" ]
 blur = true
 blur_optimized = false
 
