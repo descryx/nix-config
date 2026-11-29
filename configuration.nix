@@ -107,7 +107,7 @@ in
       storage.enable = lib.mkDefault true;
       dev = {
         enable = lib.mkDefault true;
-        godot.enable = lib.mkDefault true;
+        godot.enable = lib.mkDefault false;
       };
       nvim.enable = lib.mkDefault true;
       opencode.enable = lib.mkDefault true;
