@@ -22,7 +22,7 @@ order = [ "default", "Mouse" ]
     capsule_thickness = 0.74999998696148396
     center = []
     concave_edge_corners = false
-    enabled = true
+    enabled = false
     end = [
         "media",
         "spacer_2",
@@ -83,7 +83,7 @@ order = [ "default", "Mouse" ]
     capsule_thickness = 0.99999998137354851
     center = [ "clock", "notifications", "privacy" ]
     concave_edge_corners = false
-    enabled = false
+    enabled = true
     end = [
         "media_2",
         "tray",
@@ -109,7 +109,7 @@ order = [ "default", "Mouse" ]
     radius = 0
     scale = 0.7500000037252903
     shadow = false
-    start = [ "stack", "bar_11", "active_window" ]
+    start = [ "taskbar_2", "active_window", "bar_11" ]
     thickness = 18
 
         [bar.default.monitor.DP-2]
@@ -953,7 +953,6 @@ enabled = [
     "fel/quill",
     "yocraft/qrcode",
     "pulser/hover-widgets",
-    "johnnyp0t/niri-workspace-stack",
     "0rgl/localsend-plus",
     "dmopp/nixos-updates",
     "goldesquemoon/typing-stats",
@@ -965,7 +964,8 @@ enabled = [
     "noctalia/umbriel-companion",
     "prponkshe/umbriel-displays",
     "shadowshard4080/storage-manager",
-    "omerfuyar/media-downloader"
+    "omerfuyar/media-downloader",
+    "jslandau/unified-taskbar"
 ]
 
     [[plugins.source]]
@@ -1315,6 +1315,7 @@ type = "custom_button"
 
 [widget.active_window]
 colorize_icons = true
+display = "text_only"
 icon_size = 18
 max_length = 140
 min_length = 1
@@ -1528,6 +1529,15 @@ pinned = [ "com.mitchellh.ghostty", "zen", "dev.noctalia.luciole" ]
 show_window_title = true
 show_workspace_label = false
 window_title_max_width = 80
+
+[widget.taskbar_2]
+item_width = 64
+max_width = 400
+min_title_width = 74
+scale = 0.69999999999999996
+type = "jslandau/unified-taskbar:taskbar"
+workspace_gap = 4
+workspace_label_mode = "initial"
 
 [widget.toggle]
 type = "decksters-lab/palette-creator:toggle"
