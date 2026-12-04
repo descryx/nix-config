@@ -13,7 +13,7 @@ tap = true
 # niri: dwt (disable while typing).
 disable_while_typing = true
 # niri: drag-lock. "sticky" keeps the drag until the next tap.
-drag_lock = "sticky"
+drag_lock = "off"
 natural_scroll = false
 accel_profile = "flat"
 scroll_method = "two_finger"

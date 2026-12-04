@@ -57,7 +57,7 @@ default_scrolling_extent = 1.00
 
 # Browser and Telegram blur, matching the niri rule (xray false).
 [[window_rule]]
-match.app_id = [ "^zen$", "org\\.telegram\\.desktop" ]
+match.app_id = [ "^zen$", "org\\.telegram\\.desktop", "vesktop" ]
 blur = true
 blur_optimized = false
 default_scrolling_extent = 1.00
