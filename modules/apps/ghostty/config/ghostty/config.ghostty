@@ -21,6 +21,7 @@ palette = 14=#d4bcbc
 palette = 15=#ffffff
 
 background-opacity = 0.70
+background-blur = true
 # adjust-cell-height = -2
 
 custom-shader = ~/.config/ghostty/shaders/cursor_warp.glsl
