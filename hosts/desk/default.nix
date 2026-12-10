@@ -1,4 +1,7 @@
-{ ... }: {
+{ pkgs, ... }: {
+
+  # Owner's desktop only: mod manager + modloader for Satisfactory.
+  environment.systemPackages = with pkgs; [ satisfactorymodmanager ];
 
   my = {
     kdeconnect.enable = true;
