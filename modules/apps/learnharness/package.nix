@@ -25,11 +25,11 @@
 
 let
   pname = "learnharness";
-  version = "0.9.0";
+  version = "0.9.2";
 
   src = fetchurl {
     url = "https://github.com/amosblomqvist/learnharness/releases/download/v${version}/LearnHarness-${version}-x86_64.AppImage";
-    hash = "sha256-SC0cvw9Cv2KjB036KQWbSB6lyjZVwrAwwHtWJ87FUAM=";
+    hash = "sha256-93VO18L1H/A22zT+KFXCEXO218V9L8kbFKglNUjM5a4=";
   };
 
   # Extracted a second time by wrapType2 itself; this copy exists only so
