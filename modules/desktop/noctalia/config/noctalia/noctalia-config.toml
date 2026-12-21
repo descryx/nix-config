@@ -1,5 +1,5 @@
 [accessibility]
-ui_scale = 0.95000000670552254
+ui_scale = 0.9500000067055225
 
 [audio]
 colorize_icons = true
@@ -15,11 +15,11 @@ tint_intensity = 0.0
 order = [ "default", "Mouse" ]
 
     [bar.Mouse]
-    background_opacity = 0.84999998100101948
+    background_opacity = 0.8499999810010195
     border = "#4C4C4C"
     border_width = 0.5
     capsule_radius = 4
-    capsule_thickness = 0.74999998696148396
+    capsule_thickness = 0.749999986961484
     center = []
     concave_edge_corners = false
     enabled = false
@@ -76,11 +76,11 @@ order = [ "default", "Mouse" ]
         radius = 4.0
 
     [bar.default]
-    background_opacity = 0.74999998323619366
+    background_opacity = 0.7499999832361937
     border = "#4C4C4C"
     border_width = 0.5
     capsule_radius = 0
-    capsule_thickness = 0.99999998137354851
+    capsule_thickness = 0.9999999813735485
     center = [ "clock", "notifications", "privacy" ]
     concave_edge_corners = false
     enabled = true
@@ -191,7 +191,7 @@ order = [ "default", "Mouse" ]
 warning_threshold = 10
 
 [brightness]
-minimum_brightness = 0.099999997764825821
+minimum_brightness = 0.09999999776482582
 
 [calendar]
 enabled = true
@@ -231,7 +231,8 @@ widget_order = [
     "desktop-widget-0000000000000002",
     "desktop-widget-0000000000000003",
     "desktop-widget-0000000000000004",
-    "desktop-widget-0000000000000005"
+    "desktop-widget-0000000000000005",
+    "desktop-widget-0000000000000006"
 ]
 
     [desktop_widgets.grid]
@@ -307,7 +308,7 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000004]
     box_height = 0.0
     box_width = 0.0
-    cx = 308.00003051757812
+    cx = 308.0000305175781
     cy = 171.75
     output = "DP-1"
     placement_height = 1080.0
@@ -333,11 +334,25 @@ widget_order = [
     rotation = 0.0
     type = "noctalia/lyrics:desktop"
 
+    [desktop_widgets.widget.desktop-widget-0000000000000006]
+    box_height = 464.0
+    box_width = 528.0
+    cx = 544.0
+    cy = 444.0
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "anddevel/home-drawer:widget"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
+        background = false
+
 [dock]
 active_scale = 1.2000000178813934
 auto_hide = true
 auto_hide_reveal_delay_ms = 0
-background_opacity = 0.74999998323619366
+background_opacity = 0.7499999832361937
 border_width = 0.5
 colorize_icons = true
 concave_edge_corners = false
@@ -417,7 +432,7 @@ widget_order = [
     box_height = 82.0
     box_width = 810.0
     cx = 960.0
-    cy = 908.00006103515625
+    cy = 908.0000610351562
     output = "DP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -603,7 +618,7 @@ widget_order = [
     box_height = 96.0
     box_width = 176.0
     cx = 109.0
-    cy = 932.39996337890625
+    cy = 932.3999633789062
     output = "DP-1"
     rotation = 0.0
     type = "sysmon"
@@ -621,11 +636,11 @@ temperature_day = 7500
 temperature_night = 3500
 
 [notification]
-background_opacity = 0.69999998435378075
+background_opacity = 0.6999999843537807
 colorize_icons = true
 offset_x = 10
 offset_y = 10
-scale = 0.70000000298023224
+scale = 0.7000000029802322
 
 [osd]
 background_opacity = 0.29999999329447746
@@ -634,7 +649,7 @@ offset_y = 10
 orientation = "vertical"
 position = "top_right"
 position_vertical = "center_right"
-scale = 0.80000000447034836
+scale = 0.8000000044703484
 
     [osd.kinds]
     media = false
@@ -867,7 +882,7 @@ panel_placement = "floating"
 panel_position = "top_right"
 
 [plugin_settings."remo/noctes"]
-paper_opacity = 0.80000000000000004
+paper_opacity = 0.8
 
 [plugin_settings."rylos/syncthing"]
 panel_placement = "floating"
@@ -953,7 +968,6 @@ enabled = [
     "fel/quill",
     "yocraft/qrcode",
     "pulser/hover-widgets",
-    "0rgl/localsend-plus",
     "dmopp/nixos-updates",
     "goldesquemoon/typing-stats",
     "gustav0ar/drive-health",
@@ -965,7 +979,8 @@ enabled = [
     "prponkshe/umbriel-displays",
     "shadowshard4080/storage-manager",
     "omerfuyar/media-downloader",
-    "jslandau/unified-taskbar"
+    "jslandau/unified-taskbar",
+    "soul/umbriel-keybinds"
 ]
 
     [[plugins.source]]
@@ -985,7 +1000,7 @@ enabled = [
 
 [shell]
 app_icon_color = "#FFFFFF"
-avatar_path = "/home/descryx/Pictures/telegram/photo_2026-05-16_13-53-22.jpg"
+avatar_path = "/home/descryx/Downloads/Telegram Desktop/photo_2026-11-08_01-45-45.jpg"
 circular_avatar = false
 clipboard_auto_paste = "off"
 clipboard_history_max_entries = 200
@@ -1004,7 +1019,7 @@ settings_window_translucent = true
 show_location = false
 telemetry_enabled = false
 time_format = "[{:%H:%M:%S}]"
-ui_scale = 0.95000000670552254
+ui_scale = 0.9500000067055225
 umbriel_audio_provider_enabled = true
 
     [shell.animation]
@@ -1031,6 +1046,7 @@ umbriel_audio_provider_enabled = true
     clipboard_position = "bottom_left"
     control_center_placement = "floating"
     control_center_position = "auto"
+    floating_offset = 4
     open_near_click_control_center = true
     session_placement = "floating"
     session_position = "top_center"
@@ -1303,6 +1319,24 @@ transition_on_startup = true
     path = "/home/descryx/Pictures/lol/photo_2026-11-15_17-22-01.jpg"
     theme_mode = "dark"
 
+    [[wallpaper.favorite]]
+    custom_palette = "redhc"
+    palette_source = "custom"
+    path = "/home/descryx/Pictures/lol/01-image(6).png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    custom_palette = "redhc"
+    palette_source = "custom"
+    path = "/home/descryx/Pictures/lol/image(8).png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    custom_palette = "redhc"
+    palette_source = "custom"
+    path = "/home/descryx/Pictures/lol/photo_2026-09-13_16-44-25.jpg"
+    theme_mode = "dark"
+
 [widget.Crashes]
 enabled = false
 glyph = "mood-crazy-happy"
@@ -1534,7 +1568,7 @@ window_title_max_width = 80
 item_width = 64
 max_width = 400
 min_title_width = 74
-scale = 0.69999999999999996
+scale = 0.7
 type = "jslandau/unified-taskbar:taskbar"
 workspace_gap = 4
 workspace_label_mode = "initial"
@@ -1549,7 +1583,7 @@ type = "cleboost/hotspot:toggle"
 colorize_icons = true
 detached_panel = true
 drawer = true
-drawer_background_opacity = 0.70000000000000007
+drawer_background_opacity = 0.7000000000000001
 hide_passive = false
 match_adjacent_spacing = true
 
