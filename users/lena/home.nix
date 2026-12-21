@@ -1,13 +1,4 @@
-{ pkgs, inputs, ... }:
-let
-  # 26.05 ships opencode-desktop 1.15.10. Lena's sessions come from the 2.x app
-  # on Windows, so the app and its CLI come from the unstable input (2.2.6, the
-  # version desk runs). They are the only unstable packages on this host.
-  unstable = inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-  opencodeDesktop = unstable.opencode-desktop;
-  # The desktop package ships no CLI; this is what imports/exports sessions.
-  opencodeCli = unstable.opencode;
-in
+{ pkgs, ... }:
 {
   # Opt-in list, unlike users/descryx/home.nix which imports every
   # modules/**/home.nix. A new shared home module must be added here explicitly,
@@ -56,8 +47,9 @@ in
 
   home.packages = with pkgs; [
     libreoffice-qt
-    opencodeDesktop
-    opencodeCli
+    opencode-desktop
+    # The desktop package ships no CLI; this is what imports/exports sessions.
+    opencode
     telegram-desktop
     localsend
     zoom-us

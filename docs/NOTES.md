@@ -34,7 +34,7 @@ but the noreply address means do not push.
 
 ## Vivobook (lena)
 
-- NixOS 26.05 stable with `linuxPackages_latest` (7.3). The 26.05 default kernel
+- NixOS 26.11 stable with `linuxPackages_latest` (7.3). The 26.11 default kernel
   is 6.18 LTS, which has no MediaTek MT7902 driver; `hardware.enableRedistributableFirmware`
   provides the Wi-Fi/Bluetooth/GPU firmware.
 - MT7902 is a single-antenna combo: 2.4 GHz Wi-Fi is unstable with Bluetooth on.

@@ -37,7 +37,7 @@
   KDE rewrites them atomically. Use plasma-manager in users/lena/*.nix; live
   tweaks are exported with scripts/kde-export.sh, not hand-merged rc2nix dumps.
 - No disko. New hosts are installed manually with label-based fileSystems.
-- Vivobook uses `nixpkgs-stable` (26.05) + `home-manager-stable`; desk/t480 stay
+- Vivobook uses `nixpkgs-stable` (26.11) + `home-manager-stable`; desk/t480 stay
   unstable. Vivobook needs `linuxPackages_latest` (7.3) for the MT7902 Wi-Fi, and
   keeps 5 generations. `descryx` is hidden from SDDM there; lena is the only
   visible user. See docs/FAMILY.md.

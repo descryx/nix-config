@@ -6,7 +6,7 @@ in [ARCHITECTURE.md](ARCHITECTURE.md); everyday commands are in
 
 ## Machine and users
 
-- NixOS 26.05 stable, `linuxPackages_latest` (7.3) for the MediaTek MT7902
+- NixOS 26.11 stable, `linuxPackages_latest` (7.3) for the MediaTek MT7902
   Wi-Fi/Bluetooth, `hardware.enableRedistributableFirmware = true`.
 - KDE Plasma 6, only Wayland session, no niri/umbriel/noctalia.
 - `lena`: daily user, KDE, non-wheel, home-manager profile.
@@ -64,11 +64,8 @@ copying, `chown -R lena:users` if the files land under lena's account. Do not pu
 `auth.json` on an unencrypted USB unless you accept the risk; sign in again on
 the target.
 
-Version note: 26.05 stable still ships `opencode-desktop` 1.15.10, which cannot
-read a 2.x database. `users/lena/home.nix` therefore takes 2.2.6 (the version
-desk runs) from the unstable input. It is the only unstable package on this
-host; do not "fix" it back to the stable one without exporting her sessions
-first.
+`users/lena/home.nix` takes `opencode-desktop` and `opencode` from the host's
+own channel: 26.11 stable ships both at 2.3.0, which reads her 2.x database.
 
 LearnHarness is an Electron AppImage. Launch it once after install to see which
 directory it creates (`~/.config/learnharness` or `~/.config/LearnHarness`), then

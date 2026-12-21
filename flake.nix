@@ -3,12 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    # Pinned to a rev instead of the nixos-26.05 branch: the branch head moved
-    # deno 2.9.8 -> 2.8.3 on 2026-11-28, and 2.9.8 (still what the 26.05
-    # channel ships) does not build, which broke the Vivobook. At this rev every
-    # path is on cache.nixos.org, so the laptop does no local builds. Replace
-    # with nixos-26.11 once that channel and home-manager/release-26.11 exist.
-    nixpkgs-stable.url = "github:nixos/nixpkgs/0dc498bfe49baeb18b0f9891e800b53bb2603193";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     # The cachix branch always points at a commit CI has cached. Do not add
     # inputs.nixpkgs.follows: overriding an input changes the cache key.
@@ -29,7 +24,7 @@
     };
 
     home-manager-stable = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 

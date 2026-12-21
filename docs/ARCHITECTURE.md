@@ -26,7 +26,7 @@ How the repo fits together. Day-to-day commands are in
 - `nixosConfigurations.{desk,t480,vivobook}`, built by
   [`lib/mk-system.nix`](../lib/mk-system.nix), which takes the nixpkgs and
   home-manager inputs and a per-host `homeUsers` map. Desk and t480 use unstable;
-  Vivobook uses `nixpkgs-stable` (26.05) and `home-manager-stable`. The builder
+  Vivobook uses `nixpkgs-stable` (26.11) and `home-manager-stable`. The builder
   passes `inputs` and `local` through `specialArgs` and enables the home-manager
   NixOS module.
 - `checks.${system}.pre-commit-check` and `devShells.${system}.default`, from
@@ -226,7 +226,7 @@ and its image list is live.
 - There is no disko integration. New machines are partitioned manually and use
   label-based `fileSystems`; the Vivobook runbook is
   [FAMILY.md](FAMILY.md).
-- The Vivobook runs 26.05 stable with `linuxPackages_latest` (7.3) because the
+- The Vivobook runs 26.11 stable with `linuxPackages_latest` (7.3) because the
   default 6.18 LTS has no MT7902 driver. `hardware.enableRedistributableFirmware`
   provides the Wi-Fi/Bluetooth/GPU firmware. It keeps 5 system generations
   (`configurationLimit` and `nh clean --keep 5`).

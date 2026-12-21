@@ -42,7 +42,7 @@ nix build .#nixosConfigurations.vivobook.config.system.build.toplevel
 
 ## Vivobook / stable host
 
-Vivobook is on 26.05 stable with `linuxPackages_latest` for the MT7902 Wi-Fi.
+Vivobook is on 26.11 stable with `linuxPackages_latest` for the MT7902 Wi-Fi.
 Build and test it on desk before touching the laptop:
 
 ```sh
