@@ -53,11 +53,8 @@ Custom packages come from an overlay defined once in `flake.nix` that
 `callPackage`s the derivations kept next to the feature that uses them
 (`modules/desktop/niri/niri-zoom.nix`,
 `modules/desktop/appearance/yamis-icon-theme.nix`,
-`modules/desktop/noctalia/localsend-controller.nix`,
 `modules/apps/learnharness/package.nix`). Each pins its upstream source by
-revision or release hash. `localsend-controller` is the one that has to track an
-updater it does not control, because Noctalia updates the plugin it belongs to at
-runtime; see [COMMANDS.md](COMMANDS.md#noctalia-plugin-dependencies).
+revision or release hash.
 
 ## Modules and home-manager
 

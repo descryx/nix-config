@@ -79,7 +79,6 @@
       overlay = final: _prev: {
         niri-zoom = final.callPackage ./modules/desktop/niri/niri-zoom.nix { };
         yamis-icon-theme = final.callPackage ./modules/desktop/appearance/yamis-icon-theme.nix { };
-        localsend-controller = final.callPackage ./modules/desktop/noctalia/localsend-controller.nix { };
         learnharness = final.callPackage ./modules/apps/learnharness/package.nix { };
         drawy = final.callPackage ./modules/apps/drawy/package.nix { };
         layout-fix = final.callPackage ./modules/apps/layout-fix/package.nix { };
@@ -98,7 +97,6 @@
         inherit (pkgsWithOverlay)
           niri-zoom
           yamis-icon-theme
-          localsend-controller
           learnharness
           drawy
           layout-fix

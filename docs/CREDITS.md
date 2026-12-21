@@ -68,18 +68,13 @@ Only the four selected presets are vendored; see `SOURCE.md` in that directory.
 ## Fetched upstream (packaged at build time)
 
 Fetched and packaged at build time by the derivations next to each feature; the
-sources are not copied into this repo. All are GPL-family except the controller,
-which is MIT and links the LocalSend core, which is Apache-2.0:
+sources are not copied into this repo. All are GPL-family:
 
 - [YAMIS - Yet Another Monochrome Icon Set](https://github.com/googIyEYES/YAMIS)
   (`modules/desktop/appearance/yamis-icon-theme.nix`) - GPL-3.0-only.
 - [LearnHarness](https://github.com/amosblomqvist/learnharness)
   (`modules/apps/learnharness/package.nix`) - AGPL-3.0-only; the upstream
   release AppImage is wrapped unmodified, not patched.
-- [localsend-plus](https://github.com/noctalia-dev/community-plugins) controller
-  (`modules/desktop/noctalia/localsend-controller.nix`) - MIT; built from the
-  plugin's own `controller/` sources, which link the
-  [LocalSend](https://github.com/localsend/localsend) core.
 - [Fluent-kde](https://github.com/vinceliuice/Fluent-kde)
   (`users/lena/theme/fluent-kde.nix`) - GPL-3.0-only. The Fluent Round Dark
   look-and-feel and Aurorae decoration are installed; the look-and-feel defaults
