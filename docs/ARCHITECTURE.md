@@ -84,7 +84,7 @@ that case. Categories:
   `appearance`, `sddm`, `kde`.
 - `apps/` - one app or concern per folder, including `photocraft` and `luciole`.
 - `services/` - background daemons and device glue: `syncthing`, `kdeconnect`,
-  `storage`, `nextcloud-mount`, `nextcloud-upload`.
+  `storage`, `nextcloud-upload`.
 - `bundles/` - grouped package lists and default choices, with no per-app folders:
   `default-apps`, `desktop-apps`.
 - `optional/` - off by default; a host opts in with `my.<feature>.enable`.
@@ -144,7 +144,6 @@ Because the option default is off, a feature mentioned nowhere is off.
 | printing | `my.printing.enable`, `my.printing.network.enable` | `hosts/vivobook/default.nix` |
 | layoutFix | `my.layoutFix.enable` | `hosts/vivobook/default.nix` |
 | kdeconnect | `my.kdeconnect.enable` | `hosts/desk/default.nix` |
-| nextcloudMount | `my.nextcloudMount.enable` | `hosts/desk/default.nix`, `hosts/vivobook/default.nix` |
 | optional (flatpak, minecraft, ollama, openrgb, tmux) | `my.<feature>.enable` | `hosts/<host>/default.nix` |
 
 `my.sddm.wallpaper`, `my.sddm.forceLastUser` and `my.sddm.preselectSession`
@@ -259,9 +258,9 @@ Rule: never put a secret value in the repo. What is kept out, and why:
   [COMMANDS.md](COMMANDS.md#noctalia-config--secrets).
 - Syncthing pairs at runtime (`~/.config/syncthing/config.xml`), so no device IDs
   live here; filesystems are mounted by label, so no disk UUIDs live here.
-- The Nextcloud mount and upload timer read `~/.config/rclone/rclone.conf` (mode
-  600) in each user's home. It holds the server URL, username and a revocable app
-  password; the repo only names the remote `storage-share`.
+- The Nextcloud upload timer and lena's `nextcloud-app` launcher read
+  `~/.config/rclone/rclone.conf` (mode 600). It holds the server URL, username
+  and a revocable app password; the repo only names the remote `storage-share`.
 - The git identity uses the GitHub noreply address (`local.nix`).
 - The Vivobook host carries the `descryx` SSH **public** key; public keys are not
   secrets and are safe in the repo. Private keys and passwords never are.

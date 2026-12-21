@@ -141,65 +141,31 @@ recovery key is added there, never by appending to the laptop's
 
 ## Nextcloud
 
-`nextcloud-client` comes from `my.storage`. The desktop client is for normal
-sync only (virtual files off). On Linux, do not add the account root as a
-virtual-files folder: OpenVFS hydration changes file mtimes and re-uploads
-unchanged files
+Use Nextcloud in the browser/app on the desktop. There is no FUSE mount:
+rclone's WebDAV mount was slower and less reliable than the web UI.
+
+`nextcloud-client` is no longer pulled in by `my.storage`. Do not use the Linux
+desktop client's virtual-files folder for the account root: OpenVFS hydration
+changes file mtimes and re-uploads unchanged files
 ([nextcloud/desktop#11392](https://github.com/nextcloud/desktop/issues/11392)),
-which reorders the phone's Photos timeline. Use the read-only mount below for
-cloud -> PC on demand.
-
-In the 35.x client the folder connections are on Settings -> General, not under
-Account -> Folders; use the three-dot menu on a folder row to remove one. Add
-only the local folders you want to sync and keep the phone folder out of the
-client. The client keeps a full local copy of every ticked folder, so check free
-space before ticking a large one. Quitting it is safe; it resumes on the next
-start.
-
-### Read-only on-demand mount
-
-`my.nextcloudMount` mounts the whole account read-only at `~/StorageShare` with
-rclone. Reads go straight to WebDAV; nothing is uploaded, so it cannot change
-mtimes. The remote is configured once per machine outside the repo:
-
-1. Create an app password in Nextcloud (avatar -> Personal settings -> Security
-   -> Create new app password).
-2. Run `rclone config` and add a WebDAV remote named `storage-share`:
-   - URL: `https://<instance>.your-storageshare.de/remote.php/dav/files/<USER>/`
-   - vendor: `nextcloud`
-   - user: `<USER>`
-   - password: the app password
-   This writes `~/.config/rclone/rclone.conf` (mode 600). Do not commit it.
-3. Test with `rclone lsd storage-share:`. It must list the top-level folders.
-4. Enable `my.nextcloudMount.enable` for the host and rebuild.
-
-The mount is read-only. Open or copy files out of `~/StorageShare`; do not write
-or delete inside it. To download a file, copy it to `~/Downloads` or elsewhere.
-
-```sh
-systemctl --user status nextcloud-mount.service
-journalctl --user -u nextcloud-mount.service -b
-systemctl --user restart nextcloud-mount.service   # refresh the directory cache
-```
-
-If the config is missing or the app password is revoked, the service fails and
-retries; fix `rclone.conf` and restart it.
-
-Desk and the Vivobook (lena) are enabled. t480 is not yet: when it is needed,
-create a separate app password and `rclone.conf` there, test
-`rclone lsd storage-share:`, then set `my.nextcloudMount.enable = true` in
-`hosts/t480/default.nix`.
+which reorders the phone's Photos timeline.
 
 ### Lena's Vivobook
 
-lena gets the read-only mount plus a one-way upload of `Documents`:
+lena gets a Chrome app window ("Nextcloud" on her Desktop and in the app
+launcher) plus a one-way upload of `Documents`:
 
+- `users/lena/nextcloud.nix` defines the `nextcloud-app` wrapper and the
+  desktop entry. It runs `google-chrome --app=<instance URL>`, opening
+  Nextcloud without tabs or an address bar; the URL is read from her rclone
+  config, so no instance or account details live in the repo.
 - Create a separate app password in her account, then run `rclone config` as
   lena with the URL `https://<instance>.your-storageshare.de/remote.php/dav/files/<HER-USER>/`
   and remote name `storage-share`. This writes
-  `/home/lena/.config/rclone/rclone.conf` (mode 600).
-- Test `rclone lsd storage-share:` and `rclone about storage-share:`; the latter
-  shows the 350 GB quota.
+  `/home/lena/.config/rclone/rclone.conf` (mode 600). Both the app launcher
+  and the upload timer read it. Do not commit it.
+- Test with `rclone lsd storage-share:` and `rclone about storage-share:`; the
+  latter shows the 350 GB quota.
 - `users/lena/nextcloud.nix` enables `my.nextcloudUpload` for `Documents`. It
   runs `rclone copy --update`, so it uploads new or newer files only. It never
   downloads content and never deletes remote files. A local delete leaves the

@@ -27,7 +27,6 @@
     printing.enable = true;
     printing.network.enable = true;
     layoutFix.enable = true;
-    nextcloudMount.enable = true;
 
     # Owner-only / developer features.
     appearance.enable = false;

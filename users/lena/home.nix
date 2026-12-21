@@ -10,7 +10,6 @@
     ../../modules/apps/nvim/home.nix
     ../../modules/apps/zen/home.nix
     ../../modules/apps/learnharness/home.nix
-    ../../modules/services/nextcloud-mount/home.nix
     ../../modules/services/nextcloud-upload/home.nix
     ../../modules/apps/layout-fix/home.nix
     ./plasma.nix
