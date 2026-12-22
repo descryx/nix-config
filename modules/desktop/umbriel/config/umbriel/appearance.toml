@@ -36,7 +36,7 @@ urgent = "#bb0000FF"
 
 [appearance.tab_bar]
 # niri: tab-indicator place-within-column width 2.
-style = "indicator"
+# style = "indicator"
 height = 2
 hide_when_single = true
 
