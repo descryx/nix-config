@@ -223,6 +223,8 @@ terminal is Ghostty, and her shell is bash. Evang's OpenCode setup is separate
 from the owner's `modules/apps/opencode`: `users/evang/opencode.nix` pins one
 model and confines the helper to `/home/evang/Opencode-Documents`, whose
 personal `AGENTS.md` and guide stay live on t480 and are not tracked in git.
+The repo only ships a generic global `AGENTS.md` guard telling the agent to
+refuse work when the active project is not that workspace.
 
 lena's look is the Fluent Round Dark global theme from a GPL-3.0 repo in
 `users/lena/theme/fluent-kde.nix`, with its look-and-feel defaults patched to

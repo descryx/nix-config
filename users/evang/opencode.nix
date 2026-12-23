@@ -72,43 +72,44 @@ let
   allow = rule "allow";
   deny = rule "deny";
 
-  # Start the CLI in the workspace even when it is launched from a terminal.
-  # The desktop entry uses this same wrapper, so the active Location is the
-  # workspace and external_directory rules cover the rest of her home.
-  opencodeWrapped =
-    pkgs.runCommand "opencode-${lib.getVersion pkgs.opencode}"
-      {
-        nativeBuildInputs = [ pkgs.makeWrapper ];
-        passthru = pkgs.opencode.passthru;
-        meta = pkgs.opencode.meta;
-      }
-      ''
-        mkdir -p $out/bin
-        makeWrapper ${pkgs.opencode}/bin/opencode $out/bin/opencode \
-          --run 'cd ${workspace} || exit 1'
-      '';
-
   officeHelper = pkgs.writeShellScriptBin "opencode-office" ''
     exec ${pkgs.python3}/bin/python3 ${./office-helper.py} \
       ${lib.escapeShellArg workspace} \
       ${lib.escapeShellArg "${pkgs.libreoffice-qt}/bin/soffice"} "$@"
   '';
-
-  # Only the icon is needed; keeping it in its own tiny derivation avoids
-  # pulling the Electron desktop app into evang's closure.
-  opencodeIcon = pkgs.runCommand "opencode-desktop-icon" { } ''
-    mkdir -p $out/share/icons/hicolor/128x128/apps
-    cp ${pkgs.opencode-desktop}/share/icons/hicolor/128x128/apps/opencode-desktop.png \
-      $out/share/icons/hicolor/128x128/apps/opencode-desktop.png
-  '';
 in
 {
-  home.packages = [ officeHelper ];
+  home.packages = [
+    officeHelper
+    pkgs.opencode-desktop
+  ];
 
   programs.opencode = {
     enable = true;
-    package = opencodeWrapped;
     validateFiles.config = true;
+
+    # Generic workspace guard in ~/.config/opencode/AGENTS.md. The personal
+    # rules live only in the workspace AGENTS.md on t480.
+    context = ''
+      # Workspace check
+
+      Your only allowed working directory is `/home/evang/Opencode-Documents`.
+
+      Before using any tool or starting work, check the active working
+      directory / project directory.
+
+      - If it is exactly `/home/evang/Opencode-Documents`, continue normally
+        and follow the workspace `AGENTS.md`.
+      - If it is anything else, stop immediately. Do not use any tools, do not
+        read or edit files, and do not try to continue the task. Tell her in
+        German:
+
+        "Das ist gerade nicht richtig eingerichtet. Ruf bitte deinen Bruder,
+        er schaut sich das an."
+
+      - If you cannot determine the working directory with certainty, treat
+        it as not correct and use the same refusal.
+    '';
 
     settings = {
       inherit model;
@@ -219,22 +220,6 @@ in
         (deny "webfetch" "*://[::1]*")
       ];
     };
-  };
-
-  # The normal OpenCode launcher opens the terminal TUI in the workspace. The
-  # Electron desktop app is project-based and ignores the working directory;
-  # this wrapper guarantees the workspace is the active Location.
-  xdg.desktopEntries."ai.opencode.desktop" = {
-    name = "OpenCode";
-    genericName = "AI helper";
-    comment = "OpenCode helper for school and everyday questions";
-    exec = "${pkgs.ghostty}/bin/ghostty -e ${opencodeWrapped}/bin/opencode";
-    icon = "${opencodeIcon}/share/icons/hicolor/128x128/apps/opencode-desktop.png";
-    categories = [
-      "Development"
-      "Education"
-    ];
-    terminal = false;
   };
 
   # Empty workspace folders only; AGENTS.md, anleitung.md, fuer_den_bruder.md

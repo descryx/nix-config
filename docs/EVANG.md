@@ -46,10 +46,14 @@ after a reinstall.
   MCP servers, plugins, skills, formatters/LSP and sharing are off/disabled.
   File tools are confined to `/home/evang/Opencode-Documents`
   (`external_directory` denied) and the only allowed shell command is
-  `opencode-office`. The `opencode` wrapper starts in the workspace, and the
-  normal OpenCode desktop entry launches Ghostty with that wrapper there.
-  `opencode-desktop` is not installed: its project UI ignores the working
-  directory and would not guarantee the workspace Location.
+  `opencode-office`. `opencode-desktop` provides the app; the CLI is also
+  installed. The global `~/.config/opencode/AGENTS.md` is generated from
+  `programs.opencode.context` and only holds the non-personal workspace guard:
+  if the active project/working directory is not
+  `/home/evang/Opencode-Documents`, the agent must use no tools and tell evang
+  in German to call descryx. The desktop app's selected project is app-managed
+  state, so open the workspace once as evang on t480; if the app is ever in
+  another project, that global guard refuses work.
 - Live files in `/home/evang/Opencode-Documents` are not in git: `AGENTS.md`
   (personal helper prompt in English, requiring German replies), `anleitung.md`
   (German guide), `fuer_den_bruder.md` (notes for descryx) and the folders
@@ -57,7 +61,7 @@ after a reinstall.
   Home-manager only creates the empty folders, so the live files survive
   rebuilds. Permissions deny editing `AGENTS.md`, `.opencode/**` and `.tools/**`.
 - OpenCode credentials are per-user and stay outside the repo. Connect
-  OpenCode Go once as evang in the TUI. `opencode-office convert <input>
+  OpenCode Go once as evang in the app. `opencode-office convert <input>
   <format> [output] [--force]` converts HTML/CSV/Office files inside the
   workspace with an isolated LibreOffice profile under `.tools/`, validates
   paths and refuses symlinks escaping the workspace or files open in
@@ -97,8 +101,11 @@ reproducible.
 4. Confirm `descryx` is still visible and can select Umbriel if maintenance
    is needed. t480 runs key-only sshd for descryx; if networking or sshd is
    unavailable, recovery is through a TTY.
-5. Log in as evang, connect OpenCode Go once (`/connect`) and confirm only
-   `opencode-go/deepseek-v4.1-flash` is selectable, the OpenCode launcher opens
-   in `/home/evang/Opencode-Documents`, and `opencode-office` converts a test
-   HTML/CSV file inside the workspace. The personal `AGENTS.md`,
-   `anleitung.md` and `fuer_den_bruder.md` are live files on t480, not in git.
+5. Log in as evang, open OpenCode Desktop and select
+   `/home/evang/Opencode-Documents` as the project once, then reopen the app to
+   confirm it remembers it. Connect OpenCode Go once (`/connect`) and confirm
+   only `opencode-go/deepseek-v4.1-flash` is selectable, a different project
+   triggers the German call-your-brother refusal, and `opencode-office`
+   converts a test HTML/CSV file inside the workspace. The personal
+   `AGENTS.md`, `anleitung.md` and `fuer_den_bruder.md` are live files on t480,
+   not in git.
