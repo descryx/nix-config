@@ -26,6 +26,21 @@
 
   networking.hostName = "t480";
 
+  # Maintenance access from desk, same key-only policy as the Vivobook.
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+      AllowGroups = [ "wheel" ];
+    };
+  };
+
+  users.users.descryx.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGfUDJME1dmYwWrlaX+pIQgp23oX/m9aezWSvFKZhBZu"
+  ];
+
   # 4-core laptop: keep build parallelism low so it stays responsive and avoids
   # swapping (`cores` is shared, in modules/core/nix-settings.nix). Raise if it
   # turns out to have headroom (unverified - tune to taste).

@@ -73,13 +73,16 @@ run="$(nix build --no-link --print-out-paths .#nixosConfigurations.vivobook.conf
 
 ### Remote access
 
-Only the Vivobook runs sshd; desk and t480 do not, so the direction is always
+The Vivobook and t480 run sshd; desk does not, so the direction is always
 desk -> laptop. It is key-only (`AllowGroups wheel`, no passwords), so only
-`descryx` can connect; lena cannot, by design.
+`descryx` can connect; lena and evang have no authorized key, by design.
+t480's `evang` is temporarily in `wheel` for ricing, but password and
+keyboard-interactive authentication are off and she has no key; after the
+handover removes `wheel`, only `descryx` remains eligible there too.
 
-Find the address on the laptop (`ip -4 -br addr show scope global`). The laptop
-itself runs Avahi for the printer's mDNS discovery, but desk and t480 do not, so
-`<host>.local` still does not resolve from them; use the IP:
+Find the address on the laptop (`ip -4 -br addr show scope global`). The
+Vivobook runs Avahi for the printer's mDNS discovery, but desk and t480 do not,
+so `<host>.local` does not resolve from desk; use the IP for both laptops:
 
 ```sh
 ssh descryx@<ip>                          # interactive; accept the host key once

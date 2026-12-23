@@ -7,6 +7,9 @@ Maintenance notes for evang's profile on the ThinkPad T480. Architecture is in
 ## Machine and accounts
 
 - NixOS unstable, same `nixpkgs` and `home-manager` inputs as desk.
+- `sshd` is enabled key-only (`AllowGroups wheel`, no passwords, no root login)
+  for `descryx` from desk. evang has no authorized key; remove her temporary
+  `wheel` at handover so only descryx remains eligible.
 - KDE Plasma 6 (`my.kde.enable = true`) is enabled for evang. descryx stays
   visible at SDDM and keeps Umbriel as a selectable session.
 - SDDM preselects `evang` (`my.sddm.preselectUser`) and `Plasma (Wayland)`
@@ -63,4 +66,5 @@ reproducible.
    confirm `id evang` has no `wheel` and `sudo` is refused.
 4. Set her real password locally with `sudo passwd evang`.
 5. Confirm `descryx` is still visible and can select Umbriel if maintenance
-   is needed; t480 has no SSH server, so recovery is through a TTY.
+   is needed. t480 runs key-only sshd for descryx; if networking or sshd is
+   unavailable, recovery is through a TTY.
