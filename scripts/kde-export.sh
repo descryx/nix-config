@@ -2,18 +2,19 @@
 #
 # kde-export - export only the KDE settings that changed in a live session.
 #
-# Run on the machine that has the session (vivobook), from the repo root, as
-# descryx:
+# Run on the machine that has the session (vivobook for lena, t480 for evang),
+# from the repo root, as descryx. Defaults to lena; set KDE_EXPORT_USER=evang
+# for t480:
 #
 #   ./scripts/kde-export.sh save     # baseline, right after a switch
-#   ... change settings in Plasma as lena ...
+#   ... change settings in Plasma as lena (or KDE_EXPORT_USER=evang) ...
 #   ./scripts/kde-export.sh diff     # unified diff in plasma-manager syntax
 #
-# Merge the added (`+`) lines into users/lena/plasma-desktop.nix, then drop
+# Merge the added (`+`) lines into users/<user>/plasma-desktop.nix, then drop
 # machine-specific noise (activity UUIDs, screen/output IDs, Dolphin, Logitech).
 # The diff comes from rc2nix, pinned to flake.lock, run over two snapshots of
-# the files it reads. It reads only
-# /home/lena/.config and /home/lena/.local/share, which is why it needs sudo.
+# the files it reads. It reads only /home/<user>/.config and
+# /home/<user>/.local/share, which is why it needs sudo.
 set -euo pipefail
 
 [ -f flake.lock ] || {

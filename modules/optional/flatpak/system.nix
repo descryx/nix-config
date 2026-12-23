@@ -15,7 +15,6 @@ in
       flatpak.enable = true;
       flatpak.packages = [
         "org.vinegarhq.Sober"
-        "com.actualbudget.actual"
       ];
     };
   };

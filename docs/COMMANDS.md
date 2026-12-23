@@ -300,20 +300,24 @@ longer exists:
 ./scripts/check-docs-paths.sh   # README.md, AGENTS.md, docs/*.md
 ```
 
-## KDE profile (lena's laptop)
+## KDE profiles (lena and evang)
 
-lena exists only on the Vivobook; desk and t480 are the owner's niri/Umbriel
-machines. Validate her profile with `nix build
+lena exists only on the Vivobook; evang exists only on t480, where Plasma is
+enabled for her while descryx keeps Umbriel. Desk does not run Plasma. Validate
+lena's profile with `nix build
 .#nixosConfigurations.vivobook.config.system.build.vm` and the VM (it autologs in
-as lena) instead of installing Plasma on desk.
+as lena) instead of installing Plasma on desk. Validate evang's profile with
+`nix build .#nixosConfigurations.t480.config.system.build.toplevel`.
 
-Files: `users/lena/plasma.nix` holds the high-level plasma-manager options
-(keyboard layouts, wallpaper, look-and-feel); `plasma-desktop.nix` holds the
-settings captured from her session; `theme.nix` packages the Fluent global
-theme, Win11 color scheme/icons, Bibata cursors and Kuro splash. Dolphin
-is her file manager, and Ghostty uses native KDE decorations
-(`my.ghostty.windowDecorations`). Home-manager generations are per user, the
-system generation is shared with descryx. No password is stored in the repo.
+Files: `users/lena/plasma.nix` and `users/evang/plasma.nix` hold the high-level
+plasma-manager options; their `plasma-desktop.nix` holds captured session
+settings; `users/lena/theme.nix` packages lena's Fluent global theme, Win11
+color scheme/icons, Bibata cursors and Kuro splash. Dolphin
+is lena's file manager, and Ghostty uses native KDE decorations
+(`my.ghostty.windowDecorations`). Evang has Ghostty's default config, bash as
+her shell, and Ghostty as KDE's default terminal. Home-manager generations are
+per user, the system generation is shared with descryx. No password is stored in
+the repo.
 
 ### Editing KDE live
 
@@ -324,13 +328,22 @@ declared in Nix and preserves the rest, because `overrideConfig` is off), but
 they are not reproducible and are lost on a reinstall. Capture what is worth
 keeping.
 
-The loop, on the Vivobook, from the repo, as descryx (`ssh -t` from desk for the
-`sudo` prompt):
+The loop, on the machine with the session (Vivobook for lena), from the repo,
+as descryx (`ssh -t` from desk for the `sudo` prompt):
 
 ```sh
 ./scripts/kde-export.sh save     # baseline; right after a switch
 # change ONE thing in lena's Plasma session
 ./scripts/kde-export.sh diff | cat
+```
+
+For evang on t480, run the same script as descryx with `KDE_EXPORT_USER=evang`
+and merge the result into `users/evang/plasma-desktop.nix`:
+
+```sh
+KDE_EXPORT_USER=evang ./scripts/kde-export.sh save
+# change ONE thing in evang's Plasma session
+KDE_EXPORT_USER=evang ./scripts/kde-export.sh diff | cat
 ```
 
 `save` snapshots the files rc2nix reads into `~/.cache/kde-export/base`; `diff`

@@ -62,10 +62,11 @@ Home-manager runs as a NixOS module (`useGlobalPkgs` + `useUserPackages`), so
 system and user config build together in one generation.
 
 Home-manager roots are per-user, not per-host: `users/descryx/home.nix` imports
-the auto-discovered module set, while `users/lena/home.nix` imports a curated
-subset (zsh, ghostty, nvim, zen, learnharness) plus KDE. The flake's
-`homeUsers` map decides which users a host gets, which keeps a second user's
-packages and config out of the owner's profile.
+the auto-discovered module set, `users/lena/home.nix` imports a curated subset
+(zsh, ghostty, nvim, zen, learnharness) plus KDE, and `users/evang/home.nix`
+imports a smaller subset (nvim, zen, learnharness, Easy Effects, Plasma) on
+t480. The flake's `homeUsers` map decides which users a host gets, which keeps
+second users' packages and config out of the owner's profile.
 
 `modules/` is feature-first and grouped by domain: each feature lives in its own
 `modules/<category>/<feature>/` folder, holding any of `system.nix` (NixOS
@@ -139,18 +140,19 @@ Because the option default is off, a feature mentioned nowhere is off.
 | Group | Switch | Enabled in |
 |---|---|---|
 | core (niri, umbriel, noctalia, zsh, nvim, gaming, ...) | `my.<feature>.enable` | `configuration.nix` (on), overridden per host |
-| kde | `my.kde.enable` | `hosts/vivobook/default.nix` |
+| kde | `my.kde.enable` | `hosts/vivobook/default.nix`, `hosts/t480/default.nix` |
 | photocraft | `my.photocraft.enable` | `hosts/vivobook/default.nix` |
 | printing | `my.printing.enable`, `my.printing.network.enable` | `hosts/vivobook/default.nix` |
 | layoutFix | `my.layoutFix.enable` | `hosts/vivobook/default.nix` |
 | kdeconnect | `my.kdeconnect.enable` | `hosts/desk/default.nix` |
 | optional (flatpak, minecraft, ollama, openrgb, tmux) | `my.<feature>.enable` | `hosts/<host>/default.nix` |
 
-`my.sddm.wallpaper`, `my.sddm.forceLastUser` and `my.sddm.preselectSession`
-are value options, not switches.
-`my.dotfiles.live`, `my.zen.package` and `my.nextcloudUpload` are per-user
-options declared in home-manager, not host switches. lena enables the one-way
-`Documents` upload.
+`my.sddm.wallpaper`, `my.sddm.forceLastUser`, `my.sddm.preselectUser` and
+`my.sddm.preselectSession` are value options, not switches.
+`my.dotfiles.live`, `my.zen.package`, `my.easyeffects.manageConfig` and
+`my.nextcloudUpload` are per-user options declared in home-manager, not host
+switches. lena enables the one-way `Documents` upload; evang sets
+`my.easyeffects.manageConfig = false`.
 
 Watch the soft couplings: `default-apps` points at `zen.desktop`, `nvim.desktop`,
 `dev.noctalia.luciole.desktop`, `mpv.desktop`, `imv.desktop`, `libreoffice-*` and
@@ -189,21 +191,29 @@ the file opencode wrote is moved to `cli.json.bak` and the declared version is
 relinked, which means a TUI toggle lasts only until the next switch. Edit
 `modules/apps/opencode/home.nix` to change those settings for good.
 
-A second user can set `my.dotfiles.live = false` (declared in
-[`lib/user-options.nix`](../lib/user-options.nix)). nvim and ghostty are then
+Second users set `my.dotfiles.live = false` (declared in
+[`lib/user-options.nix`](../lib/user-options.nix)): nvim and ghostty are then
 copied into the store instead of symlinked to the owner's repo, so they do not
-depend on `/home/descryx` being readable. KDE is not symlinked at all: KDE
-rewrites its rc files atomically, which replaces symlinks. The stable keys are
-declared through plasma-manager in `users/lena/plasma.nix`; runtime edits stay
-in the real files and can be captured with `rc2nix` when they should go into
-git.
+depend on `/home/descryx` being readable. Evang gets a store copy of the nvim
+config and imports the Ghostty package directly, without the shared Ghostty
+module, so Ghostty uses its shipped default config. KDE is not symlinked at
+all: KDE rewrites its rc files atomically, which replaces symlinks. The stable
+keys are declared through plasma-manager in `users/lena/plasma.nix` and
+`users/evang/plasma.nix`; runtime edits stay in the real files and can be
+captured with `rc2nix` when they should go into git.
+
+Easy Effects links the owner's tracked config only when
+`my.easyeffects.manageConfig` is true (the default). Evang sets it to false, so
+the package and service are installed but `~/.config/easyeffects` is created
+and owned by the app, not linked to or tracked in the repo.
 
 KDE's GTK bridge also writes dconf values (icon theme, font) when a KDE session
 logs in, and dconf wins over `gtk-3.0/settings.ini` for GTK apps.
 `modules/desktop/appearance/home.nix` pins the owner's values with
 `dconf.settings`, so a rebuild restores them. lena uses Dolphin, and her Ghostty
 profile sets `my.ghostty.windowDecorations = true` to get
-`window-decoration = auto`.
+`window-decoration = auto`. Evang uses Ghostty's default config; KDE's default
+terminal is Ghostty, and her shell is bash.
 
 lena's look is the Fluent Round Dark global theme from a GPL-3.0 repo in
 `users/lena/theme/fluent-kde.nix`, with its look-and-feel defaults patched to
@@ -233,16 +243,18 @@ and its image list is live.
 - On the Vivobook, `descryx` is a maintenance account reachable over SSH and a
   TTY but hidden from SDDM with `services.displayManager.hiddenUsers`; lena is
   the only visible user. The theme's fallback index 0 then selects lena.
-- The SDDM astronaut theme is patched to preselect the session named by
-  `my.sddm.preselectSession` (default `Umbriel`) and to fall back to index 0
-  when no session has that name. On desk/t480 that is Umbriel + descryx; on the
-  Vivobook Umbriel is off, so the fallback is Plasma + lena.
+- The SDDM astronaut theme is patched to preselect the user named by
+  `my.sddm.preselectUser` (empty means index 0) and the session named by
+  `my.sddm.preselectSession` (default `Umbriel`, falling back to index 0 when
+  absent). On desk that is descryx + Umbriel; on t480 it is evang + `Plasma
+  (Wayland)`; on the Vivobook Umbriel is off and descryx is hidden, so the
+  fallback is Plasma + lena.
 - The niri session and its module stay available; niri is not removed. The
   `niri-zoomd` user service only runs when `NIRI_SOCKET` is set, so it does not
   start inside an Umbriel session.
-- Desk and t480 do not run Plasma at all; lena's profile is only on the Vivobook.
-  Changes to it are validated by building the Vivobook toplevel or its VM on
-  desk, never by logging into Plasma on desk.
+- Desk does not run Plasma. t480 enables Plasma for evang while descryx keeps
+  Umbriel; lena's Plasma profile is only on the Vivobook. Validate lena with the
+  Vivobook VM; validate evang with a t480 build.
 - Rebuilds go through `nh`; see [COMMANDS.md](COMMANDS.md). Never update
   `flake.lock` on the laptop. For filesystem/mount changes, use `nh os boot` and
   reboot, not `nh os switch`.

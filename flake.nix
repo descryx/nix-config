@@ -110,7 +110,13 @@
         };
         t480 = mkSystem {
           hostName = "t480";
-          homeUsers.descryx = [ ./users/descryx/home.nix ];
+          homeUsers = {
+            descryx = [ ./users/descryx/home.nix ];
+            evang = [
+              ./users/evang/home.nix
+              inputs.plasma-manager.homeModules.plasma-manager
+            ];
+          };
         };
         vivobook = mkSystem {
           hostName = "vivobook";

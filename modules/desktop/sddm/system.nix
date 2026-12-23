@@ -98,8 +98,17 @@ let
               }
               return 0;
           }"
+                    # SDDM's UserModel NameRole is Qt.UserRole + 1 (UserModel.h,
+                    # 0.21). Preselect the configured user, falling back to index 0.
                     substituteInPlace $out/share/sddm/themes/sddm-astronaut-theme/Components/Input.qml \
-                      --replace-fail "currentIndex: model.lastIndex" "currentIndex: 0"
+                      --replace-fail "currentIndex: model.lastIndex" "currentIndex: {
+              var selectedUser = \"${cfg.preselectUser}\";
+              for (var i = 0; i < userModel.count; ++i) {
+                  if (userModel.data(userModel.index(i, 0), Qt.UserRole + 1) === selectedUser)
+                      return i;
+              }
+              return 0;
+          }"
         '';
       });
 in

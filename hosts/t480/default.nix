@@ -2,6 +2,12 @@
 
   my = {
     flatpak.enable = true;
+    kde.enable = true;
+
+    # SDDM opens on evang's Plasma session; descryx stays visible and keeps
+    # Umbriel as a selectable session.
+    sddm.preselectUser = "evang";
+    sddm.preselectSession = "Plasma (Wayland)";
 
     # Not on the laptop: disk space and build time. The toggles exist so the
     # desktop can keep them without a hostname check inside the modules.
@@ -9,10 +15,13 @@
     desktopApps.davinciResolve.enable = false;
   };
 
+  services.displayManager.defaultSession = "plasma";
+
   imports = [
     ./hardware-configuration.nix
     ./graphics.nix
     ./batt-tresh.nix
+    ../../users/evang/system.nix
   ];
 
   networking.hostName = "t480";

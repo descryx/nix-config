@@ -31,7 +31,15 @@ in
       forceLastUser = lib.mkOption {
         type = lib.types.bool;
         default = true;
-        description = "Pre-fill the last logged-in user in the SDDM theme.";
+        description = "Pre-fill the username field with the preselected user in the SDDM theme.";
+      };
+      preselectUser = lib.mkOption {
+        type = lib.types.str;
+        default = "";
+        description = ''
+          Username preselected by the SDDM theme. An empty value (or a user
+          not in SDDM's list) falls back to index 0.
+        '';
       };
       preselectSession = lib.mkOption {
         type = lib.types.str;

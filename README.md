@@ -1,9 +1,9 @@
 # nix-config
 
 My personal, flake-based [NixOS](https://nixos.org) + [home-manager](https://github.com/nix-community/home-manager)
-config for my machines and a second user. Inputs are pinned in `flake.lock`;
-dotfiles are symlinked out of the store so they stay editable, while the second
-user gets store copies so her config never depends on my home directory.
+config for my machines and family users. Inputs are pinned in `flake.lock`;
+dotfiles are symlinked out of the store so they stay editable, while second
+users get store copies so their config never depends on my home directory.
 
 <img src="screenshots/showcase.webp" width="100%" alt="Umbriel with Noctalia on the desk machine">
 
@@ -25,6 +25,7 @@ user gets store copies so her config never depends on my home directory.
 |------|-------|---------|
 | `descryx` | desk, t480, vivobook (SSH/console only) | Umbriel + Noctalia (niri kept) |
 | `lena` | vivobook | KDE Plasma |
+| `evang` | t480 | KDE Plasma |
 
 ## How to use
 
@@ -51,7 +52,8 @@ start from [`hosts/_template/`](hosts/_template/) - a manual-install template
 **Just looking.** How it all fits together is in
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), commands in
 [docs/COMMANDS.md](docs/COMMANDS.md), the Vivobook runbook in
-[docs/FAMILY.md](docs/FAMILY.md), credits in [docs/CREDITS.md](docs/CREDITS.md).
+[docs/FAMILY.md](docs/FAMILY.md), the t480/evang runbook in
+[docs/EVANG.md](docs/EVANG.md), credits in [docs/CREDITS.md](docs/CREDITS.md).
 
 ## AI assistance & scope
 

@@ -24,7 +24,7 @@ Projects this configuration depends on or is inspired by:
 - [Home Manager](https://github.com/nix-community/home-manager) and
   [nixpkgs](https://github.com/NixOS/nixpkgs) - the framework underneath.
 - [plasma-manager](https://github.com/nix-community/plasma-manager) - declarative
-  KDE Plasma settings for the second user.
+  KDE Plasma settings for lena and evang.
 - [nix-craftapps](https://github.com/olafkfreund/nix-craftapps) - Photocraft
   packaging.
 - [git-hooks.nix](https://github.com/cachix/git-hooks.nix) - pre-commit checks.

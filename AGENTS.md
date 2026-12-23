@@ -34,17 +34,20 @@
 - lib/mk-system.nix builds a host; lib/user-options.nix holds per-user options.
 - Dotfiles: the owner uses my.dotfiles.live = true (out-of-store symlink); a
   second user uses false (store copy). KDE rc files are not symlinked at all;
-  KDE rewrites them atomically. Use plasma-manager in users/lena/*.nix; live
-  tweaks are exported with scripts/kde-export.sh, not hand-merged rc2nix dumps.
+  KDE rewrites them atomically. Use plasma-manager in users/<name>/*.nix; live
+  tweaks are exported with scripts/kde-export.sh (KDE_EXPORT_USER=evang for
+  t480), not hand-merged rc2nix dumps. Easy Effects links the owner's config
+  only when my.easyeffects.manageConfig is true; evang sets false.
 - No disko. New hosts are installed manually with label-based fileSystems.
 - Vivobook uses `nixpkgs-stable` (26.11) + `home-manager-stable`; desk/t480 stay
   unstable. Vivobook needs `linuxPackages_latest` (7.3) for the MT7902 Wi-Fi, and
   keeps 5 generations. `descryx` is hidden from SDDM there; lena is the only
   visible user. See docs/FAMILY.md.
-- KDE: the SDDM theme is patched to preselect index 0 (niri/descryx on the
-  owner's machines, plasma/lena on the laptop). The owner's GTK dconf values are
-  pinned in modules/desktop/appearance/home.nix; lena uses Dolphin. lena only
-  exists on the Vivobook.
+- KDE: the SDDM theme preselects the configured user and session. desk opens
+  on descryx + Umbriel; t480 opens on evang + Plasma (Wayland) with descryx
+  still visible; Vivobook hides descryx and falls back to lena + Plasma. The
+  owner's GTK dconf values are pinned in modules/desktop/appearance/home.nix;
+  lena uses Dolphin. lena only exists on the Vivobook; evang only on t480.
 - Togglable features are declared in configuration.nix with mkEnableOption and
   their config is wrapped in lib.mkIf.
   The defaults sit next to the declarations in configuration.nix. Hosts set deltas. home.nix
