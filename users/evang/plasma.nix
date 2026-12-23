@@ -2,10 +2,9 @@ _: {
   programs.plasma = {
     enable = true;
 
-    # KDE's default terminal: Ghostty with its shipped default config.
-    configFile.kdeglobals.General = {
-      TerminalApplication = "ghostty";
-      TerminalService = "com.mitchellh.ghostty.desktop";
-    };
+    # The active global LookAndFeelPackage, panel layout, wallpaper, display
+    # scale and downloaded NothingPlasmaDark/Eleven-Dark theme assets stay
+    # live. The individual components are declared in plasma-desktop.nix so
+    # plasma-manager does not re-apply the global theme and reset them.
   };
 }

@@ -43,6 +43,7 @@
     opencode
     telegram-desktop
     localsend
+    bibata-cursors
     prismlauncher
     ghostty
     # Runtime helpers for the shared nvim config (pickers and Wayland clipboard).

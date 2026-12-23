@@ -28,10 +28,18 @@ Maintenance notes for evang's profile on the ThinkPad T480. Architecture is in
 root. It imports nvim (store copy of the owner's config), zen, learnharness,
 Easy Effects and Plasma. Packages include Ghostty, LibreOffice Qt, OpenCode
 CLI and desktop, Telegram, LocalSend, Prism Launcher, ripgrep, fd and
-wl-clipboard. Captured Plasma settings go in `users/evang/plasma-desktop.nix`.
+wl-clipboard. Captured Plasma settings go in `users/evang/plasma-desktop.nix`: shortcuts,
+theme and accent keys, fonts, cursor/TrackPoint input, Ghostty as default
+terminal, window decoration, splash, KFileDialog and OSD preferences. The
+NothingPlasmaDark/Eleven-Dark theme assets and the active global
+LookAndFeelPackage selection under `~/.local/share`/`~/.config`, the panel
+layout/desktop widgets, wallpaper and display/kscreen scale deliberately stay
+live; they survive rebuilds while `/home/evang` persists but need re-applying
+after a reinstall.
 
 - Ghostty uses its shipped default config; `modules/apps/ghostty` is not
-  imported. KDE's default terminal is Ghostty via `users/evang/plasma.nix`.
+  imported. KDE's default terminal is Ghostty via `users/evang/plasma-desktop.nix`,
+  and `bibata-cursors` provides the selected cursor theme.
 - OpenCode has no configuration yet; Rails setup comes later as a separate
   step.
 - Easy Effects uses `my.easyeffects.manageConfig = false`, so its config is

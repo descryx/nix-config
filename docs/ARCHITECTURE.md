@@ -200,8 +200,13 @@ config and imports the Ghostty package directly, without the shared Ghostty
 module, so Ghostty uses its shipped default config. KDE is not symlinked at
 all: KDE rewrites its rc files atomically, which replaces symlinks. The stable
 keys are declared through plasma-manager in `users/lena/plasma.nix` and
-`users/evang/plasma.nix`; runtime edits stay in the real files and can be
-captured with `rc2nix` when they should go into git.
+`users/evang/plasma.nix`; their captured settings live in their respective
+`plasma-desktop.nix`. Runtime edits stay in the real files and can be
+captured with `rc2nix` when they should go into git. Evang's global
+LookAndFeelPackage selection, panel layout, wallpaper, display scale and
+downloaded NothingPlasmaDark/Eleven-Dark theme assets stay live instead of
+being packaged; declaring them individually avoids plasma-manager
+re-applying the global theme and resetting those custom values.
 
 Easy Effects links the owner's tracked config only when
 `my.easyeffects.manageConfig` is true (the default). Evang sets it to false, so
