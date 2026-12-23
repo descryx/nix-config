@@ -29,8 +29,8 @@ users get store copies so their config never depends on my home directory.
 
 ## How to use
 
-Prerequisites: NixOS unstable with flakes enabled for `desk`/`t480`; the
-Vivobook host uses NixOS 26.11 stable. Both need [direnv](https://direnv.net)
+Prerequisites: NixOS unstable with flakes enabled for `desk`; `t480` and the
+Vivobook host use NixOS 26.11 stable. All need [direnv](https://direnv.net)
 and nix-direnv.
 
 **Dotfiles only.** Every feature keeps its config in

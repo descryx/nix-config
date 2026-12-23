@@ -39,8 +39,10 @@
   t480), not hand-merged rc2nix dumps. Easy Effects links the owner's config
   only when my.easyeffects.manageConfig is true; evang sets false.
 - No disko. New hosts are installed manually with label-based fileSystems.
-- Vivobook uses `nixpkgs-stable` (26.11) + `home-manager-stable`; desk/t480 stay
-  unstable. Vivobook needs `linuxPackages_latest` (7.3) for the MT7902 Wi-Fi, and
+- Vivobook and t480 use `nixpkgs-stable` (26.11) + `home-manager-stable`; desk
+  stays unstable. t480 moved to stable because unstable's libinput 1.33.0
+  touchpad tap assertion crashed KWin (stable has 1.31.3). Vivobook needs
+  `linuxPackages_latest` (7.3) for the MT7902 Wi-Fi, and
   keeps 5 generations. `descryx` is hidden from SDDM there; lena is the only
   visible user. See docs/FAMILY.md.
 - KDE: the SDDM theme preselects the configured user and session. desk opens

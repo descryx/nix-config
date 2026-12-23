@@ -6,7 +6,9 @@ Maintenance notes for evang's profile on the ThinkPad T480. Architecture is in
 
 ## Machine and accounts
 
-- NixOS unstable, same `nixpkgs` and `home-manager` inputs as desk.
+- NixOS 26.11 stable, same `nixpkgs-stable` and `home-manager-stable` inputs as
+  the Vivobook. t480 moved off unstable because libinput 1.33.0's touchpad tap
+  assertion crashed KWin; stable has libinput 1.31.3.
 - `sshd` is enabled key-only (`AllowGroups wheel`, no passwords, no root login)
   for `descryx` from desk. evang has no authorized key; remove her temporary
   `wheel` at handover so only descryx remains eligible.

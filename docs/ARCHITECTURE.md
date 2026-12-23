@@ -25,8 +25,9 @@ How the repo fits together. Day-to-day commands are in
 
 - `nixosConfigurations.{desk,t480,vivobook}`, built by
   [`lib/mk-system.nix`](../lib/mk-system.nix), which takes the nixpkgs and
-  home-manager inputs and a per-host `homeUsers` map. Desk and t480 use unstable;
-  Vivobook uses `nixpkgs-stable` (26.11) and `home-manager-stable`. The builder
+  home-manager inputs and a per-host `homeUsers` map. Desk uses unstable;
+  t480 and the Vivobook use `nixpkgs-stable` (26.11) and
+  `home-manager-stable`. The builder
   passes `inputs` and `local` through `specialArgs` and enables the home-manager
   NixOS module.
 - `checks.${system}.pre-commit-check` and `devShells.${system}.default`, from
@@ -236,6 +237,9 @@ and its image list is live.
   default 6.18 LTS has no MT7902 driver. `hardware.enableRedistributableFirmware`
   provides the Wi-Fi/Bluetooth/GPU firmware. It keeps 5 system generations
   (`configurationLimit` and `nh clean --keep 5`).
+- t480 also uses the 26.11 stable inputs (without `linuxPackages_latest`). It
+  moved off unstable because libinput 1.33.0's touchpad tap assertion crashed
+  KWin; stable ships libinput 1.31.3.
 - The Vivobook prints and scans over Wi-Fi: Avahi/mDNS for discovery, IPP
   Everywhere for the driverless `Canon_TS5050_WLAN` queue and sane-airscan for
   eSCL. Both queues are declared in `hosts/vivobook/printing.nix`; cups-browsed

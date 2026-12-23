@@ -40,12 +40,14 @@ nix build .#nixosConfigurations.t480.config.system.build.toplevel
 nix build .#nixosConfigurations.vivobook.config.system.build.toplevel
 ```
 
-## Vivobook / stable host
+## Stable hosts (t480, Vivobook)
 
-Vivobook is on 26.11 stable with `linuxPackages_latest` for the MT7902 Wi-Fi.
-Build and test it on desk before touching the laptop:
+t480 and Vivobook are on 26.11 stable. Vivobook additionally uses
+`linuxPackages_latest` for the MT7902 Wi-Fi. Build both on desk before touching
+either laptop:
 
 ```sh
+nix build .#nixosConfigurations.t480.config.system.build.toplevel
 nix build .#nixosConfigurations.vivobook.config.system.build.toplevel
 ```
 

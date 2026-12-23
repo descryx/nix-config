@@ -110,6 +110,10 @@
         };
         t480 = mkSystem {
           hostName = "t480";
+          # 26.11 stable: unstable shipped libinput 1.33.0, whose touchpad tap
+          # assertion crashed KWin on t480. Stable has libinput 1.31.3.
+          nixpkgsInput = inputs.nixpkgs-stable;
+          homeManagerInput = inputs.home-manager-stable;
           homeUsers = {
             descryx = [ ./users/descryx/home.nix ];
             evang = [

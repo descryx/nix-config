@@ -32,6 +32,12 @@ Before pushing, check no real email is in history: `git log --all --format='%ae'
 | sort -u | grep -vE 'users\.noreply\.github\.com|noreply@github\.com'`. Anything
 but the noreply address means do not push.
 
+## t480 (evang)
+
+- NixOS 26.11 stable instead of unstable: unstable's libinput 1.33.0 hit a
+  touchpad tap assertion (`tp_tap_handle_state`) that aborted KWin; stable has
+  libinput 1.31.3. The runbook is [EVANG.md](EVANG.md).
+
 ## Vivobook (lena)
 
 - NixOS 26.11 stable with `linuxPackages_latest` (7.3). The 26.11 default kernel
