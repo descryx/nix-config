@@ -254,8 +254,8 @@ and its image list is live.
   the only visible user. The theme's fallback index 0 then selects lena.
 - The Vivobook and t480 run key-only `sshd` (`AllowGroups wheel`, no passwords,
   no root login) with the committed `descryx` public key. evang has no
-  authorized key and, after handover, is no longer in `wheel`; descryx stays
-  reachable for maintenance. desk does not run sshd.
+  authorized key and is not in `wheel`; descryx stays reachable for
+  maintenance. desk does not run sshd.
 - The SDDM astronaut theme is patched to preselect the user named by
   `my.sddm.preselectUser` (empty means index 0) and the session named by
   `my.sddm.preselectSession` (default `Umbriel`, falling back to index 0 when

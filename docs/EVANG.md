@@ -10,17 +10,16 @@ Maintenance notes for evang's profile on the ThinkPad T480. Architecture is in
   the Vivobook. t480 moved off unstable because libinput 1.33.0's touchpad tap
   assertion crashed KWin; stable has libinput 1.31.3.
 - `sshd` is enabled key-only (`AllowGroups wheel`, no passwords, no root login)
-  for `descryx` from desk. evang has no authorized key; remove her temporary
-  `wheel` at handover so only descryx remains eligible.
+  for `descryx` from desk. evang has no authorized key and is not in `wheel`;
+  only descryx remains eligible.
 - KDE Plasma 6 (`my.kde.enable = true`) is enabled for evang. descryx stays
   visible at SDDM and keeps Umbriel as a selectable session.
 - SDDM preselects `evang` (`my.sddm.preselectUser`) and `Plasma (Wayland)`
   (`my.sddm.preselectSession`); descryx is not hidden.
-- `evang`: normal user, bash shell, `networkmanager` group, and temporary
-  `wheel` for configuring/ricing. At handover remove `wheel`, switch, and
-  log out or reboot before checking `id evang` and `sudo`.
-- No password is stored in the repo. Set a temporary one locally with
-  `sudo passwd evang` after the switch and replace it at handover.
+- `evang`: normal user, bash shell, `networkmanager` group only; not in
+  `wheel`, so no `sudo`.
+- No password is stored in the repo. Set her password locally with
+  `sudo passwd evang`.
 
 ## Profile
 
@@ -69,12 +68,11 @@ reproducible.
 
 ## Handover checklist
 
-1. Remove `"wheel"` from `extraGroups` in `users/evang/system.nix`.
-2. Run `nix fmt`, `nix flake check`, `./scripts/check-systems.sh`,
+1. Run `nix fmt`, `nix flake check`, `./scripts/check-systems.sh`,
    `./scripts/check-docs-paths.sh`; switch on t480.
-3. Log evang out or reboot so the old supplementary groups are gone, then
+2. Log evang out or reboot so any old supplementary groups are gone, then
    confirm `id evang` has no `wheel` and `sudo` is refused.
-4. Set her real password locally with `sudo passwd evang`.
-5. Confirm `descryx` is still visible and can select Umbriel if maintenance
+3. Set her real password locally with `sudo passwd evang`.
+4. Confirm `descryx` is still visible and can select Umbriel if maintenance
    is needed. t480 runs key-only sshd for descryx; if networking or sshd is
    unavailable, recovery is through a TTY.
