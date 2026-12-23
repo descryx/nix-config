@@ -39,8 +39,29 @@ after a reinstall.
 - Ghostty uses its shipped default config; `modules/apps/ghostty` is not
   imported. KDE's default terminal is Ghostty via `users/evang/plasma-desktop.nix`,
   and `bibata-cursors` provides the selected cursor theme.
-- OpenCode has no configuration yet; Rails setup comes later as a separate
-  step.
+- OpenCode is configured in `users/evang/opencode.nix` (imported from
+  `users/evang/home.nix`) with `users/evang/office-helper.py`. It pins
+  `opencode-go/deepseek-v4.1-flash`: `policies` deny every other provider and
+  the other `opencode-go` catalog models are disabled. Built-in coding agents,
+  MCP servers, plugins, skills, formatters/LSP and sharing are off/disabled.
+  File tools are confined to `/home/evang/Opencode-Documents`
+  (`external_directory` denied) and the only allowed shell command is
+  `opencode-office`. The `opencode` wrapper starts in the workspace, and the
+  normal OpenCode desktop entry launches Ghostty with that wrapper there.
+  `opencode-desktop` is not installed: its project UI ignores the working
+  directory and would not guarantee the workspace Location.
+- Live files in `/home/evang/Opencode-Documents` are not in git: `AGENTS.md`
+  (personal helper prompt in English, requiring German replies), `anleitung.md`
+  (German guide), `fuer_den_bruder.md` (notes for descryx) and the folders
+  `eingang`, `fertig`, `recherche`, `archiv`, `aussortiert`, `.tools`.
+  Home-manager only creates the empty folders, so the live files survive
+  rebuilds. Permissions deny editing `AGENTS.md`, `.opencode/**` and `.tools/**`.
+- OpenCode credentials are per-user and stay outside the repo. Connect
+  OpenCode Go once as evang in the TUI. `opencode-office convert <input>
+  <format> [output] [--force]` converts HTML/CSV/Office files inside the
+  workspace with an isolated LibreOffice profile under `.tools/`, validates
+  paths and refuses symlinks escaping the workspace or files open in
+  LibreOffice.
 - Easy Effects uses `my.easyeffects.manageConfig = false`, so its config is
   app-managed under `~/.config/easyeffects` and never linked to the owner's
   repo config.
@@ -76,3 +97,8 @@ reproducible.
 4. Confirm `descryx` is still visible and can select Umbriel if maintenance
    is needed. t480 runs key-only sshd for descryx; if networking or sshd is
    unavailable, recovery is through a TTY.
+5. Log in as evang, connect OpenCode Go once (`/connect`) and confirm only
+   `opencode-go/deepseek-v4.1-flash` is selectable, the OpenCode launcher opens
+   in `/home/evang/Opencode-Documents`, and `opencode-office` converts a test
+   HTML/CSV file inside the workspace. The personal `AGENTS.md`,
+   `anleitung.md` and `fuer_den_bruder.md` are live files on t480, not in git.

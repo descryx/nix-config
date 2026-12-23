@@ -9,6 +9,7 @@
     ../../modules/apps/learnharness/home.nix
     ../../modules/apps/nvim/home.nix
     ../../modules/apps/easyeffects/home.nix
+    ./opencode.nix
     ./plasma.nix
     ./plasma-desktop.nix
   ];
@@ -38,9 +39,6 @@
 
   home.packages = with pkgs; [
     libreoffice-qt
-    opencode-desktop
-    # The desktop package ships no CLI; install both with no config yet.
-    opencode
     telegram-desktop
     localsend
     bibata-cursors
