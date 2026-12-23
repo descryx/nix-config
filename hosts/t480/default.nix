@@ -15,7 +15,27 @@
     desktopApps.davinciResolve.enable = false;
   };
 
-  services.displayManager.defaultSession = "plasma";
+  services = {
+    displayManager.defaultSession = "plasma";
+
+    # German default at SDDM too; US stays available via Alt+Shift.
+    xserver.xkb = {
+      layout = "de,us";
+      model = "pc105";
+      options = "grp:alt_shift_toggle";
+    };
+
+    # Maintenance access from desk, same key-only policy as the Vivobook.
+    openssh = {
+      enable = true;
+      settings = {
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        PermitRootLogin = "no";
+        AllowGroups = [ "wheel" ];
+      };
+    };
+  };
 
   imports = [
     ./hardware-configuration.nix
@@ -26,17 +46,7 @@
 
   networking.hostName = "t480";
 
-  # Maintenance access from desk, same key-only policy as the Vivobook.
-  services.openssh = {
-    enable = true;
-    settings = {
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
-      PermitRootLogin = "no";
-      AllowGroups = [ "wheel" ];
-    };
-  };
-
+  # Maintenance access from desk, uses openssh above.
   users.users.descryx.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGfUDJME1dmYwWrlaX+pIQgp23oX/m9aezWSvFKZhBZu"
   ];

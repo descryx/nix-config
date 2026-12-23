@@ -9,6 +9,8 @@
     ../../modules/apps/learnharness/home.nix
     ../../modules/apps/nvim/home.nix
     ../../modules/apps/easyeffects/home.nix
+    ../../modules/services/nextcloud-upload/home.nix
+    ./nextcloud.nix
     ./opencode.nix
     ./plasma.nix
     ./plasma-desktop.nix

@@ -26,8 +26,9 @@ Maintenance notes for evang's profile on the ThinkPad T480. Architecture is in
 `users/evang/home.nix` is a curated profile, not descryx's import-everything
 root. It imports nvim (store copy of the owner's config), zen, learnharness,
 Easy Effects and Plasma. Packages include Ghostty, LibreOffice Qt, OpenCode
-CLI and desktop, Telegram, LocalSend, Prism Launcher, ripgrep, fd and
-wl-clipboard. Captured Plasma settings go in `users/evang/plasma-desktop.nix`: shortcuts,
+CLI and desktop, Google Chrome (also used for the Nextcloud web app), Telegram,
+LocalSend, Prism Launcher, ripgrep, fd and wl-clipboard. Captured Plasma
+settings go in `users/evang/plasma-desktop.nix`: shortcuts,
 theme and accent keys, fonts, cursor/TrackPoint input, Ghostty as default
 terminal, window decoration, splash, KFileDialog and OSD preferences. The
 NothingPlasmaDark/Eleven-Dark theme assets and the active global
@@ -39,6 +40,12 @@ after a reinstall.
 - Ghostty uses its shipped default config; `modules/apps/ghostty` is not
   imported. KDE's default terminal is Ghostty via `users/evang/plasma-desktop.nix`,
   and `bibata-cursors` provides the selected cursor theme.
+- Keyboard: `users/evang/plasma.nix` declares `de` first and `us` second, so
+  Plasma starts in German with US available (existing `Meta+Alt+K` next and
+  `Meta+Alt+L` last-used shortcuts). `hosts/t480/default.nix` sets the system
+  X11 layout to `de,us` with `grp:alt_shift_toggle`, so SDDM starts in German
+  with US available too. The TTY console stays US for recovery. Log out and
+  back in after switching for `kxkbrc`/XKB changes to apply.
 - OpenCode is configured in `users/evang/opencode.nix` (imported from
   `users/evang/home.nix`) with `users/evang/office-helper.py`. It pins
   `opencode-go/deepseek-v4.1-flash`: `policies` deny every other provider and
@@ -66,6 +73,16 @@ after a reinstall.
   workspace with an isolated LibreOffice profile under `.tools/`, validates
   paths and refuses symlinks escaping the workspace or files open in
   LibreOffice.
+- Nextcloud: `users/evang/nextcloud.nix` mirrors lena's setup, with a Chrome
+  app window (`Nextcloud` in the app launcher and on the Desktop) whose URL is
+  read from evang's own `~/.config/rclone/rclone.conf` remote `storage-share`.
+  No account URL, username or password is in the repo; create the rclone
+  config as evang (mode 600). `my.nextcloudUpload` uploads `Pictures`,
+  `Opencode-Documents`, `Documents`, `Projects` and `Downloads` one-way to
+  `storage-share:Computer/<folder>` (`rclone copy --update`, no download and
+  no remote delete; timer every 15 minutes after a 5 minute startup delay).
+  `/home/evang/Projects` is created by home-manager activation; the other
+  folders come from XDG user dirs and the OpenCode workspace activation.
 - Easy Effects uses `my.easyeffects.manageConfig = false`, so its config is
   app-managed under `~/.config/easyeffects` and never linked to the owner's
   repo config.
@@ -109,3 +126,7 @@ reproducible.
    converts a test HTML/CSV file inside the workspace. The personal
    `AGENTS.md`, `anleitung.md` and `fuer_den_bruder.md` are live files on t480,
    not in git.
+6. As evang, create the Nextcloud rclone config (`storage-share`, mode 600),
+   then start `nextcloud-upload.service` manually once and confirm the five
+   folders appear under `Computer/` in her Nextcloud files. Confirm German is
+   the default layout in Plasma and at SDDM, with US still switchable.

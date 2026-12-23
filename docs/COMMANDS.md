@@ -184,6 +184,24 @@ journalctl --user -u nextcloud-upload.service -b
 Dolphin thumbnails come from the KDE thumbnailers listed in
 `users/lena/nextcloud.nix`; there is no Xfconf/Thunar setting to manage anymore.
 
+### Evang's t480
+
+`users/evang/nextcloud.nix` uses the same `nextcloud-app` wrapper and desktop
+file pattern for evang's own account:
+
+- As evang, create an app password and run `rclone config` with the URL
+  `https://<instance>.your-storageshare.de/remote.php/dav/files/<HER-USER>/`
+  and remote name `storage-share`; this writes
+  `/home/evang/.config/rclone/rclone.conf` (mode 600). Do not commit it.
+- Test with `rclone lsd storage-share:` and `rclone about storage-share:`.
+- `modules/services/nextcloud-upload/home.nix` uploads `Pictures`,
+  `Opencode-Documents`, `Documents`, `Projects` and `Downloads` one-way to
+  `storage-share:Computer/<folder>` (`rclone copy --update`; never downloads or
+  deletes remote files). `/home/evang/Projects` is created by home activation.
+- Manual run: `systemctl --user start nextcloud-upload.service`; check with
+  `systemctl --user list-timers nextcloud-upload.timer` and
+  `journalctl --user -u nextcloud-upload.service -b`.
+
 ## Umbriel config
 
 `modules/desktop/umbriel/config/umbriel/` is live-symlinked to

@@ -152,7 +152,9 @@ Because the option default is off, a feature mentioned nowhere is off.
 `my.sddm.preselectSession` are value options, not switches.
 `my.dotfiles.live`, `my.zen.package`, `my.easyeffects.manageConfig` and
 `my.nextcloudUpload` are per-user options declared in home-manager, not host
-switches. lena enables the one-way `Documents` upload; evang sets
+switches. lena enables the one-way upload of `Documents` under
+`Computers/Vivobook`; evang uploads `Pictures`, `Opencode-Documents`,
+`Documents`, `Projects` and `Downloads` under `Computer`. evang sets
 `my.easyeffects.manageConfig = false`.
 
 Watch the soft couplings: `default-apps` points at `zen.desktop`, `nvim.desktop`,
@@ -288,9 +290,10 @@ Rule: never put a secret value in the repo. What is kept out, and why:
   [COMMANDS.md](COMMANDS.md#noctalia-config--secrets).
 - Syncthing pairs at runtime (`~/.config/syncthing/config.xml`), so no device IDs
   live here; filesystems are mounted by label, so no disk UUIDs live here.
-- The Nextcloud upload timer and lena's `nextcloud-app` launcher read
-  `~/.config/rclone/rclone.conf` (mode 600). It holds the server URL, username
-  and a revocable app password; the repo only names the remote `storage-share`.
+- The Nextcloud upload timer and the Nextcloud app wrappers read
+  `~/.config/rclone/rclone.conf` (mode 600) per user. It holds the server URL,
+  username and a revocable app password; the repo only names the remote
+  `storage-share`.
 - The git identity uses the GitHub noreply address (`local.nix`).
 - The Vivobook host carries the `descryx` SSH **public** key; public keys are not
   secrets and are safe in the repo. Private keys and passwords never are.
