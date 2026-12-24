@@ -81,7 +81,7 @@ let
           what = "Drucken";
         }
         {
-          keys = "Strg + V";
+          keys = "Super + V";
           what = "Clipboard";
         }
         {
