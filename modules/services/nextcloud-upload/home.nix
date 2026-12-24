@@ -25,6 +25,7 @@ let
           echo "Uploading ${folder}"
           rclone copy --update --config "$config" --log-level INFO \
             --exclude '~$*' --exclude '.~lock.*' --exclude '*.tmp' \
+            --exclude '.tools/**' \
             "$HOME/${folder}" "${cfg.remote}:${cfg.remoteRoot}/${folder}"
         fi
       '') cfg.folders}

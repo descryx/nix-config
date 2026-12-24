@@ -197,7 +197,8 @@ file pattern for evang's own account:
 - `modules/services/nextcloud-upload/home.nix` uploads `Pictures`,
   `Opencode-Documents`, `Documents`, `Projects` and `Downloads` one-way to
   `storage-share:Computer/<folder>` (`rclone copy --update`; never downloads or
-  deletes remote files). `/home/evang/Projects` is created by home activation.
+  deletes remote files). `.tools/**` is excluded (screenshots and helper
+  temp files stay local). `/home/evang/Projects` is created by home activation.
 - Manual run: `systemctl --user start nextcloud-upload.service`; check with
   `systemctl --user list-timers nextcloud-upload.timer` and
   `journalctl --user -u nextcloud-upload.service -b`.

@@ -52,8 +52,8 @@ after a reinstall.
   the other `opencode-go` catalog models are disabled. Built-in coding agents,
   MCP servers, plugins, skills, formatters/LSP and sharing are off/disabled.
   File tools are confined to `/home/evang/Opencode-Documents`
-  (`external_directory` denied) and the only allowed shell command is
-  `opencode-office`. `opencode-desktop` provides the app; the CLI is also
+  (`external_directory` denied) and the only allowed shell commands are
+  `opencode-office` and `opencode-look`. `opencode-desktop` provides the app; the CLI is also
   installed. The global `~/.config/opencode/AGENTS.md` is generated from
   `programs.opencode.context` and only holds the non-personal workspace guard:
   if the active project/working directory is not
@@ -61,6 +61,15 @@ after a reinstall.
   in German to call descryx. The desktop app's selected project is app-managed
   state, so open the workspace once as evang on t480; if the app is ever in
   another project, that global guard refuses work.
+- `opencode-look` is a consent-gated, look-only screenshot helper built in
+  `users/evang/opencode.nix` from `users/evang/look-confirm.cpp` and
+  `kdePackages.spectacle`. It accepts no arguments, shows a German Ja/Nein
+  dialog with **Nein** as the default (title and question match the live
+  `AGENTS.md`/`anleitung.md`), removes any previous screenshot before asking,
+  and writes only `.tools/look/screen.png` (mode 600, directory 700). The model
+  `opencode-go/deepseek-v4.1-flash` accepts image input, so the agent reads that
+  PNG with `read`. Screenshots are local-only and `.tools/**` is excluded from
+  the Nextcloud upload.
 - Live files in `/home/evang/Opencode-Documents` are not in git: `AGENTS.md`
   (personal helper prompt in English, requiring German replies), `anleitung.md`
   (German guide), `fuer_den_bruder.md` (notes for descryx) and the folders
@@ -81,8 +90,9 @@ after a reinstall.
   `Opencode-Documents`, `Documents`, `Projects` and `Downloads` one-way to
   `storage-share:Computer/<folder>` (`rclone copy --update`, no download and
   no remote delete; timer every 15 minutes after a 5 minute startup delay).
-  `/home/evang/Projects` is created by home-manager activation; the other
-  folders come from XDG user dirs and the OpenCode workspace activation.
+  `.tools/**` is excluded, so OpenCode screenshots and helper temp files never
+  upload. `/home/evang/Projects` is created by home-manager activation; the
+  other folders come from XDG user dirs and the OpenCode workspace activation.
 - Easy Effects uses `my.easyeffects.manageConfig = false`, so its config is
   app-managed under `~/.config/easyeffects` and never linked to the owner's
   repo config.
