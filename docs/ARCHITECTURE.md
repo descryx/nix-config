@@ -224,9 +224,11 @@ profile sets `my.ghostty.windowDecorations = true` to get
 terminal is Ghostty, and her shell is bash. Evang's OpenCode setup is separate
 from the owner's `modules/apps/opencode`: `users/evang/opencode.nix` pins one
 model and confines the helper to `/home/evang/Opencode-Documents`, whose
-personal `AGENTS.md` and guide stay live on t480 and are not tracked in git.
-The repo only ships a generic global `AGENTS.md` guard telling the agent to
-refuse work when the active project is not that workspace. Evang's optional
+personal `AGENTS.md` and optional guide stay live on t480 and are not tracked
+in git. The helper guides Evang directly; the notes file `fuer_den_bruder.md`
+is a wish/problem list for descryx, never executable instructions. The repo
+only ships a generic global `AGENTS.md` guard telling the agent to refuse work
+when the active project is not that workspace. Evang's optional
 consent-gated `opencode-look` helper lists open windows and saves one local
 screenshot of the whole desktop or a specific window under `.tools/look/` for
 the agent to view; `.tools/**` is excluded from her Nextcloud upload.

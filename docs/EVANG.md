@@ -72,19 +72,25 @@ after a reinstall.
   only `.tools/look/screen.png` (mode 600, directory 700). The model
   `opencode-go/deepseek-v4.1-flash` accepts image input, so the agent reads that
   PNG with `read`. Screenshots are local-only and `.tools/**` is excluded from
-  the Nextcloud upload.
+  the Nextcloud upload. The agent has `websearch`/`webfetch` only, not an
+  interactive browser. `fuer_den_bruder.md` is one notes file with
+  `Problems / uncertain` and `Change requests` sections; the helper should be
+  Evang's direct guide and not require her to read `anleitung.md`.
 - Live files in `/home/evang/Opencode-Documents` are not in git: `AGENTS.md`
   (personal helper prompt in English, requiring German replies), `anleitung.md`
   (German guide), `fuer_den_bruder.md` (notes for descryx) and the folders
   `eingang`, `fertig`, `recherche`, `archiv`, `aussortiert`, `.tools`.
   Home-manager only creates the empty folders, so the live files survive
-  rebuilds. Permissions deny editing `AGENTS.md`, `.opencode/**` and `.tools/**`.
+  rebuilds. Permissions deny editing `eingang/**`, `AGENTS.md`,
+  `.opencode/**` and `.tools/**`; `opencode-office` also refuses output paths
+  in `eingang/`, so originals stay read-only in practice, not only by prompt.
+  The helper is Evang's guide directly; `anleitung.md` is optional reference.
 - OpenCode credentials are per-user and stay outside the repo. Connect
   OpenCode Go once as evang in the app. `opencode-office convert <input>
   <format> [output] [--force]` converts HTML/CSV/Office files inside the
   workspace with an isolated LibreOffice profile under `.tools/`, validates
-  paths and refuses symlinks escaping the workspace or files open in
-  LibreOffice.
+  paths and refuses symlinks escaping the workspace, files open in
+  LibreOffice, and output paths inside eingang/.
 - Nextcloud: `users/evang/nextcloud.nix` mirrors lena's setup, with a Chrome
   app window (`Nextcloud` in the app launcher and on the Desktop) whose URL is
   read from evang's own `~/.config/rclone/rclone.conf` remote `storage-share`.

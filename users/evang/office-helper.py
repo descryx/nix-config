@@ -87,6 +87,8 @@ def resolve_output(
     lexical = Path(os.path.normpath(str(candidate)))
     if not is_within(lexical, workspace):
         raise HelperError("output path is outside the workspace")
+    if is_within(lexical, workspace / "eingang"):
+        raise HelperError("eingang is read-only; write results to fertig")
     if lexical.suffix.lower() != f".{fmt}":
         raise HelperError(f"output filename must end in .{fmt}")
     try:
@@ -102,6 +104,8 @@ def resolve_output(
     if not parent.is_dir():
         raise HelperError("output parent is not a directory")
     target = parent / lexical.name
+    if is_within(target, workspace / "eingang"):
+        raise HelperError("eingang is read-only; write results to fertig")
     if target == workspace:
         raise HelperError("refusing to write over the workspace directory")
     if target.is_symlink():

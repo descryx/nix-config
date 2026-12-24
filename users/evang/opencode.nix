@@ -211,6 +211,8 @@ in
         (deny "external_directory" "*")
         (deny "edit" "AGENTS.md")
         (deny "edit" "**/AGENTS.md")
+        (deny "edit" "eingang/**")
+        (deny "edit" "**/eingang/**")
         (deny "edit" ".opencode/**")
         (deny "edit" "**/.opencode/**")
         (deny "edit" ".tools/**")
