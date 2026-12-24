@@ -313,7 +313,9 @@ not instantiate the systems. For derivation-time errors (e.g. a moved path):
 shell via direnv and its `shellHook` installs the git hooks (nixfmt, deadnix,
 statix, check-toml, detect-private-keys, noctalia-scrub, ripsecrets,
 check-docs-paths). Run them by hand with `nix develop -c pre-commit run
---all-files`.
+--all-files`. After changing `git-hooks.nix`, run `direnv reload` (or re-enter
+`nix develop`) before committing so the generated `.pre-commit-config.yaml`
+symlink points at the new hook configuration instead of the stale store path.
 
 Docs are checked the same way - it fails when a doc names a repo path that no
 longer exists:

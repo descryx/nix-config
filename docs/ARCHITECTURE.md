@@ -227,9 +227,9 @@ model and confines the helper to `/home/evang/Opencode-Documents`, whose
 personal `AGENTS.md` and guide stay live on t480 and are not tracked in git.
 The repo only ships a generic global `AGENTS.md` guard telling the agent to
 refuse work when the active project is not that workspace. Evang's optional
-consent-gated `opencode-look` helper saves one local screenshot under
-`.tools/look/` for the agent to view; `.tools/**` is excluded from her
-Nextcloud upload.
+consent-gated `opencode-look` helper lists open windows and saves one local
+screenshot of the whole desktop or a specific window under `.tools/look/` for
+the agent to view; `.tools/**` is excluded from her Nextcloud upload.
 
 lena's look is the Fluent Round Dark global theme from a GPL-3.0 repo in
 `users/lena/theme/fluent-kde.nix`, with its look-and-feel defaults patched to

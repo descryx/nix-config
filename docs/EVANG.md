@@ -62,11 +62,14 @@ after a reinstall.
   state, so open the workspace once as evang on t480; if the app is ever in
   another project, that global guard refuses work.
 - `opencode-look` is a consent-gated, look-only screenshot helper built in
-  `users/evang/opencode.nix` from `users/evang/look-confirm.cpp` and
-  `kdePackages.spectacle`. It accepts no arguments, shows a German Ja/Nein
-  dialog with **Nein** as the default (title and question match the live
-  `AGENTS.md`/`anleitung.md`), removes any previous screenshot before asking,
-  and writes only `.tools/look/screen.png` (mode 600, directory 700). The model
+  `users/evang/opencode.nix` from `users/evang/look-helper.py`,
+  `users/evang/look-confirm.cpp`, Spectacle and `kdotool`. Commands: no
+  arguments for whole screen, `list` for open windows,
+  `window <app or title>` to match one window, or `window-id <id>` for an exact
+  window. It shows a German Ja/Nein dialog with **Nein** as the default (title
+  and question match the live `AGENTS.md`/`anleitung.md`), removes any previous
+  screenshot before asking, activates and restores windows itself, and writes
+  only `.tools/look/screen.png` (mode 600, directory 700). The model
   `opencode-go/deepseek-v4.1-flash` accepts image input, so the agent reads that
   PNG with `read`. Screenshots are local-only and `.tools/**` is excluded from
   the Nextcloud upload.

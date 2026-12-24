@@ -101,82 +101,17 @@ let
     '';
   };
 
-  # Look-only, consent-gated full-screen screenshot. The wrapper accepts no
-  # arguments, asks through a native dialog with Nein as default, and stores
-  # only one 0600 PNG inside the workspace .tools/look directory.
-  lookHelper = pkgs.writeShellApplication {
-    name = "opencode-look";
-    runtimeInputs = [ pkgs.coreutils ];
-    text = ''
-      if [ "$#" -ne 0 ]; then
-        echo "opencode-look: no arguments accepted" >&2
-        exit 2
-      fi
-
-      workspace_real="$(readlink -f -- "${workspace}" || true)"
-      if [ "$workspace_real" != "${workspace}" ] || [ ! -d "$workspace_real" ]; then
-        echo "opencode-look: workspace is unavailable" >&2
-        exit 1
-      fi
-
-      tools="$workspace_real/.tools"
-      look_dir="$tools/look"
-      shot="$look_dir/screen.png"
-
-      if [ -L "$tools" ] || [ -L "$look_dir" ]; then
-        echo "opencode-look: refusing symlinked .tools/look" >&2
-        exit 1
-      fi
-      if [ -e "$tools" ] && [ ! -d "$tools" ]; then
-        echo "opencode-look: .tools is not a directory" >&2
-        exit 1
-      fi
-      if [ -e "$look_dir" ] && [ ! -d "$look_dir" ]; then
-        echo "opencode-look: .tools/look is not a directory" >&2
-        exit 1
-      fi
-
-      umask 077
-      mkdir -p -- "$look_dir"
-      chmod 700 -- "$tools" "$look_dir"
-      rm -f -- "$shot"
-
-      if ! timeout 120s ${lookConfirm}/bin/opencode-look-confirm; then
-        echo "opencode-look: permission denied or timed out; no screenshot was taken" >&2
-        exit 1
-      fi
-
-      if ! timeout 30s ${pkgs.kdePackages.spectacle}/bin/spectacle \
-        --background --nonotify --fullscreen --output "$shot" >/dev/null 2>&1; then
-        rm -f -- "$shot"
-        echo "opencode-look: screenshot failed" >&2
-        exit 1
-      fi
-
-      for _ in $(seq 1 50); do
-        if [ -s "$shot" ]; then
-          break
-        fi
-        sleep 0.2
-      done
-
-      if [ -L "$shot" ] || [ ! -f "$shot" ] || [ ! -s "$shot" ]; then
-        rm -f -- "$shot"
-        echo "opencode-look: screenshot was not created" >&2
-        exit 1
-      fi
-
-      signature="$(od -An -tx1 -N8 -- "$shot" | tr -d ' \n')"
-      if [ "$signature" != "89504e470d0a1a0a" ]; then
-        rm -f -- "$shot"
-        echo "opencode-look: screenshot is not a PNG file" >&2
-        exit 1
-      fi
-
-      chmod 600 -- "$shot"
-      echo "Screenshot saved: .tools/look/screen.png"
-    '';
-  };
+  # Look-only, consent-gated screenshot helper. Supports whole screen, open
+  # window list, matching a window by app/title, or an exact window ID. Every
+  # call asks through the Qt dialog with Nein as default, and stores only one
+  # 0600 PNG inside the workspace .tools/look directory.
+  lookHelper = pkgs.writeShellScriptBin "opencode-look" ''
+    exec ${pkgs.python3}/bin/python3 ${./look-helper.py} \
+      ${lib.escapeShellArg workspace} \
+      ${lib.escapeShellArg "${lookConfirm}/bin/opencode-look-confirm"} \
+      ${lib.escapeShellArg "${pkgs.kdePackages.spectacle}/bin/spectacle"} \
+      ${lib.escapeShellArg "${pkgs.kdotool}/bin/kdotool"} "$@"
+  '';
 in
 {
   home.packages = [
@@ -269,6 +204,7 @@ in
         (allow "shell" "opencode-office")
         (allow "shell" "opencode-office *")
         (allow "shell" "opencode-look")
+        (allow "shell" "opencode-look *")
       ]
       ++ [
         # Hard denies last, so no earlier allow can override them.
