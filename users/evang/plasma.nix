@@ -6,11 +6,11 @@ _: {
     input.keyboard.layouts = [
       {
         layout = "de";
-        displayName = "Deutsch";
+        displayName = "De";
       }
       {
         layout = "us";
-        displayName = "English (US)";
+        displayName = "En";
       }
     ];
 
