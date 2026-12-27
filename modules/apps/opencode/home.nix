@@ -38,6 +38,8 @@ in
   imports = [ ./skills.nix ];
 
   config = lib.mkIf osConfig.my.opencode.enable {
+    home.packages = [ pkgs.opencode-desktop ];
+
     # v2 reads TUI settings and TUI plugins from cli.json (not tui.json).
     #
     # force = true: opencode saves TUI settings by writing cli.json.tmp and
