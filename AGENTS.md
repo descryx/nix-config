@@ -62,13 +62,17 @@
   changing fileSystems.
 - option name = camelCase of the folder name
 
-## Checks (run before saying a change is done)
-- nix fmt
-- nix flake check
-- ./scripts/check-systems.sh (catches missing paths and bad derivations that
-  flake check misses)
-- ./scripts/check-docs-paths.sh (catches docs naming paths that moved; also a
-  pre-commit hook)
+## Checks (before commit / saying a change is done)
+Do not run the full suite after every small edit; iterate first, then run the
+smallest set that covers the change:
+- docs/prose only: ./scripts/check-docs-paths.sh
+- Nix, module or host edit: nix fmt and ./scripts/check-systems.sh (catches
+  missing paths and bad derivations that flake check misses)
+- new/removed/renamed module, flake input or flake.lock change: also run
+  nix flake check
+- pre-commit hooks run automatically on commit and already cover nixfmt,
+  deadnix, statix, check-docs-paths, secrets and TOML; run them by hand with
+  `nix develop -c pre-commit run --all-files` only when debugging
 - Report what was and was not actually tested. A switch defaulting to false can
   make a program silently disappear, so confirm each host still enables what it
   had (nix store diff-closures against the previous build).

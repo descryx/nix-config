@@ -327,6 +327,13 @@ baseline.
 
 ## Checks
 
+Checks are a commit/finish gate, not a per-edit ritual: iterate first, then run
+the set that covers the change. Docs-only edits need
+`./scripts/check-docs-paths.sh`; Nix/module/host edits need `nix fmt` and
+`./scripts/check-systems.sh`; add `nix flake check` for new, removed or renamed
+modules, flake inputs or `flake.lock` changes. The pre-commit hooks already run
+nixfmt, deadnix, statix, check-docs-paths, secrets and TOML checks on commit.
+
 `nix flake check` evaluates all hosts and builds the pre-commit check, but does
 not instantiate the systems. For derivation-time errors (e.g. a moved path):
 
