@@ -7,6 +7,8 @@
     kdeconnect.enable = true;
     flatpak.enable = true;
     openrgb.enable = true;
+    ollama.enable = true;
+    comfyui.enable = true;
   };
 
   imports = [

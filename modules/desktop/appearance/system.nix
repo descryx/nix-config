@@ -17,7 +17,6 @@ in
       monaspace
       inconsolata
       monocraft
-      iosevka
     ];
 
     # Required for the home-manager dconf pin (GTK icon/font settings).

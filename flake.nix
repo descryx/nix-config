@@ -56,6 +56,9 @@
       url = "github:olafkfreund/nix-craftapps";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Leave without inputs.nixpkgs.follows: the binary cache is keyed to
+    # comfyui-nix's own nixpkgs, so following ours loses cached builds.
+    comfyui-nix.url = "github:utensils/comfyui-nix";
   };
 
   outputs =

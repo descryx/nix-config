@@ -21,7 +21,7 @@ How the repo fits together. Day-to-day commands are in
 `flake.nix` takes the inputs (`nixpkgs`, `nixpkgs-stable`, `home-manager`,
 `home-manager-stable`, `nix-flatpak`, `noctalia`, `umbriel`, `zen-browser`,
 `plasma-manager`, `wshowkeys`, `oniri`,
-`mac-style-plymouth`, `nix-craftapps`, `git-hooks`) and exposes:
+`mac-style-plymouth`, `nix-craftapps`, `git-hooks`, `comfyui-nix`) and exposes:
 
 - `nixosConfigurations.{desk,t480,vivobook}`, built by
   [`lib/mk-system.nix`](../lib/mk-system.nix), which takes the nixpkgs and
@@ -103,6 +103,11 @@ purpose: `modules/desktop/umbriel/mode.sh` switches the running session between
 the scrolling setup and a mouse-friendly one through `umbriel config set`. It is
 a home-manager package, not an option; `docs/COMMANDS.md` covers the usage.
 
+Large model weights stay outside the Nix store: `modules/optional/comfyui`
+provides `comfy-models` and `comfy` on desk through `my.comfyui.enable`. The
+Z-Image Turbo files live in `~/ComfyUI/models` and are pinned and
+SHA-256-checked by the download command; usage is in `docs/COMMANDS.md`.
+
 ## Toggles
 
 Every feature has an `enable` option. `lib.mkEnableOption` defaults to off;
@@ -146,7 +151,7 @@ Because the option default is off, a feature mentioned nowhere is off.
 | printing | `my.printing.enable`, `my.printing.network.enable` | `hosts/vivobook/default.nix` |
 | layoutFix | `my.layoutFix.enable` | `hosts/vivobook/default.nix` |
 | kdeconnect | `my.kdeconnect.enable` | `hosts/desk/default.nix` |
-| optional (flatpak, minecraft, ollama, openrgb, tmux) | `my.<feature>.enable` | `hosts/<host>/default.nix` |
+| optional (comfyui, flatpak, minecraft, ollama, openrgb, tmux) | `my.<feature>.enable` | `hosts/<host>/default.nix` |
 
 `my.sddm.wallpaper`, `my.sddm.forceLastUser`, `my.sddm.preselectUser` and
 `my.sddm.preselectSession` are value options, not switches.

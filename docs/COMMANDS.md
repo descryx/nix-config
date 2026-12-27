@@ -40,6 +40,24 @@ nix build .#nixosConfigurations.t480.config.system.build.toplevel
 nix build .#nixosConfigurations.vivobook.config.system.build.toplevel
 ```
 
+## Local image generation (desk)
+
+ComfyUI runs on demand with Z-Image Turbo; nothing starts at boot.
+
+```sh
+comfy-models    # first run / after a model pin change: verify + download ~12 GB
+comfy           # start ComfyUI with data in ~/ComfyUI and open the browser
+```
+
+- `comfy-models` downloads the pinned INT8 model, Qwen text encoder and VAE into
+  `~/ComfyUI/models` outside the Nix store, then verifies each SHA-256.
+  Re-running is safe; interrupted downloads resume.
+- In ComfyUI choose the `Z-Image-Turbo Int8: Text to Image` template.
+- Model files are user data: `nix-collect-garbage` never removes them. To update,
+  change `modelRevision` and the three hashes in
+  `modules/optional/comfyui/system.nix`, add the file, and run `comfy-models`.
+- ComfyUI can keep models in VRAM; stop it with Ctrl+C before Ollama or games.
+
 ## Stable hosts (t480, Vivobook)
 
 t480 and Vivobook are on 26.11 stable. Vivobook additionally uses

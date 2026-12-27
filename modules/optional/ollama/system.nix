@@ -14,7 +14,16 @@ in
       enable = true;
       package = pkgs.ollama-cuda;
       environmentVariables = {
-        OLLAMA_KEEP_ALIVE = "1m";
+        OLLAMA_KEEP_ALIVE = "5m";
+      };
+    };
+    services.open-webui = {
+      enable = true;
+      port = 3000; # or any free port
+      host = "127.0.0.1"; # only local
+      environment = {
+        OLLAMA_BASE_URL = "http://127.0.0.1:11434";
+        WEBUI_AUTH = "True"; # set to "False" if you want no login
       };
     };
 

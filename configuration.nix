@@ -94,6 +94,7 @@ in
     };
     kdeconnect.enable = lib.mkEnableOption "kdeconnect";
     flatpak.enable = lib.mkEnableOption "flatpak";
+    comfyui.enable = lib.mkEnableOption "ComfyUI on-demand image generation";
     minecraft.enable = lib.mkEnableOption "the Minecraft server";
     ollama.enable = lib.mkEnableOption "the Ollama LLM server";
     openrgb.enable = lib.mkEnableOption "OpenRGB";
@@ -148,6 +149,7 @@ in
       layoutFix.enable = lib.mkDefault false;
 
       # Optional features, off unless a host opts in.
+      comfyui.enable = lib.mkDefault false;
       flatpak.enable = lib.mkDefault false;
       minecraft.enable = lib.mkDefault false;
       ollama.enable = lib.mkDefault false;
