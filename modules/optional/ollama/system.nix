@@ -1,11 +1,22 @@
 {
+  config,
+  inputs,
   pkgs,
   lib,
-  config,
   ...
 }:
 let
   cfg = config.my.ollama;
+
+  # Unstable's open-webui closure currently fails its own build (stale
+  # OpenTelemetry and pytest 9 expectations against the newer SQLAlchemy and
+  # FastAPI packages). Reuse the stable package set instead; open-webui itself
+  # is the same 0.14.1 version there. Drop this once unstable builds cleanly.
+  stable = import inputs.nixpkgs-stable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+  inherit (stable) open-webui;
 in
 {
 
@@ -19,6 +30,7 @@ in
     };
     services.open-webui = {
       enable = true;
+      package = open-webui;
       port = 3000; # or any free port
       host = "127.0.0.1"; # only local
       environment = {
