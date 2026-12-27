@@ -45,14 +45,21 @@ nix build .#nixosConfigurations.vivobook.config.system.build.toplevel
 ComfyUI runs on demand with Z-Image Turbo; nothing starts at boot.
 
 ```sh
-comfy-models    # first run / after a model pin change: verify + download ~12 GB
+comfy-models    # first run / after a model pin change: verify + download ~16.6 GB
 comfy           # start ComfyUI with data in ~/ComfyUI and open the browser
+comfy --gpu-only  # keep both models and text encoder in GPU VRAM
 ```
 
-- `comfy-models` downloads the pinned INT8 model, Qwen text encoder and VAE into
-  `~/ComfyUI/models` outside the Nix store, then verifies each SHA-256.
-  Re-running is safe; interrupted downloads resume.
-- In ComfyUI choose the `Z-Image-Turbo Int8: Text to Image` template.
+- `comfy-models` downloads the pinned Z-Image Turbo INT8 model, Qwen text
+  encoder, VAE, FLUX.2 Klein 4B FP8 model and FLUX.2 VAE into `~/ComfyUI/models`
+  outside the Nix store, then verifies each SHA-256. Re-running is safe;
+  interrupted downloads resume.
+- In ComfyUI choose the `Z-Image-Turbo Int8: Text to Image` template for
+  text-to-image.
+- For image editing (multi-reference / putting a person into another scene),
+  choose a FLUX.2 Klein 4B image edit template and select
+  `qwen_3_4b_fp8_mixed.safetensors` in its CLIPLoader node (the template asks
+  for `qwen_3_4b.safetensors`, which is the same encoder).
 - Model files are user data: `nix-collect-garbage` never removes them. To update,
   change `modelRevision` and the three hashes in
   `modules/optional/comfyui/system.nix`, add the file, and run `comfy-models`.

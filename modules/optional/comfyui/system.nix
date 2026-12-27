@@ -10,10 +10,15 @@ let
 
   comfy = inputs.comfyui-nix.packages.${pkgs.stdenv.hostPlatform.system}.cuda;
 
-  # Pinned Comfy-Org/Z-Image-Turbo revision. Update the revision and all three
-  # hashes together; comfy-models verifies each file before ComfyUI uses it.
+  # Pinned model revisions. Update the revision and matching hashes together;
+  # comfy-models verifies each file before ComfyUI uses it.
   modelRevision = "6fc90a3b1b653e935a0d175e260736de25b84df5";
   baseUrl = "https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/${modelRevision}/split_files";
+
+  # FLUX.2 klein 4B handles multi-reference image editing; it reuses the
+  # Z-Image Qwen3-4B text encoder instead of downloading a second copy.
+  fluxRevision = "5b4408e59397a4a37ccb46afe426d8ed86379441";
+  fluxVaeRevision = "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965";
 
   comfyModels = pkgs.writeShellApplication {
     name = "comfy-models";
@@ -66,7 +71,17 @@ let
         "vae/ae.safetensors" \
         "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38"
 
-      echo "Z-Image Turbo INT8 files are ready in $base"
+      fetch \
+        "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/${fluxRevision}/flux-2-klein-4b-fp8.safetensors" \
+        "diffusion_models/flux-2-klein-4b-fp8.safetensors" \
+        "97ed34fe0567e436200f2faee3939b88f2b5d99f8af2a4dc16532c4245c0ccb6"
+
+      fetch \
+        "https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/resolve/${fluxVaeRevision}/split_files/vae/flux2-vae.safetensors" \
+        "vae/flux2-vae.safetensors" \
+        "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3"
+
+      echo "Z-Image Turbo and FLUX.2 Klein files are ready in $base"
     '';
   };
 in

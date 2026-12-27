@@ -105,8 +105,9 @@ a home-manager package, not an option; `docs/COMMANDS.md` covers the usage.
 
 Large model weights stay outside the Nix store: `modules/optional/comfyui`
 provides `comfy-models` and `comfy` on desk through `my.comfyui.enable`. The
-Z-Image Turbo files live in `~/ComfyUI/models` and are pinned and
-SHA-256-checked by the download command; usage is in `docs/COMMANDS.md`.
+Z-Image Turbo (text-to-image) and FLUX.2 Klein 4B (image-editing) files live in
+`~/ComfyUI/models` and are pinned and SHA-256-checked by the download command;
+usage is in `docs/COMMANDS.md`.
 
 ## Toggles
 
