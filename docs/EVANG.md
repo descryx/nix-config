@@ -19,6 +19,10 @@ Maintenance notes for evang's profile on the ThinkPad T480. Architecture is in
   (`my.sddm.preselectSession`); descryx is not hidden.
 - `evang`: normal user, bash shell, `networkmanager` group only; not in
   `wheel`, so no `sudo`.
+- Her home-manager environment is temporarily disabled on t480 (the
+  `homeUsers.evang` entry in `flake.nix` is commented out) so t480 rebuilds
+  only build descryx's environment. Her account, password, `/home/evang` files
+  and the Plasma session stay; re-add the entry to build her environment again.
 - No password is stored in the repo. Set her password locally with
   `sudo passwd evang`.
 

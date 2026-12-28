@@ -43,7 +43,10 @@
   `nixpkgs-stable` (26.11) + `home-manager-stable`. t480 was on stable because
   unstable's libinput 1.33.0 touchpad tap assertion crashed KWin (stable has
   1.31.3); it is back on unstable for now, so that crash may return until evang
-  gets a stable split. Vivobook needs
+  gets a stable split. evang's home-manager environment is temporarily
+  disabled on t480 (the `homeUsers.evang` entry is commented out in
+  `flake.nix`) while t480 is used by descryx on unstable; her account, files
+  and Plasma session stay. Vivobook needs
   `linuxPackages_latest` (7.3) for the MT7902 Wi-Fi, and
   keeps 5 generations. `descryx` is hidden from SDDM there; lena is the only
   visible user. See docs/FAMILY.md.

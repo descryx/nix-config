@@ -25,7 +25,7 @@ users get store copies so their config never depends on my home directory.
 |------|-------|---------|
 | `descryx` | desk, t480, vivobook (SSH/console only) | Umbriel + Noctalia (niri kept) |
 | `lena` | vivobook | KDE Plasma |
-| `evang` | t480 | KDE Plasma |
+| `evang` | t480 (home env disabled for now) | KDE Plasma |
 
 ## How to use
 

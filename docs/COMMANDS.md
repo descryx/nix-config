@@ -361,7 +361,9 @@ lena exists only on the Vivobook; evang exists only on t480, where Plasma is
 enabled for her while descryx keeps Umbriel. Desk does not run Plasma. Validate
 lena's profile with `nix build
 .#nixosConfigurations.vivobook.config.system.build.vm` and the VM (it autologs in
-as lena) instead of installing Plasma on desk. Validate evang's profile with
+as lena) instead of installing Plasma on desk. Evang's home-manager environment
+is temporarily disabled on t480 (commented out in `flake.nix`) while t480 is
+used by descryx on unstable; re-enable it before validating her profile with
 `nix build .#nixosConfigurations.t480.config.system.build.toplevel`.
 
 Files: `users/lena/plasma.nix` and `users/evang/plasma.nix` hold the high-level

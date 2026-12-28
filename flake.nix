@@ -120,10 +120,13 @@
           # on the touchpad tap assertion, which is why the host was on stable.
           homeUsers = {
             descryx = [ ./users/descryx/home.nix ];
-            evang = [
-              ./users/evang/home.nix
-              inputs.plasma-manager.homeModules.plasma-manager
-            ];
+            # evang's home-manager environment is disabled for now while t480
+            # is used by descryx on unstable; her account, files and the Plasma
+            # session stay. Re-add this to build her environment again:
+            # evang = [
+            #   ./users/evang/home.nix
+            #   inputs.plasma-manager.homeModules.plasma-manager
+            # ];
           };
         };
         vivobook = mkSystem {

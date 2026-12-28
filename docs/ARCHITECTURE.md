@@ -65,9 +65,11 @@ system and user config build together in one generation.
 Home-manager roots are per-user, not per-host: `users/descryx/home.nix` imports
 the auto-discovered module set, `users/lena/home.nix` imports a curated subset
 (zsh, ghostty, nvim, zen, learnharness) plus KDE, and `users/evang/home.nix`
-imports a smaller subset (nvim, zen, learnharness, Easy Effects, Plasma) on
-t480. The flake's `homeUsers` map decides which users a host gets, which keeps
-second users' packages and config out of the owner's profile.
+imports a smaller subset (nvim, zen, learnharness, Easy Effects, Plasma) for
+t480. Evang's home-manager entry is temporarily commented out in t480's
+`homeUsers` map while t480 runs descryx on unstable; her account, files and
+Plasma session stay. The flake's `homeUsers` map decides which users a host
+gets, which keeps second users' packages and config out of the owner's profile.
 
 `modules/` is feature-first and grouped by domain: each feature lives in its own
 `modules/<category>/<feature>/` folder, holding any of `system.nix` (NixOS
@@ -286,7 +288,9 @@ and its image list is live.
   start inside an Umbriel session.
 - Desk does not run Plasma. t480 enables Plasma for evang while descryx keeps
   Umbriel; lena's Plasma profile is only on the Vivobook. Validate lena with the
-  Vivobook VM; validate evang with a t480 build.
+  Vivobook VM. Evang's home-manager environment is temporarily disabled on
+  t480; re-enable the commented `homeUsers.evang` entry in `flake.nix` before
+  validating it with a t480 build.
 - Rebuilds go through `nh`; see [COMMANDS.md](COMMANDS.md). Never update
   `flake.lock` on the laptop. For filesystem/mount changes, use `nh os boot` and
   reboot, not `nh os switch`.
