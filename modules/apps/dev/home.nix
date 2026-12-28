@@ -48,6 +48,9 @@
         enable = true;
         nix-direnv.enable = true;
         enableZshIntegration = true;
+        # Hide the giant `export +VAR ...` diff on load; keep the short
+        # loading/using status lines.
+        config.global.hide_env_diff = true;
       };
 
       # clangd reads this as user config when a project has neither a .clangd nor a
