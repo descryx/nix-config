@@ -22,6 +22,9 @@ return {
 					fallbackFlags = { "-std=c++20" },
 				},
 			},
+			glsl_analyzer = {
+				mason = false,
+			},
 			lua_ls = {
 				settings = {
 					Lua = {

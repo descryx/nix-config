@@ -53,6 +53,21 @@ but the noreply address means do not push.
 - Printer: Canon PIXMA TS5050 over 2.4 GHz Wi-Fi and USB; AirPrint printing,
   eSCL scanning through sane-airscan, gutenprint for the USB queue.
 
+## Graphics programming tools
+
+Installed for GLSL in nvim: `glsl_analyzer` (LSP) and the `glsl` tree-sitter
+parser (nvim-treesitter compiles it on first start). Things to add when needed,
+either in the dev bundle or a project flake:
+
+- `glslang` (`glslangValidator`) / `shaderc` (`glslc`): validate and compile
+  shaders; nvim-lint already ships a `glslc` linter definition.
+- `renderdoc` (frame debugger), `apitrace` (OpenGL call tracer), `mesa-demos`
+  (`glxinfo`, `eglinfo`, `glxgears`).
+- Vulkan: `spirv-tools`, `spirv-cross`, `vulkan-validation-layers`
+  (`vulkan-tools` is already on desk via the gaming module).
+- `glslviewer`: live fragment-shader preview.
+- `glm` (C++ math headers) goes in the project flake; `glad` is not in nixpkgs.
+
 ## Want to try
 
 - Obsidian: declare basic settings (theme, vim mode, readable line length).

@@ -8,7 +8,10 @@
 }:
 {
   config = lib.mkIf osConfig.my.nvim.enable {
-    home.packages = [ pkgs.neovim ];
+    home.packages = [
+      pkgs.neovim
+      pkgs.glsl_analyzer
+    ];
 
     home.file.".config/nvim".source =
       if config.my.dotfiles.live then
