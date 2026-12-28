@@ -34,9 +34,10 @@ but the noreply address means do not push.
 
 ## t480 (evang)
 
-- NixOS 26.11 stable instead of unstable: unstable's libinput 1.33.0 hit a
-  touchpad tap assertion (`tp_tap_handle_state`) that aborted KWin; stable has
-  libinput 1.31.3. The runbook is [EVANG.md](EVANG.md).
+- NixOS unstable again for now (a per-user stable split is undecided). It had
+  been on 26.11 stable because unstable's libinput 1.33.0 hit a touchpad tap
+  assertion (`tp_tap_handle_state`) that aborted KWin; stable had libinput
+  1.31.3. That crash may return. The runbook is [EVANG.md](EVANG.md).
 
 ## Vivobook (lena)
 

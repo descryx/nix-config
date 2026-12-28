@@ -65,14 +65,12 @@ comfy --gpu-only  # keep both models and text encoder in GPU VRAM
   `modules/optional/comfyui/system.nix`, add the file, and run `comfy-models`.
 - ComfyUI can keep models in VRAM; stop it with Ctrl+C before Ollama or games.
 
-## Stable hosts (t480, Vivobook)
+## Stable host (Vivobook)
 
-t480 and Vivobook are on 26.11 stable. Vivobook additionally uses
-`linuxPackages_latest` for the MT7902 Wi-Fi. Build both on desk before touching
-either laptop:
+Vivobook is on 26.11 stable and uses `linuxPackages_latest` for the MT7902
+Wi-Fi. Build it on desk before touching the laptop:
 
 ```sh
-nix build .#nixosConfigurations.t480.config.system.build.toplevel
 nix build .#nixosConfigurations.vivobook.config.system.build.toplevel
 ```
 
