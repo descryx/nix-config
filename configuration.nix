@@ -77,6 +77,7 @@ in
     ghostty.enable = lib.mkEnableOption "ghostty";
     kitty.enable = lib.mkEnableOption "kitty";
     learnharness.enable = lib.mkEnableOption "learnharness";
+    bettersoundcloud.enable = lib.mkEnableOption "BetterSoundCloud";
     zsh.enable = lib.mkEnableOption "zsh";
     zen.enable = lib.mkEnableOption "the Zen browser";
     vesktop.enable = lib.mkEnableOption "vesktop";
@@ -139,6 +140,7 @@ in
       };
 
       # Off except where a host turns it on.
+      bettersoundcloud.enable = lib.mkDefault false;
       kdeconnect.enable = lib.mkDefault false;
       syncthing.enable = lib.mkDefault false;
       kde.enable = lib.mkDefault false;

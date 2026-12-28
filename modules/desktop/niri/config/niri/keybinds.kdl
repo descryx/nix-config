@@ -33,7 +33,8 @@ binds {
 
     Mod+Y hotkey-overlay-title="Obsidian Scratchpad" { spawn-sh "~/.config/niri/scripts/obsidian-scratchpad.sh"; }
     Mod+Ctrl+Alt+H hotkey-overlay-title="AniLib" { spawn "google-chrome" "--app=https://animelib.org"; }
-    Mod+M hotkey-overlay-title="SoundCloud" { spawn "google-chrome" "--app=https://soundcloud.com"; }
+    // Mod+M hotkey-overlay-title="SoundCloud" { spawn "google-chrome" "--app=https://soundcloud.com"; }
+    Mod+M hotkey-overlay-title="SoundCloud" { spawn "bettersoundcloud"; }
 
     // #"Window/Column Focus/Motions"
     Mod+W hotkey-overlay-title="Close Window" { close-window; }

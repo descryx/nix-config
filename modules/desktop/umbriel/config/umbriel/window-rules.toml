@@ -75,9 +75,15 @@ match.app_id = "^[Oo]bsidian$"
 default_scratchpad = "obsidian"
 default_focused = true
 
-# The music scratchpad relies on the spawn_when_empty launch token. Chrome's
-# --app id suffix changes, so an app_id window rule is not reliable; do not
-# try to match SoundCloud by id here.
+# BetterSoundCloud joins the music scratchpad. Its Electron process overwrites
+# its environment block, so Umbriel cannot read UMBRIEL_LAUNCH_TOKEN from
+# /proc/<pid>/environ and the spawn_when_empty launch token does not place it.
+# Match the stable lowercase app id instead; default_focused opens the pad when
+# the app is launched outside Mod+M.
+[[window_rule]]
+match.app_id = "^bettersoundcloud$"
+default_scratchpad = "music"
+default_focused = true
 
 # Mouse mode: the workspace layout decides decorations, so `umbriel-mode mouse`
 # only has to switch the layout. Bars appear on stacking workspaces and vanish

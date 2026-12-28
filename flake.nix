@@ -83,6 +83,7 @@
         niri-zoom = final.callPackage ./modules/desktop/niri/niri-zoom.nix { };
         yamis-icon-theme = final.callPackage ./modules/desktop/appearance/yamis-icon-theme.nix { };
         learnharness = final.callPackage ./modules/apps/learnharness/package.nix { };
+        bettersoundcloud = final.callPackage ./modules/apps/bettersoundcloud/package.nix { };
         drawy = final.callPackage ./modules/apps/drawy/package.nix { };
         layout-fix = final.callPackage ./modules/apps/layout-fix/package.nix { };
       };
@@ -101,6 +102,7 @@
           niri-zoom
           yamis-icon-theme
           learnharness
+          bettersoundcloud
           drawy
           layout-fix
           ;

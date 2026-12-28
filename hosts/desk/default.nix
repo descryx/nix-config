@@ -4,6 +4,7 @@
   environment.systemPackages = with pkgs; [ satisfactorymodmanager ];
 
   my = {
+    bettersoundcloud.enable = true;
     kdeconnect.enable = true;
     flatpak.enable = true;
     openrgb.enable = true;
