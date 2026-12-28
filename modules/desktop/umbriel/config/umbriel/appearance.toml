@@ -28,12 +28,6 @@ focused = "#bb0000FF"
 unfocused = "#00000000"
 outer = "#00000000"
 
-[colors.title_bar]
-# Match Ghostty/kitty: #020202 at 70% opacity (0.70 * 255 = B3), so the bar
-# blends with terminal content and blurs the same backdrop.
-background = "#020202B3"
-background_unfocused = "#020202B3"
-
 [colors.tab_bar]
 # niri tab-indicator / noctalia.kdl.
 active = "#bb0000FF"

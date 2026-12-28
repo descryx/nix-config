@@ -105,10 +105,14 @@ title_bar = "forced"
 # moved and closed with the mouse without switching to stacking mode. `on`
 # follows the app's decoration request; Chrome/Zen keep their own headerbar.
 # These rules do not set default_floating, so they can match windows floated
-# by hand.
+# by hand. The title bar bg matches Ghostty/kitty (#020202 at 70%, alpha B3)
+# here rather than in [colors.title_bar] because Noctalia's Umbriel template
+# rewrites noctalia.toml (the last include) on theme/wallpaper changes.
 [[window_rule]]
 match.is_floating = true
 title_bar = "on"
+title_bar_background = "#020202B3"
+title_bar_background_unfocused = "#020202B3"
 
 # Frameless terminal floated: force a bar, like the stacking rule above. Keep
 # last so it also beats the floating `on` rule in mouse mode.
