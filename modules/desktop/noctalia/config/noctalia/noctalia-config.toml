@@ -22,7 +22,7 @@ order = [ "default", "Mouse" ]
     capsule_thickness = 0.749999986961484
     center = []
     concave_edge_corners = false
-    enabled = false
+    enabled = true
     end = [
         "media",
         "spacer_2",
@@ -83,9 +83,9 @@ order = [ "default", "Mouse" ]
     capsule_thickness = 0.9999999813735485
     center = [ "clock", "notifications", "privacy" ]
     concave_edge_corners = false
-    enabled = true
+    enabled = false
     end = [
-        "media_2",
+        "media",
         "tray",
         "group:g1",
         "group:g6",
@@ -114,8 +114,8 @@ order = [ "default", "Mouse" ]
 
         [bar.default.monitor.DP-2]
         auto_hide = true
-        enabled = false
-        position = "left"
+        enabled = true
+        position = "top"
         reserve_space = false
 
         [[bar.default.capsule_group]]
@@ -967,7 +967,6 @@ enabled = [
     "zumik3-del/opencode-go-usage",
     "fel/quill",
     "yocraft/qrcode",
-    "pulser/hover-widgets",
     "dmopp/nixos-updates",
     "goldesquemoon/typing-stats",
     "gustav0ar/drive-health",
@@ -1000,7 +999,7 @@ enabled = [
 
 [shell]
 app_icon_color = "#FFFFFF"
-avatar_path = "/home/descryx/Downloads/Telegram Desktop/photo_2026-11-08_01-45-45.jpg"
+avatar_path = "/home/descryx/Downloads/Telegram Desktop/photo_2026-12-28_09-13-50.jpg"
 circular_avatar = false
 clipboard_auto_paste = "off"
 clipboard_history_max_entries = 200
@@ -1051,7 +1050,7 @@ umbriel_audio_provider_enabled = true
     session_placement = "floating"
     session_position = "top_center"
     shadow = false
-    transparency_mode = "soft"
+    transparency_mode = "glass"
     wallpaper_placement = "floating"
     wallpaper_position = "bottom_left"
 
@@ -1137,22 +1136,22 @@ wallpaper_scheme = "m3-rainbow"
 [wallpaper]
 directory = "/home/descryx/Pictures"
 edge_smoothness = 0.0
-fill_mode = "crop"
+fill_mode = "center"
 transition = [ "wipe" ]
-transition_duration = 300
+transition_duration = 200
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/descryx/Pictures/lol/image_1.png"
+    path = "/home/descryx/Pictures/lol/photo_2026-10-25_23-29-36.jpg"
 
     [wallpaper.last]
-    path = "/home/descryx/Pictures/lol/image_1.png"
+    path = "/home/descryx/Pictures/lol/photo_2026-10-25_23-29-36.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/descryx/Pictures/lol/image_1.png"
+    path = "/home/descryx/Pictures/lol/photo_2026-10-25_23-29-36.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/descryx/Pictures/lol/image_1.png"
+    path = "/home/descryx/Pictures/lol/photo_2026-10-25_23-29-36.jpg"
 
     [wallpaper.monitors.DP-3]
     path = "/home/descryx/Pictures/20260625_144419.png"
@@ -1170,24 +1169,6 @@ transition_on_startup = true
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
-    custom_palette = "monlc"
-    palette_source = "custom"
-    path = "/home/descryx/Pictures/Walheaven/wallhaven-o59z35.jpg"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "redhc"
-    palette_source = "custom"
-    path = "/home/descryx/Pictures/Walheaven/wallhaven-p9kdlp.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "redhc"
-    palette_source = "custom"
-    path = "/home/descryx/Pictures/wallpapers/nix-wallpaper-nineish-dark-gray.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
     custom_palette = "redhc"
     palette_source = "custom"
     path = "/home/descryx/Pictures/wallpapers_good/o0aq46bb2w111.jpg"
@@ -1202,25 +1183,7 @@ transition_on_startup = true
     [[wallpaper.favorite]]
     custom_palette = "red"
     palette_source = "custom"
-    path = "/home/descryx/Pictures/phiotos/sfsdfdsf.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "red"
-    palette_source = "custom"
     path = "/home/descryx/Pictures/phiotos/sasaaaa.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "red"
-    palette_source = "custom"
-    path = "/home/descryx/Pictures/Walheaven/wallhaven-zxkwlo.jpg"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "redhc"
-    palette_source = "custom"
-    path = "/home/descryx/Pictures/Walheaven/wallhaven-9o9398.png"
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
@@ -1260,33 +1223,9 @@ transition_on_startup = true
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
-    custom_palette = "redhc"
-    palette_source = "custom"
-    path = "/home/descryx/Pictures/wallpapers/wallhaven_yjpqdg.jpg"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "redhc"
-    palette_source = "custom"
-    path = "/home/descryx/Pictures/lol/gryscalewowoow.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
     custom_palette = "red"
     palette_source = "custom"
     path = "/home/descryx/Pictures/lol/hz46zt2.jpg"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "redhc"
-    palette_source = "custom"
-    path = "/home/descryx/Pictures/lol/LH2yKVV-dusky.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "redhc"
-    palette_source = "custom"
-    path = "/home/descryx/Pictures/lol/photo_2026-09-25_16-26-11.jpg"
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
@@ -1298,43 +1237,31 @@ transition_on_startup = true
     [[wallpaper.favorite]]
     custom_palette = "redhc"
     palette_source = "custom"
-    path = "/home/descryx/Pictures/wallpapers/photo_2026-05-18_20-27-21.jpg"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "redhc"
-    palette_source = "custom"
-    path = "/home/descryx/Pictures/lol/omfg.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "redhc"
-    palette_source = "custom"
-    path = "/home/descryx/Pictures/lol/photo_2026-11-15_17-25-35.jpg"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "redhc"
-    palette_source = "custom"
     path = "/home/descryx/Pictures/lol/photo_2026-11-15_17-22-01.jpg"
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
     custom_palette = "redhc"
     palette_source = "custom"
-    path = "/home/descryx/Pictures/lol/01-image(6).png"
+    path = "/home/descryx/Pictures/Walheaven/wallhaven-gjr5v7.png"
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
     custom_palette = "redhc"
     palette_source = "custom"
-    path = "/home/descryx/Pictures/lol/image(8).png"
+    path = "/home/descryx/Pictures/lol/photo_2026-12-28_09-43-59.jpg"
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
     custom_palette = "redhc"
     palette_source = "custom"
-    path = "/home/descryx/Pictures/lol/photo_2026-09-13_16-44-25.jpg"
+    path = "/home/descryx/Pictures/lol/photo_2026-10-25_23-29-36.jpg"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    custom_palette = "redhc"
+    palette_source = "custom"
+    path = "/home/descryx/Pictures/lol/photo_2026-10-27_03-05-01.jpg"
     theme_mode = "dark"
 
 [widget.Crashes]
@@ -1442,8 +1369,11 @@ type = "shangshui0302/github-kanban:github"
 
 [widget.media]
 artist_first = false
+circular_album_art = true
 enabled = true
+glyph_position = "after"
 hide_when_no_media = true
+peek_delay_ms = 0
 rotate_album_art = true
 show_progress = true
 
