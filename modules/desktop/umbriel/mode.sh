@@ -53,9 +53,9 @@ set_bars() { # mouse|keys
   has_noctalia || return 0
   case "$1" in
     mouse)
-      # Enable first, then remove the thin bar: at worst both exist for a moment.
+      # Keep the default bar and add the Mouse bar alongside it.
       noctalia msg config-set bar.Mouse.enabled true >/dev/null || true
-      noctalia msg config-set bar.default.enabled false >/dev/null || true
+      noctalia msg config-set bar.default.enabled true >/dev/null || true
       ;;
     keys)
       noctalia msg config-set bar.default.enabled true >/dev/null || true

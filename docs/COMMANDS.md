@@ -244,7 +244,8 @@ state; `niri-zoomd` is gated on `NIRI_SOCKET`, so it only runs under niri.
 ### Desktop mode (mouse)
 
 `umbriel-mode` flips the running session between this keyboard setup and a
-mouse-friendly one: stacking layout, title bars and the `Mouse` Noctalia bar.
+mouse-friendly one: stacking layout, title bars and both Noctalia bars (the
+`default` bar stays and the `Mouse` bar appears).
 It is bound to `Mod+Shift+M`, and the same thing works from a shell:
 
 ```sh
@@ -271,22 +272,22 @@ by moving them through the placement path that keeps the bar reachable, and
 re-remembers the corrected position. Drag, drop zones, maximize and new windows
 were never affected.
 
-The bar side is Noctalia's `Mouse` bar: a full-width bottom strip with the
-`taskbar` widget, clock, tray and system widgets. The mode owns each bar's
-`enabled` flag through `noctalia msg config-set bar.<name>.enabled`, not
-`bar-hide`: hiding only changes the running instances, so it races bar creation
-at login and is lost whenever a bar is recreated. `enabled` is persistent config
-state, a disabled bar is never instantiated, and its widgets do not run. The
-tracked baseline therefore keeps `[bar.Mouse] enabled = false`; mouse mode
-enables it and disables `default`, keyboard mode reverses that.
+The bar side is Noctalia's `Mouse` bar, a full-width bottom strip with the
+`taskbar` widget, clock, tray and system widgets, shown in addition to the
+`default` bar. The mode owns each bar's `enabled` flag through
+`noctalia msg config-set bar.<name>.enabled`, not `bar-hide`: hiding only
+changes the running instances, so it races bar creation at login and is lost
+whenever a bar is recreated. `enabled` is persistent config state, a disabled
+bar is never instantiated, and its widgets do not run. Mouse mode enables both
+bars; keyboard mode leaves `default` enabled and disables `Mouse`.
 
 `umbriel-mode sync-bars` reads the live `layout.mode` and applies the matching
 bars, falling back to the keyboard bar when there is no Umbriel socket (niri or
-a TTY). Noctalia's `[hooks] started` calls it first, so a login is always
-keyboard-first and a mid-session Noctalia restart follows the mode that is
-actually running. The dock is not part of the mode. Run `umbriel-mode keys`
-before `scripts/noctalia-export.sh`, so the export does not capture the mouse
-bar as enabled.
+a TTY). Noctalia's `[hooks] started` calls it first, so a mid-session Noctalia
+restart follows the mode that is actually running. The dock is not part of the
+mode. Run `umbriel-mode keys` before `scripts/noctalia-export.sh` so the
+baseline stays keyboard-first (`default` on, `Mouse` off); `sync-bars` fixes the
+running bars at login either way.
 
 
 ### Community shaders
