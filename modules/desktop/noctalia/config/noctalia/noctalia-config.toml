@@ -15,65 +15,31 @@ tint_intensity = 0.0
 order = [ "default", "Mouse" ]
 
     [bar.Mouse]
+    auto_hide = true
     background_opacity = 0.8499999810010195
     border = "#4C4C4C"
     border_width = 0.5
+    capsule_group = []
     capsule_radius = 4
     capsule_thickness = 0.749999986961484
-    center = []
+    center = [ "taskbar" ]
     concave_edge_corners = false
-    enabled = true
-    end = [
-        "media",
-        "spacer_2",
-        "tray",
-        "notifications",
-        "group:g2",
-        "group:g1",
-        "bluetooth",
-        "input_volume",
-        "volume",
-        "brightness",
-        "battery",
-        "spacer_2",
-        "clock"
-    ]
+    enabled = false
+    end = []
     font_family = "Cascadia Code"
     font_weight = 400
     hover_highlight = true
-    margin_edge = 0
-    margin_ends = 0
+    margin_edge = 4
+    margin_ends = 2
     padding = 12
     position = "bottom"
-    radius = 2
+    radius = 10
+    reserve_space = false
     shadow = false
-    start = [ "control-center", "launcher", "spacer_2", "workspaces", "spacer_2", "taskbar", "bar_15" ]
-    thickness = 40
+    show_on_workspace_switch = false
+    start = [ "launcher", "spacer_2", "bar_15" ]
+    thickness = 34
     widget_spacing = 10
-
-        [[bar.Mouse.capsule_group]]
-        accordion = true
-        accordion_direction = "start"
-        border_width = 1.0
-        enabled = true
-        fill = "surface_container"
-        id = "g1"
-        members = [ "ram", "seperator", "temp" ]
-        opacity = 0.0
-        padding = 6.0
-        radius = 4.0
-
-        [[bar.Mouse.capsule_group]]
-        accordion = true
-        accordion_direction = "start"
-        border_width = 1.0
-        enabled = true
-        fill = "surface_container"
-        id = "g2"
-        members = [ "network", "seperator", "network_tx", "visual-seperator", "network_rx" ]
-        opacity = 0.0
-        padding = 6.0
-        radius = 4.0
 
     [bar.default]
     background_opacity = 0.7499999832361937
@@ -83,7 +49,7 @@ order = [ "default", "Mouse" ]
     capsule_thickness = 0.9999999813735485
     center = [ "clock", "notifications", "privacy" ]
     concave_edge_corners = false
-    enabled = false
+    enabled = true
     end = [
         "media",
         "tray",
@@ -1489,7 +1455,7 @@ colorize_icons = true
 focused_output_only = true
 icon_scale = 1.3000000000000003
 only_active_workspace = true
-pinned = [ "com.mitchellh.ghostty", "zen", "dev.noctalia.luciole" ]
+pinned = [ "btop", "com.mitchellh.ghostty", "zen", "dev.noctalia.luciole" ]
 show_window_title = true
 show_workspace_label = false
 window_title_max_width = 80
