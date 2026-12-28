@@ -30,6 +30,12 @@
         glow
       ];
 
+      # Manim Demos (LearnHarness community plugin) spawns `python renderer.py`
+      # and tests `import manim, av, manimpango, numpy`; it never calls the
+      # standalone `manim` wrapper. Put manim in the shared python env so the
+      # `python3` on PATH passes that probe.
+      local.python.extensions = [ pkgs.python3Packages.manim ];
+
       programs.git = {
         enable = true;
         settings.user = {
