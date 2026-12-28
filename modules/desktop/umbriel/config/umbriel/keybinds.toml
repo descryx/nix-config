@@ -48,7 +48,7 @@
 "Mod+Alt+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+P" = { action = "overview-toggle", repeat = false }
 "Mod+Ctrl+O" = { action = "window-toggle-pinned", repeat = false }
-"Mod+O" = { action = "window-toggle-floating", repeat = false }
+"Mod+O" = { action = "window-toggle-floating", release = "spawn umbriel-mode float-finish 1280 720", repeat = false }
 "Mod+Shift+O" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+T" = { action = "column-toggle-tabbed", repeat = false }
 

@@ -93,3 +93,31 @@ title_bar = "on"
 match.layout = "stacking"
 match.app_id = [ "^com[.]mitchellh[.]ghostty$", "^kitty$" ]
 title_bar = "forced"
+
+# Floating windows in any layout get the title bar (drag handle + minimize /
+# maximize / close buttons), so a window floated with Mod+O in scrolling can be
+# moved and closed with the mouse without switching to stacking mode. `on`
+# follows the app's decoration request; Chrome/Zen keep their own headerbar.
+# These rules do not set default_floating, so they can match windows floated
+# by hand.
+[[window_rule]]
+match.is_floating = true
+title_bar = "on"
+
+# Frameless terminal floated: force a bar, like the stacking rule above. Keep
+# last so it also beats the floating `on` rule in mouse mode.
+[[window_rule]]
+match.is_floating = true
+match.app_id = [ "^com[.]mitchellh[.]ghostty$", "^kitty$" ]
+title_bar = "forced"
+
+# Floating windows use wallpaper blur (niri xray true) so transparent windows
+# stay readable over other windows. `blur = true` also covers transparent
+# floating apps that do not request blur themselves; opaque windows see no
+# difference. Later rules win, so this overrides the live-blur app rules above.
+# In mouse mode (stacking) every window is floating, so the whole desktop uses
+# xray blur there too.
+[[window_rule]]
+match.is_floating = true
+blur = true
+blur_optimized = true

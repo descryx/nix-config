@@ -10,10 +10,11 @@
 # Noctalia's own setting in ~/.local/state/noctalia/settings.toml, which is
 # why it is the one part that outlives the session.
 #
-# Decorations are not toggled here: the window rule in window-rules.toml turns
-# title bars on whenever a workspace uses the stacking layout.
+# Decorations are not toggled here: the window rules in window-rules.toml turn
+# title bars on whenever a workspace uses the stacking layout and on floating
+# windows in any layout.
 #
-# Usage: umbriel-mode [mouse|keys|toggle|status|sync-bars]
+# Usage: umbriel-mode [mouse|keys|toggle|status|sync-bars|float-finish [width height]]
 
 set -euo pipefail
 
@@ -153,10 +154,56 @@ status() {
   fi
 }
 
+# Called on Mod+O release, after window-toggle-floating. When the focused
+# window is now floating, size its content to WxH pixels and center it on the
+# output's usable area. If the toggle tiled the window instead, there is
+# nothing to do.
+#
+# Umbriel 1.1.0 has no absolute floating-size action; set-primary/secondary-
+# extent take fractions, which Workspace::setFocusedWidth/Height apply to
+# floating views as fractions of the usable area. The size arrives through an
+# async configure and window-center reads committed geometry, so wait briefly
+# for the committed size to change before centering.
+float_finish() {
+  local width="${1:-1280}" height="${2:-720}"
+  local info output usable uw uh wf hf before_w before_h w h
+  info="$(umbriel focused-window --json 2>/dev/null)" || return 0
+  [ "$(jq -r '.floating // false' <<<"$info")" = "true" ] || return 0
+  output="$(jq -r '.output // empty' <<<"$info")"
+  usable="$(umbriel outputs --json | jq -c --arg o "$output" \
+    '[.[] | select(.name == $o) | .usable_area][0] // empty')"
+  [ -n "$usable" ] || return 0
+  uw="$(jq -r '.width' <<<"$usable")"
+  uh="$(jq -r '.height' <<<"$usable")"
+  [ "$uw" -gt 0 ] && [ "$uh" -gt 0 ] || return 0
+  wf="$(jq -nr --argjson w "$width" --argjson u "$uw" \
+    '($w / $u) | if . > 1 then 1 elif . < 0.1 then 0.1 else . end')"
+  hf="$(jq -nr --argjson h "$height" --argjson u "$uh" \
+    '($h / $u) | if . > 1 then 1 elif . < 0.1 then 0.1 else . end')"
+  before_w="$(jq -r '.w' <<<"$info")"
+  before_h="$(jq -r '.h' <<<"$info")"
+  umbriel msg window-set-primary-extent "$wf" >/dev/null 2>&1 || return 0
+  umbriel msg window-set-secondary-extent "$hf" >/dev/null 2>&1 || return 0
+  if [ "$before_w" != "$width" ] || [ "$before_h" != "$height" ]; then
+    local waited=0
+    while [ "$waited" -lt 25 ]; do
+      sleep 0.02
+      waited=$((waited + 1))
+      info="$(umbriel focused-window --json 2>/dev/null)" || break
+      [ "$(jq -r '.floating // false' <<<"$info")" = "true" ] || return 0
+      w="$(jq -r '.w' <<<"$info")"
+      h="$(jq -r '.h' <<<"$info")"
+      if [ "$w" != "$before_w" ] || [ "$h" != "$before_h" ]; then break; fi
+    done
+  fi
+  umbriel msg window-center >/dev/null 2>&1 || true
+}
+
 case "${1:-toggle}" in
   mouse | on) mouse_mode ;;
   keys | off | normal) keyboard_mode ;;
   sync-bars) sync_bars ;;
+  float-finish) float_finish "${2:-1280}" "${3:-720}" ;;
   toggle)
     if is_mouse_mode; then
       keyboard_mode
@@ -165,5 +212,5 @@ case "${1:-toggle}" in
     fi
     ;;
   status) status ;;
-  *) die "usage: umbriel-mode [mouse|keys|toggle|status|sync-bars]" ;;
+  *) die "usage: umbriel-mode [mouse|keys|toggle|status|sync-bars|float-finish [width height]]" ;;
 esac
